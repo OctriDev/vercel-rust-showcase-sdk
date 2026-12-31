@@ -7805,7 +7805,7 @@ impl MarketplaceNamespace {
         params: crate::methods::marketplace::GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigParams,
         options: Option<&crate::client::RequestOptions>,
     ) -> Result<crate::errors::SdkResponse<crate::methods::marketplace::GetInstallationsByIntegrationConfigurationIdResourcesByResourceIdExperimentationGlobalConfigResponse>, crate::errors::SdkError>
-    {
+{
         crate::methods::marketplace::get_installations_by_integration_configuration_id_resources_by_resource_id_experimentation_global_config_with_response(&self.config, params, options)
     }
     /// Replaces the data in a user-provided Global Config associated with an integration resource.
