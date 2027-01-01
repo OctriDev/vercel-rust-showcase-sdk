@@ -234,46 +234,13 @@ pub enum CreateFlagVariantsItemValue {
 
 impl<'de> serde::Deserialize<'de> for CreateFlagVariantsItemValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<bool>(value.clone()) {
-            let candidate = Self::Bool(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Vec<serde_json::Value>>(value.clone()) {
-            let candidate = Self::ValueArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<serde_json::Value>(value.clone()) {
-            let candidate = Self::Value(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom("no CreateFlagVariantsItemValue branch accepts this payload")
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.offer::<bool>(Self::Bool);
+        choice.offer::<Vec<serde_json::Value>>(Self::ValueArray);
+        choice.offer::<serde_json::Value>(Self::Value);
+        choice.closest("CreateFlagVariantsItemValue")
     }
 }
 
@@ -403,5 +370,41 @@ impl CreateFlagEnvironmentsValueRulesItemConditionsItemLhsWithKind {
             kind,
             attribute,
         }
+    }
+}
+
+#[derive(Debug, Clone, serde::Serialize)]
+#[serde(untagged)]
+pub enum CreateFlagEnvironmentsValueRulesItemConditionsItemLhs {
+    WithOnlyType(Box<CreateFlagEnvironmentsValueRulesItemConditionsItemLhsWithOnlyType>),
+    WithKind(Box<CreateFlagEnvironmentsValueRulesItemConditionsItemLhsWithKind>),
+}
+
+impl<'de> serde::Deserialize<'de> for CreateFlagEnvironmentsValueRulesItemConditionsItemLhs {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<CreateFlagEnvironmentsValueRulesItemConditionsItemLhsWithOnlyType>>(
+            Self::WithOnlyType,
+        );
+        choice.offer::<Box<CreateFlagEnvironmentsValueRulesItemConditionsItemLhsWithKind>>(
+            Self::WithKind,
+        );
+        choice.closest("CreateFlagEnvironmentsValueRulesItemConditionsItemLhs")
+    }
+}
+
+impl ::std::convert::From<Box<CreateFlagEnvironmentsValueRulesItemConditionsItemLhsWithOnlyType>>
+    for CreateFlagEnvironmentsValueRulesItemConditionsItemLhs
+{
+    fn from(value: Box<CreateFlagEnvironmentsValueRulesItemConditionsItemLhsWithOnlyType>) -> Self {
+        Self::WithOnlyType(value)
+    }
+}
+
+impl ::std::convert::From<Box<CreateFlagEnvironmentsValueRulesItemConditionsItemLhsWithKind>>
+    for CreateFlagEnvironmentsValueRulesItemConditionsItemLhs
+{
+    fn from(value: Box<CreateFlagEnvironmentsValueRulesItemConditionsItemLhsWithKind>) -> Self {
+        Self::WithKind(value)
     }
 }

@@ -25,11 +25,6 @@ pub struct CreateEventParams {
 /// Vercel to update the resource in Vercel’s datastores. \- A resource has been suspended due to a
 /// lack of use. The partner should dispatch a `resource.updated` event to notify Vercel to update
 /// the resource's status in Vercel's datastores.
-///
-/// # Arguments
-///
-/// * `event` - Typed representation of the `CreateEventRequestEvent` API
-///   schema.
 pub fn create_event(
     config: &ClientConfig,
     params: CreateEventParams,

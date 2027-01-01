@@ -166,43 +166,12 @@ pub enum GetVercelCiTaskAnalysisResponseStatus {
 
 impl<'de> serde::Deserialize<'de> for GetVercelCiTaskAnalysisResponseStatus {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Box<GetVercelCiTaskAnalysisResponseStatusPendingEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::PendingEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<GetVercelCiTaskAnalysisResponseStatusCompletedEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::CompletedEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<GetVercelCiTaskAnalysisResponseStatusFailedEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::FailedEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no GetVercelCiTaskAnalysisResponseStatus branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<GetVercelCiTaskAnalysisResponseStatusPendingEnum>>(Self::PendingEnum);
+        choice
+            .offer::<Box<GetVercelCiTaskAnalysisResponseStatusCompletedEnum>>(Self::CompletedEnum);
+        choice.offer::<Box<GetVercelCiTaskAnalysisResponseStatusFailedEnum>>(Self::FailedEnum);
+        choice.closest("GetVercelCiTaskAnalysisResponseStatus")
     }
 }
 

@@ -335,3 +335,47 @@ impl std::fmt::Display
         }
     }
 }
+
+#[derive(Debug, Clone, serde::Serialize)]
+#[serde(untagged)]
+pub enum ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSource {
+    TurboJsonEnum(Box<ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceTurboJsonEnum>),
+    VercelCiConfigEnum(Box<ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceVercelCiConfigEnum>),
+    ProjectSettingsEnum(Box<ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceProjectSettingsEnum>),
+}
+
+impl<'de> serde::Deserialize<'de>
+    for ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSource
+{
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<
+            ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceTurboJsonEnum,
+        >>(Self::TurboJsonEnum);
+        choice.offer::<Box<ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceVercelCiConfigEnum>>(Self::VercelCiConfigEnum);
+        choice.offer::<Box<ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceProjectSettingsEnum>>(Self::ProjectSettingsEnum);
+        choice.closest("ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSource")
+    }
+}
+
+impl
+    ::std::convert::From<
+        Box<ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceTurboJsonEnum>,
+    > for ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSource
+{
+    fn from(
+        value: Box<
+            ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceTurboJsonEnum,
+        >,
+    ) -> Self {
+        Self::TurboJsonEnum(value)
+    }
+}
+
+impl ::std::convert::From<Box<ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceVercelCiConfigEnum>>
+    for ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSource
+{
+    fn from(value: Box<ListVercelCiInvocationsResponseInvocationsItemJobDefinitionsCreatedSourceVercelCiConfigEnum>) -> Self {
+        Self::VercelCiConfigEnum(value)
+    }
+}

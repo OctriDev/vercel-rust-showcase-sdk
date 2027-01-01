@@ -111,7 +111,6 @@ impl ListVercelCiJobRunsResponseJobRunsItemStarted {
 pub struct ListVercelCiJobRunsResponseJobRunsItemCompleted {
     #[serde(rename = "completedAt")]
     pub completed_at: f64,
-    /// Typed representation of the `ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion` API schema.
     pub conclusion: ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion,
 }
 

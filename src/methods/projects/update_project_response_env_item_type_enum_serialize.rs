@@ -94,7 +94,6 @@ pub struct UpdateProjectResponseEnvItem {
         default
     )]
     pub configuration_id: Option<String>,
-    /// Typed representation of the `UpdateProjectResponseEnvItemContentHint` API schema.
     #[serde(
         rename = "contentHint",
         skip_serializing_if = "Option::is_none",

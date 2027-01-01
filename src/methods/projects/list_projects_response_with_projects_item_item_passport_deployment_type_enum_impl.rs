@@ -3,9 +3,7 @@
 
 use super::*;
 
-impl
-    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum
-{
+impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemPassportDeploymentTypeEnum {
     pub fn as_str(&self) -> &str {
         match self {
             Self::All => "all",
@@ -17,7 +15,7 @@ impl
     }
 }
 
-impl serde::Serialize for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum {
+impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemPassportDeploymentTypeEnum {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -26,7 +24,7 @@ impl serde::Serialize for ListProjectsResponseWithProjectsItemDefaultResourceCon
     }
 }
 
-impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum {
+impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemPassportDeploymentTypeEnum {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
@@ -42,24 +40,24 @@ impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemDefaul
     }
 }
 
-impl std::fmt::Display for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum {
+impl std::fmt::Display for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemPassportDeploymentTypeEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassport {
+pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemPassport {
     #[serde(rename = "connectorId")]
     pub connector_id: String,
     #[serde(rename = "deploymentType")]
-    pub deployment_type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum,
+    pub deployment_type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemPassportDeploymentTypeEnum,
 }
 
-impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassport {
+impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemPassport {
     pub fn new(
         connector_id: String,
-        deployment_type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPassportDeploymentTypeEnum,
+        deployment_type: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemPassportDeploymentTypeEnum,
     ) -> Self {
         Self {
             connector_id,
@@ -69,29 +67,41 @@ impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasspo
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
-pub enum ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum
+pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticReasonEnum
 {
     #[default]
-    All,
-    AllExceptCustomDomains,
-    Preview,
-    ProdDeploymentUrlsAndAllPreviews,
+    BasicFloor,
+    BuildTimeoutFailure,
+    EnospcFailure,
+    EnterpriseFloor,
+    HighPeakDisk,
+    HighPeakMemory,
+    LongBuildDuration,
+    OomFailure,
+    ShortBuildDuration,
+    SustainedHighCpu,
     Unknown(String),
 }
 
-impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum {
+impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticReasonEnum {
     pub fn as_str(&self) -> &str {
         match self {
-            Self::All => "all",
-            Self::AllExceptCustomDomains => "all_except_custom_domains",
-            Self::Preview => "preview",
-            Self::ProdDeploymentUrlsAndAllPreviews => "prod_deployment_urls_and_all_previews",
+            Self::BasicFloor => "basic-floor",
+            Self::BuildTimeoutFailure => "build-timeout-failure",
+            Self::EnospcFailure => "enospc-failure",
+            Self::EnterpriseFloor => "enterprise-floor",
+            Self::HighPeakDisk => "high-peak-disk",
+            Self::HighPeakMemory => "high-peak-memory",
+            Self::LongBuildDuration => "long-build-duration",
+            Self::OomFailure => "oom-failure",
+            Self::ShortBuildDuration => "short-build-duration",
+            Self::SustainedHighCpu => "sustained-high-cpu",
             Self::Unknown(value) => value.as_str(),
         }
     }
 }
 
-impl serde::Serialize for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum {
+impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticReasonEnum {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -100,39 +110,167 @@ impl serde::Serialize for ListProjectsResponseWithProjectsItemDefaultResourceCon
     }
 }
 
-impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum {
+impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticReasonEnum {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
     {
         let value = <String as serde::Deserialize>::deserialize(deserializer)?;
         Ok(match value.as_str() {
-            "all" => Self::All,
-            "all_except_custom_domains" => Self::AllExceptCustomDomains,
-            "preview" => Self::Preview,
-            "prod_deployment_urls_and_all_previews" => Self::ProdDeploymentUrlsAndAllPreviews,
+            "basic-floor" => Self::BasicFloor,
+            "build-timeout-failure" => Self::BuildTimeoutFailure,
+            "enospc-failure" => Self::EnospcFailure,
+            "enterprise-floor" => Self::EnterpriseFloor,
+            "high-peak-disk" => Self::HighPeakDisk,
+            "high-peak-memory" => Self::HighPeakMemory,
+            "long-build-duration" => Self::LongBuildDuration,
+            "oom-failure" => Self::OomFailure,
+            "short-build-duration" => Self::ShortBuildDuration,
+            "sustained-high-cpu" => Self::SustainedHighCpu,
             _ => Self::Unknown(value),
         })
     }
 }
 
-impl std::fmt::Display for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum {
+impl std::fmt::Display for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticReasonEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
 
-/// Password protection settings returned without the secret password hash.
-#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtection {
-    #[serde(rename = "deploymentType")]
-    pub deployment_type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum,
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticTransitionDirectionEnum
+{
+    #[default]
+    Downgrade,
+    Upgrade,
+    Unknown(String),
 }
 
-impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtection {
+impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticTransitionDirectionEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Downgrade => "downgrade",
+            Self::Upgrade => "upgrade",
+            Self::Unknown(value) => value.as_str(),
+        }
+    }
+}
+
+impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticTransitionDirectionEnum {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticTransitionDirectionEnum {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = <String as serde::Deserialize>::deserialize(deserializer)?;
+        Ok(match value.as_str() {
+            "downgrade" => Self::Downgrade,
+            "upgrade" => Self::Upgrade,
+            _ => Self::Unknown(value),
+        })
+    }
+}
+
+impl std::fmt::Display for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticTransitionDirectionEnum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticTransition {
+    #[serde(rename = "algorithmVersion")]
+    pub algorithm_version: String,
+    pub at: f64,
+    pub direction: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticTransitionDirectionEnum,
+}
+
+impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticTransition {
     pub fn new(
-        deployment_type: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemPasswordProtectionDeploymentTypeEnum,
+        algorithm_version: String,
+        at: f64,
+        direction: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineElasticTransitionDirectionEnum,
     ) -> Self {
-        Self { deployment_type }
+        Self { algorithm_version, at, direction }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineSelectionEnum
+{
+    #[default]
+    Elastic,
+    Fixed,
+    Unknown(String),
+}
+
+impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineSelectionEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Elastic => "elastic",
+            Self::Fixed => "fixed",
+            Self::Unknown(value) => value.as_str(),
+        }
+    }
+}
+
+impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineSelectionEnum {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineSelectionEnum {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = <String as serde::Deserialize>::deserialize(deserializer)?;
+        Ok(match value.as_str() {
+            "elastic" => Self::Elastic,
+            "fixed" => Self::Fixed,
+            _ => Self::Unknown(value),
+        })
+    }
+}
+
+impl std::fmt::Display for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineSelectionEnum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineTypeEnum
+{
+    #[default]
+    Basic,
+    Enhanced,
+    Standard,
+    Turbo,
+    Unknown(String),
+}
+
+impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemResourceConfigBuildMachineTypeEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Basic => "basic",
+            Self::Enhanced => "enhanced",
+            Self::Standard => "standard",
+            Self::Turbo => "turbo",
+            Self::Unknown(value) => value.as_str(),
+        }
     }
 }

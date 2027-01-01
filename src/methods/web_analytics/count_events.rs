@@ -146,7 +146,6 @@ impl CountEventsResponseQuery {
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CountEventsResponse {
-    /// Typed representation of the `CountEventsResponseData` API schema.
     pub data: CountEventsResponseData,
     pub query: CountEventsResponseQuery,
     pub version: f64,

@@ -81,7 +81,6 @@ pub struct UpdateMicrofrontendsResponse {
     pub connect_configurations: Option<Vec<UpdateMicrofrontendsResponseConnectConfigurationsItem>>,
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<f64>,
-    /// Typed representation of the `UpdateMicrofrontendsResponseCreator` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub creator: Option<UpdateMicrofrontendsResponseCreator>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -146,7 +145,6 @@ pub struct UpdateMicrofrontendsResponse {
     pub enable_production_feedback: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub env: Option<Vec<UpdateMicrofrontendsResponseEnvItem>>,
-    /// Typed representation of the `UpdateMicrofrontendsResponseExpiration` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expiration: Option<UpdateMicrofrontendsResponseExpiration>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -192,12 +190,10 @@ pub struct UpdateMicrofrontendsResponse {
     pub last_rollback_target: Option<serde_json::Value>,
     #[serde(rename = "latestDeployments", skip_serializing_if = "Option::is_none")]
     pub latest_deployments: Option<Vec<UpdateMicrofrontendsResponseLatestDeploymentsItem>>,
-    /// Typed representation of the `UpdateMicrofrontendsResponseLink` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub link: Option<UpdateMicrofrontendsResponseLink>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub live: Option<bool>,
-    /// Typed representation of the `UpdateMicrofrontendsResponseMicrofrontends` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub microfrontends: Option<UpdateMicrofrontendsResponseMicrofrontends>,
     pub name: String,
@@ -344,7 +340,6 @@ pub struct UpdateMicrofrontendsResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub transfer_to_account_id: Option<String>,
-    /// Typed representation of the `UpdateMicrofrontendsResponseTrustedIps` API schema.
     #[serde(
         rename = "trustedIps",
         skip_serializing_if = "Option::is_none",

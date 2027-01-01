@@ -40,11 +40,6 @@ impl GetConnectorTokenParams {
 /// expiration details to access the connector.
 ///
 /// Get an access token for a connector identified by the path parameter and scoped to the requester.
-///
-/// # Arguments
-///
-/// * `subject` - Typed representation of the `GetConnectorTokenRequestSubject`
-///   API schema.
 pub fn get_connector_token(
     config: &ClientConfig,
     params: GetConnectorTokenParams,

@@ -181,6 +181,7 @@ pub fn sdk_request<T: DeserializeOwned>(
         if foreign {
             drop_credential_headers(&mut headers);
         }
+        name_client(&mut headers);
         if let Some((header, key)) = &idempotency_key {
             headers.insert(header.clone(), key.clone());
         }

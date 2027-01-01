@@ -50,8 +50,6 @@ impl CreateKmsIssuerParams {
 /// * `algorithm` - The signing algorithm to use for the issuer.
 /// * `claims_schema` - A JSON Schema used to validate the resolved token claims
 ///   when signing tokens for this issuer.
-/// * `policy` - Typed representation of the `CreateKmsIssuerRequestPolicy` API
-///   schema.
 /// * `import_key` - The PEM-encoded private key to use for the issuer.
 /// * `import_key_id` - The key id to use as the imported key's JWT/JWKS `kid`.
 ///   Only allowed when `importKey` is provided. Not required to be unique; the

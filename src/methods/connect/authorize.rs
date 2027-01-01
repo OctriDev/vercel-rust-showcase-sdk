@@ -53,11 +53,6 @@ impl CreateConnectorAuthorizationRequestParams {
 /// to continue the connector authorization flow.
 ///
 /// Create an authorization request for a connector and return the URL and verifier details needed to complete the flow.
-///
-/// # Arguments
-///
-/// * `subject` - Typed representation of the
-///   `CreateConnectorAuthorizationRequestRequestSubject` API schema.
 pub fn create_connector_authorization_request(
     config: &ClientConfig,
     params: CreateConnectorAuthorizationRequestParams,

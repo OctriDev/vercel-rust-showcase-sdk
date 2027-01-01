@@ -318,7 +318,6 @@ pub struct UpdateProjectCheckResponse {
     #[serde(rename = "projectId")]
     pub project_id: String,
     pub requires: UpdateProjectCheckResponseRequiresEnum,
-    /// Typed representation of the `UpdateProjectCheckResponseSource` API schema.
     pub source: UpdateProjectCheckResponseSource,
     #[serde(
         rename = "sourceIntegrationConfigurationId",

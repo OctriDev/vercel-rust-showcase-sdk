@@ -186,7 +186,6 @@ pub struct GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItem {
     #[serde(rename = "dismissedAt")]
     pub dismissed_at: f64,
     pub key: String,
-    /// Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue` API schema.
     pub value: Option<GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue>,
 }
 

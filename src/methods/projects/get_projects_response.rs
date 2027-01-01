@@ -81,7 +81,6 @@ pub struct GetProjectsResponse {
     pub connect_configurations: Option<Vec<GetProjectsResponseConnectConfigurationsItem>>,
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<f64>,
-    /// Typed representation of the `GetProjectsResponseCreator` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub creator: Option<GetProjectsResponseCreator>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -146,7 +145,6 @@ pub struct GetProjectsResponse {
     pub enable_production_feedback: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub env: Option<Vec<GetProjectsResponseEnvItem>>,
-    /// Typed representation of the `GetProjectsResponseExpiration` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expiration: Option<GetProjectsResponseExpiration>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -194,12 +192,10 @@ pub struct GetProjectsResponse {
     pub last_rollback_target: Option<serde_json::Value>,
     #[serde(rename = "latestDeployments", skip_serializing_if = "Option::is_none")]
     pub latest_deployments: Option<Vec<GetProjectsResponseLatestDeploymentsItem>>,
-    /// Typed representation of the `GetProjectsResponseLink` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub link: Option<GetProjectsResponseLink>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub live: Option<bool>,
-    /// Typed representation of the `GetProjectsResponseMicrofrontends` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub microfrontends: Option<GetProjectsResponseMicrofrontends>,
     pub name: String,
@@ -344,7 +340,6 @@ pub struct GetProjectsResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub transfer_to_account_id: Option<String>,
-    /// Typed representation of the `GetProjectsResponseTrustedIps` API schema.
     #[serde(
         rename = "trustedIps",
         skip_serializing_if = "Option::is_none",

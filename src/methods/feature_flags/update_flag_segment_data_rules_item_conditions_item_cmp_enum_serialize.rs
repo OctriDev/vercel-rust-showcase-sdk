@@ -73,10 +73,8 @@ impl UpdateFlagSegmentDataRulesItemConditionsItemCmpOptions {
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct UpdateFlagSegmentDataRulesItemConditionsItem {
-    /// Typed representation of the `UpdateFlagSegmentRequestDataRulesItemConditionsItemLhs` API schema.
     pub lhs: UpdateFlagSegmentRequestDataRulesItemConditionsItemLhs,
     pub cmp: UpdateFlagSegmentDataRulesItemConditionsItemCmpEnum,
-    /// Typed representation of the `UpdateFlagSegmentRequestDataRulesItemConditionsItemRhs` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rhs: Option<UpdateFlagSegmentRequestDataRulesItemConditionsItemRhs>,
     #[serde(rename = "cmpOptions", skip_serializing_if = "Option::is_none")]
@@ -101,7 +99,6 @@ impl UpdateFlagSegmentDataRulesItemConditionsItem {
 pub struct UpdateFlagSegmentDataRulesItem {
     pub id: String,
     pub conditions: Vec<UpdateFlagSegmentDataRulesItemConditionsItem>,
-    /// Typed representation of the `UpdateFlagSegmentRequestDataRulesItemOutcome` API schema.
     pub outcome: UpdateFlagSegmentRequestDataRulesItemOutcome,
 }
 

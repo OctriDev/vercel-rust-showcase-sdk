@@ -16,30 +16,11 @@ impl<'de> serde::Deserialize<'de>
     for CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUidisabled
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<Box<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUidisabledObject>>(value.clone()) {
-            let candidate = Self::Object(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<bool>(value.clone()) {
-            let candidate = Self::Bool(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUidisabledPresetWithCreateEnum>(value.clone()) {
-            let candidate = Self::PresetWithCreateEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUidisabled branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUidisabledObject>>(Self::Object);
+        choice.offer::<bool>(Self::Bool);
+        choice.offer::<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUidisabledPresetWithCreateEnum>(Self::PresetWithCreateEnum);
+        choice.closest("CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUidisabled")
     }
 }
 
@@ -154,30 +135,11 @@ impl<'de> serde::Deserialize<'de>
     for CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUihidden
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<Box<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUihiddenObject>>(value.clone()) {
-            let candidate = Self::Object(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<bool>(value.clone()) {
-            let candidate = Self::Bool(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUihiddenPresetWithCreateEnum>(value.clone()) {
-            let candidate = Self::PresetWithCreateEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUihidden branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUihiddenObject>>(Self::Object);
+        choice.offer::<bool>(Self::Bool);
+        choice.offer::<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUihiddenPresetWithCreateEnum>(Self::PresetWithCreateEnum);
+        choice.closest("CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUihidden")
     }
 }
 
@@ -278,29 +240,67 @@ impl<'de> serde::Deserialize<'de>
     for CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonly
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<Box<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonlyObject>>(value.clone()) {
-            let candidate = Self::Object(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<bool>(value.clone()) {
-            let candidate = Self::Bool(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonlyPresetWithCreateEnum>(value.clone()) {
-            let candidate = Self::PresetWithCreateEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonly branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonlyObject>>(Self::Object);
+        choice.offer::<bool>(Self::Bool);
+        choice.offer::<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonlyPresetWithCreateEnum>(Self::PresetWithCreateEnum);
+        choice.closest("CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonly")
     }
+}
+
+impl ::std::convert::From<Box<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonlyObject>>
+    for CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonly
+{
+    fn from(value: Box<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonlyObject>) -> Self {
+        Self::Object(value)
+    }
+}
+
+impl ::std::convert::From<bool>
+    for CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonly
+{
+    fn from(value: bool) -> Self {
+        Self::Bool(value)
+    }
+}
+
+impl ::std::convert::From<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonlyPresetWithCreateEnum>
+    for CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonly
+{
+    fn from(value: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonlyPresetWithCreateEnum) -> Self {
+        Self::PresetWithCreateEnum(value)
+    }
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArray {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub default: Option<Vec<f64>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub description: Option<String>,
+    pub items: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayItems,
+    #[serde(rename = "maxItems", skip_serializing_if = "Option::is_none")]
+    pub max_items: Option<f64>,
+    #[serde(rename = "minItems", skip_serializing_if = "Option::is_none")]
+    pub min_items: Option<f64>,
+    #[serde(rename = "type")]
+    pub type_: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayTypeEnum,
+    #[serde(rename = "ui:control")]
+    pub ui_control: CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUicontrolEnum,
+    #[serde(rename = "ui:description", skip_serializing_if = "Option::is_none")]
+    pub ui_description: Option<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUidescription>,
+    #[serde(rename = "ui:disabled", skip_serializing_if = "Option::is_none")]
+    pub ui_disabled: Option<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUidisabled>,
+    #[serde(rename = "ui:formatted-value", skip_serializing_if = "Option::is_none")]
+    pub ui_formatted_value: Option<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUiformattedvalue>,
+    #[serde(rename = "ui:hidden", skip_serializing_if = "Option::is_none")]
+    pub ui_hidden: Option<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUihidden>,
+    #[serde(rename = "ui:label", skip_serializing_if = "Option::is_none")]
+    pub ui_label: Option<String>,
+    #[serde(rename = "ui:paid-only", skip_serializing_if = "Option::is_none")]
+    pub ui_paid_only: Option<bool>,
+    #[serde(rename = "ui:read-only", skip_serializing_if = "Option::is_none")]
+    pub ui_read_only: Option<CreateIntegrationStoreDirectResponseStoreProductMetadataSchemaPropertiesValueArrayUireadonly>,
+    #[serde(rename = "ui:steps")]
+    pub ui_steps: Vec<f64>,
 }

@@ -92,7 +92,6 @@ impl std::fmt::Display for GetDrainsResponseDrainsObjectListWithoutItemIntegrati
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct GetDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2 {
-    /// Typed representation of the `GetDrainsResponseDrainsItemFilterV2Filter` API schema.
     pub filter: GetDrainsResponseDrainsItemFilterV2Filter,
     pub version: GetDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationUriItemFilterV2VersionEnum,
 }
@@ -110,7 +109,6 @@ impl GetDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationUriItem
 pub struct GetDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationUriItem {
     #[serde(rename = "createdAt")]
     pub created_at: f64,
-    /// Typed representation of the `GetDrainsResponseDrainsItemDelivery` API schema.
     pub delivery: GetDrainsResponseDrainsItemDelivery,
     #[serde(rename = "disabledAt", skip_serializing_if = "Option::is_none")]
     pub disabled_at: Option<f64>,
@@ -129,7 +127,6 @@ pub struct GetDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationU
     #[serde(skip_serializing_if = "Option::is_none")]
     pub sampling: Option<Vec<GetDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationUriItemSamplingItem>>,
     pub schemas: GetDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationUriItemSchemas,
-    /// Typed representation of the `GetDrainsResponseDrainsItemSource` API schema.
     pub source: GetDrainsResponseDrainsItemSource,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status: Option<GetDrainsResponseDrainsObjectListWithoutItemIntegrationConfigurationUriItemStatusEnum>,

@@ -27,39 +27,11 @@ pub enum GetRedirectsResponse {
 
 impl<'de> serde::Deserialize<'de> for GetRedirectsResponse {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            std::collections::HashMap<String, serde_json::Value>,
-        >(value.clone())
-        {
-            let candidate = Self::ValueMap(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<GetRedirectsResponseWithOptionalVersion>>(value.clone())
-        {
-            let candidate = Self::WithOptionalVersion(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<GetRedirectsResponseWithVersion>>(value.clone())
-        {
-            let candidate = Self::WithVersion(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom("no GetRedirectsResponse branch accepts this payload")
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<std::collections::HashMap<String, serde_json::Value>>(Self::ValueMap);
+        choice.offer::<Box<GetRedirectsResponseWithOptionalVersion>>(Self::WithOptionalVersion);
+        choice.offer::<Box<GetRedirectsResponseWithVersion>>(Self::WithVersion);
+        choice.closest("GetRedirectsResponse")
     }
 }
 

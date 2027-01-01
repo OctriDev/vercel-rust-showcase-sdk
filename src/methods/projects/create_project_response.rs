@@ -81,7 +81,6 @@ pub struct CreateProjectResponse {
     pub connect_configurations: Option<Vec<CreateProjectResponseConnectConfigurationsItem>>,
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<f64>,
-    /// Typed representation of the `CreateProjectResponseCreator` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub creator: Option<CreateProjectResponseCreator>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -146,7 +145,6 @@ pub struct CreateProjectResponse {
     pub enable_production_feedback: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub env: Option<Vec<CreateProjectResponseEnvItem>>,
-    /// Typed representation of the `CreateProjectResponseExpiration` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expiration: Option<CreateProjectResponseExpiration>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -192,12 +190,10 @@ pub struct CreateProjectResponse {
     pub last_rollback_target: Option<serde_json::Value>,
     #[serde(rename = "latestDeployments", skip_serializing_if = "Option::is_none")]
     pub latest_deployments: Option<Vec<CreateProjectResponseLatestDeploymentsItem>>,
-    /// Typed representation of the `CreateProjectResponseLink` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub link: Option<CreateProjectResponseLink>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub live: Option<bool>,
-    /// Typed representation of the `CreateProjectResponseMicrofrontends` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub microfrontends: Option<CreateProjectResponseMicrofrontends>,
     pub name: String,
@@ -343,7 +339,6 @@ pub struct CreateProjectResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub transfer_to_account_id: Option<String>,
-    /// Typed representation of the `CreateProjectResponseTrustedIps` API schema.
     #[serde(
         rename = "trustedIps",
         skip_serializing_if = "Option::is_none",

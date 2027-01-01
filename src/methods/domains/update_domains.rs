@@ -215,26 +215,10 @@ pub enum UpdateDomains {
 
 impl<'de> serde::Deserialize<'de> for UpdateDomains {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<Box<UpdateDomainsWithRenew>>(value.clone()) {
-            let candidate = Self::WithRenew(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateDomainsWithDestination>>(value.clone())
-        {
-            let candidate = Self::WithDestination(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy
-            .ok_or_else(|| serde::de::Error::custom("no UpdateDomains branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<UpdateDomainsWithRenew>>(Self::WithRenew);
+        choice.offer::<Box<UpdateDomainsWithDestination>>(Self::WithDestination);
+        choice.closest("UpdateDomains")
     }
 }
 

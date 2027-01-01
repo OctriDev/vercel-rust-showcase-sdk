@@ -181,6 +181,7 @@ pub fn run_session_command_stream(
             media_type: "application/x-ndjson",
             chunk_domain: "bytes",
             declares_errors: false,
+            error_frames: true,
         },
     )?;
     Ok(upstream.filter_map(|res| match res {

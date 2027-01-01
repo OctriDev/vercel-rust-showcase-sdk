@@ -58,10 +58,6 @@ impl CreateDrainParams {
 ///
 /// * `team_id` - The Team identifier to perform the request on behalf of.
 /// * `slug` - The Team slug to perform the request on behalf of.
-/// * `delivery` - Typed representation of the `CreateDrainRequestDelivery` API
-///   schema.
-/// * `source` - Typed representation of the `CreateDrainRequestSource` API
-///   schema.
 pub fn create_drain(
     config: &ClientConfig,
     params: CreateDrainParams,
@@ -179,7 +175,6 @@ pub fn create_drain_with_response(
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CreateDrainFilter {
     pub version: String,
-    /// Typed representation of the `CreateDrainRequestFilterFilter` API schema.
     pub filter: CreateDrainRequestFilterFilter,
 }
 

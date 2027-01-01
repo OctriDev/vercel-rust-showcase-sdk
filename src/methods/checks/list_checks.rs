@@ -39,6 +39,8 @@ impl ListChecksParams {
 /// # Deprecated
 ///
 /// This operation is deprecated and may be removed in a future release.
+#[deprecated = "this operation may be removed in a future release"]
+#[allow(deprecated)]
 pub fn list_checks(
     config: &ClientConfig,
     params: ListChecksParams,
@@ -49,6 +51,8 @@ pub fn list_checks(
 
 /// Calls [`list_checks`] and returns the whole response envelope: the data with
 /// its status code, headers, request ID, latency and attempt count.
+#[deprecated = "this operation may be removed in a future release"]
+#[allow(deprecated)]
 pub fn list_checks_with_response(
     config: &ClientConfig,
     params: ListChecksParams,

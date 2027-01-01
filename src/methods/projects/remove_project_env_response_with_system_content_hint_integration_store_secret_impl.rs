@@ -91,183 +91,58 @@ pub enum RemoveProjectEnvResponseWithSystemContentHint {
 
 impl<'de> serde::Deserialize<'de> for RemoveProjectEnvResponseWithSystemContentHint {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintRedisUrl>,
-        >(value.clone())
-        {
-            let candidate = Self::RedisUrl(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintRedisRestApiUrl>,
-        >(value.clone())
-        {
-            let candidate = Self::RedisRestApiUrl(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintRedisRestApiToken>,
-        >(value.clone())
-        {
-            let candidate = Self::RedisRestApiToken(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken>,
-        >(value.clone())
-        {
-            let candidate = Self::RedisRestApiReadOnlyToken(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteToken>,
-        >(value.clone())
-        {
-            let candidate = Self::BlobReadWriteToken(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintBlobStoreId>,
-        >(value.clone())
-        {
-            let candidate = Self::BlobStoreId(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintBlobWebhookPublicKey>,
-        >(value.clone())
-        {
-            let candidate = Self::BlobWebhookPublicKey(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintPostgresUrl>,
-        >(value.clone())
-        {
-            let candidate = Self::PostgresUrl(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNonPooling>,
-        >(value.clone())
-        {
-            let candidate = Self::PostgresUrlNonPooling(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintPostgresPrismaUrl>,
-        >(value.clone())
-        {
-            let candidate = Self::PostgresPrismaUrl(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintPostgresUser>,
-        >(value.clone())
-        {
-            let candidate = Self::PostgresUser(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintPostgresHost>,
-        >(value.clone())
-        {
-            let candidate = Self::PostgresHost(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintPostgresPassword>,
-        >(value.clone())
-        {
-            let candidate = Self::PostgresPassword(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintPostgresDatabase>,
-        >(value.clone())
-        {
-            let candidate = Self::PostgresDatabase(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl>,
-        >(value.clone())
-        {
-            let candidate = Self::PostgresUrlNoSsl(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecret>,
-        >(value.clone())
-        {
-            let candidate = Self::IntegrationStoreSecret(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionString>,
-        >(value.clone())
-        {
-            let candidate = Self::FlagsConnectionString(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no RemoveProjectEnvResponseWithSystemContentHint branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintRedisUrl>>(Self::RedisUrl);
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintRedisRestApiUrl>>(
+            Self::RedisRestApiUrl,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintRedisRestApiToken>>(
+            Self::RedisRestApiToken,
+        );
+        choice
+            .offer::<Box<RemoveProjectEnvResponseWithSystemContentHintRedisRestApiReadOnlyToken>>(
+                Self::RedisRestApiReadOnlyToken,
+            );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintBlobReadWriteToken>>(
+            Self::BlobReadWriteToken,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintBlobStoreId>>(
+            Self::BlobStoreId,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintBlobWebhookPublicKey>>(
+            Self::BlobWebhookPublicKey,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintPostgresUrl>>(
+            Self::PostgresUrl,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNonPooling>>(
+            Self::PostgresUrlNonPooling,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintPostgresPrismaUrl>>(
+            Self::PostgresPrismaUrl,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintPostgresUser>>(
+            Self::PostgresUser,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintPostgresHost>>(
+            Self::PostgresHost,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintPostgresPassword>>(
+            Self::PostgresPassword,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintPostgresDatabase>>(
+            Self::PostgresDatabase,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl>>(
+            Self::PostgresUrlNoSsl,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecret>>(
+            Self::IntegrationStoreSecret,
+        );
+        choice.offer::<Box<RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionString>>(
+            Self::FlagsConnectionString,
+        );
+        choice.closest("RemoveProjectEnvResponseWithSystemContentHint")
     }
 }
 
@@ -370,5 +245,117 @@ impl ::std::convert::From<Box<RemoveProjectEnvResponseWithSystemContentHintPostg
 {
     fn from(value: Box<RemoveProjectEnvResponseWithSystemContentHintPostgresHost>) -> Self {
         Self::PostgresHost(value)
+    }
+}
+
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithSystemContentHintPostgresPassword>>
+    for RemoveProjectEnvResponseWithSystemContentHint
+{
+    fn from(value: Box<RemoveProjectEnvResponseWithSystemContentHintPostgresPassword>) -> Self {
+        Self::PostgresPassword(value)
+    }
+}
+
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithSystemContentHintPostgresDatabase>>
+    for RemoveProjectEnvResponseWithSystemContentHint
+{
+    fn from(value: Box<RemoveProjectEnvResponseWithSystemContentHintPostgresDatabase>) -> Self {
+        Self::PostgresDatabase(value)
+    }
+}
+
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl>>
+    for RemoveProjectEnvResponseWithSystemContentHint
+{
+    fn from(value: Box<RemoveProjectEnvResponseWithSystemContentHintPostgresUrlNoSsl>) -> Self {
+        Self::PostgresUrlNoSsl(value)
+    }
+}
+
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecret>>
+    for RemoveProjectEnvResponseWithSystemContentHint
+{
+    fn from(
+        value: Box<RemoveProjectEnvResponseWithSystemContentHintIntegrationStoreSecret>,
+    ) -> Self {
+        Self::IntegrationStoreSecret(value)
+    }
+}
+
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionString>>
+    for RemoveProjectEnvResponseWithSystemContentHint
+{
+    fn from(
+        value: Box<RemoveProjectEnvResponseWithSystemContentHintFlagsConnectionString>,
+    ) -> Self {
+        Self::FlagsConnectionString(value)
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum RemoveProjectEnvResponseWithSystemInternalContentHintTypeEnum {
+    #[default]
+    FlagsSecret,
+    Unknown(String),
+}
+
+impl RemoveProjectEnvResponseWithSystemInternalContentHintTypeEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::FlagsSecret => "flags-secret",
+            Self::Unknown(value) => value.as_str(),
+        }
+    }
+}
+
+impl serde::Serialize for RemoveProjectEnvResponseWithSystemInternalContentHintTypeEnum {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> serde::Deserialize<'de>
+    for RemoveProjectEnvResponseWithSystemInternalContentHintTypeEnum
+{
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = <String as serde::Deserialize>::deserialize(deserializer)?;
+        Ok(match value.as_str() {
+            "flags-secret" => Self::FlagsSecret,
+            _ => Self::Unknown(value),
+        })
+    }
+}
+
+impl std::fmt::Display for RemoveProjectEnvResponseWithSystemInternalContentHintTypeEnum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// Similar to `contentHints`, but should not be exposed to the user.
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct RemoveProjectEnvResponseWithSystemInternalContentHint {
+    /// Contains the `value` of the env variable, encrypted with a special key to make decryption possible in the subscriber Lambda.
+    #[serde(rename = "encryptedValue")]
+    pub encrypted_value: String,
+    #[serde(rename = "type")]
+    pub type_: RemoveProjectEnvResponseWithSystemInternalContentHintTypeEnum,
+}
+
+impl RemoveProjectEnvResponseWithSystemInternalContentHint {
+    pub fn new(
+        encrypted_value: String,
+        type_: RemoveProjectEnvResponseWithSystemInternalContentHintTypeEnum,
+    ) -> Self {
+        Self {
+            encrypted_value,
+            type_,
+        }
     }
 }

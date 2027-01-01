@@ -16,30 +16,12 @@ impl<'de> serde::Deserialize<'de>
     for GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValue
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Vec<String>>(value.clone()) {
-            let candidate = Self::StringArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValue branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.offer::<Vec<String>>(Self::StringArray);
+        choice
+            .closest("GetFirewallConfigResponseConditionsItemConditionGroupItemConditionsItemValue")
     }
 }
 
@@ -294,5 +276,24 @@ impl<'de> serde::Deserialize<'de> for GetFirewallConfigResponseCrsLfiActionEnum 
             "log" => Self::Log,
             _ => Self::Unknown(value),
         })
+    }
+}
+
+impl std::fmt::Display for GetFirewallConfigResponseCrsLfiActionEnum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// Local File Inclusion Attack \- Prevent unauthorized access to local files through web applications.
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct GetFirewallConfigResponseCrsLfi {
+    pub action: GetFirewallConfigResponseCrsLfiActionEnum,
+    pub active: bool,
+}
+
+impl GetFirewallConfigResponseCrsLfi {
+    pub fn new(action: GetFirewallConfigResponseCrsLfiActionEnum, active: bool) -> Self {
+        Self { action, active }
     }
 }

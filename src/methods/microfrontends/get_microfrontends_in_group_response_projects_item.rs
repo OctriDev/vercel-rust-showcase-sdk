@@ -85,7 +85,6 @@ pub struct GetMicrofrontendsInGroupResponseProjectsItem {
         Option<Vec<GetMicrofrontendsInGroupResponseProjectsItemConnectConfigurationsItem>>,
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<f64>,
-    /// Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemCreator` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub creator: Option<GetMicrofrontendsInGroupResponseProjectsItemCreator>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -152,7 +151,6 @@ pub struct GetMicrofrontendsInGroupResponseProjectsItem {
     pub enable_production_feedback: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub env: Option<Vec<GetMicrofrontendsInGroupResponseProjectsItemEnvItem>>,
-    /// Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemExpiration` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expiration: Option<GetMicrofrontendsInGroupResponseProjectsItemExpiration>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -201,12 +199,10 @@ pub struct GetMicrofrontendsInGroupResponseProjectsItem {
     #[serde(rename = "latestDeployments", skip_serializing_if = "Option::is_none")]
     pub latest_deployments:
         Option<Vec<GetMicrofrontendsInGroupResponseProjectsItemLatestDeploymentsItem>>,
-    /// Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemLink` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub link: Option<GetMicrofrontendsInGroupResponseProjectsItemLink>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub live: Option<bool>,
-    /// Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub microfrontends: Option<GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends>,
     pub name: String,
@@ -361,7 +357,6 @@ pub struct GetMicrofrontendsInGroupResponseProjectsItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub transfer_to_account_id: Option<String>,
-    /// Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemTrustedIps` API schema.
     #[serde(
         rename = "trustedIps",
         skip_serializing_if = "Option::is_none",

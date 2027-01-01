@@ -4,7 +4,7 @@
 use super::*;
 
 impl std::fmt::Display
-    for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValuePlanEnum
+    for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValuePlanEnum
 {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
@@ -12,7 +12,7 @@ impl std::fmt::Display
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
-pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadyStateEnum
+pub enum ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadyStateEnum
 {
     #[default]
     Blocked,
@@ -25,7 +25,9 @@ pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIte
     Unknown(String),
 }
 
-impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadyStateEnum {
+impl
+    ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadyStateEnum
+{
     pub fn as_str(&self) -> &str {
         match self {
             Self::Blocked => "BLOCKED",
@@ -40,7 +42,7 @@ impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTar
     }
 }
 
-impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadyStateEnum {
+impl serde::Serialize for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadyStateEnum {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -49,7 +51,7 @@ impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunction
     }
 }
 
-impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadyStateEnum {
+impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadyStateEnum {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
@@ -68,14 +70,14 @@ impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemServer
     }
 }
 
-impl std::fmt::Display for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadyStateEnum {
+impl std::fmt::Display for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadyStateEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
-pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadySubstateEnum
+pub enum ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadySubstateEnum
 {
     #[default]
     Promoted,
@@ -84,7 +86,7 @@ pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsIte
     Unknown(String),
 }
 
-impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadySubstateEnum {
+impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadySubstateEnum {
     pub fn as_str(&self) -> &str {
         match self {
             Self::Promoted => "PROMOTED",
@@ -95,7 +97,7 @@ impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTar
     }
 }
 
-impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadySubstateEnum {
+impl serde::Serialize for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadySubstateEnum {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -104,7 +106,7 @@ impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunction
     }
 }
 
-impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadySubstateEnum {
+impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadySubstateEnum {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
@@ -119,21 +121,20 @@ impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemServer
     }
 }
 
-impl std::fmt::Display for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadySubstateEnum {
+impl std::fmt::Display for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadySubstateEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
-pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueTypeEnum
-{
+pub enum ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueTypeEnum {
     #[default]
     Lambdas,
     Unknown(String),
 }
 
-impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueTypeEnum {
+impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueTypeEnum {
     pub fn as_str(&self) -> &str {
         match self {
             Self::Lambdas => "LAMBDAS",
@@ -143,7 +144,7 @@ impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTar
 }
 
 impl serde::Serialize
-    for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueTypeEnum
+    for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueTypeEnum
 {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
@@ -154,7 +155,7 @@ impl serde::Serialize
 }
 
 impl<'de> serde::Deserialize<'de>
-    for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueTypeEnum
+    for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueTypeEnum
 {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
@@ -169,7 +170,7 @@ impl<'de> serde::Deserialize<'de>
 }
 
 impl std::fmt::Display
-    for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueTypeEnum
+    for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueTypeEnum
 {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
@@ -177,27 +178,27 @@ impl std::fmt::Display
 }
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValue {
+pub struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValue {
     #[serde(skip_serializing_if = "Option::is_none")]
     pub alias: Option<Vec<String>>,
     #[serde(rename = "aliasAssigned", skip_serializing_if = "Option::is_none", default)]
-    pub alias_assigned: Option<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasAssigned>,
+    pub alias_assigned: Option<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasAssigned>,
     #[serde(rename = "aliasError", skip_serializing_if = "Option::is_none", default)]
-    pub alias_error: Option<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueAliasError>,
+    pub alias_error: Option<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueAliasError>,
     #[serde(rename = "aliasFinal", skip_serializing_if = "Option::is_none", default)]
     pub alias_final: Option<String>,
     #[serde(rename = "automaticAliases", skip_serializing_if = "Option::is_none")]
     pub automatic_aliases: Option<Vec<String>>,
     #[serde(rename = "branchMatcher", skip_serializing_if = "Option::is_none")]
-    pub branch_matcher: Option<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueBranchMatcher>,
+    pub branch_matcher: Option<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueBranchMatcher>,
     #[serde(rename = "buildingAt", skip_serializing_if = "Option::is_none")]
     pub building_at: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub builds: Option<Vec<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueBuildsItem>>,
+    pub builds: Option<Vec<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueBuildsItem>>,
     #[serde(rename = "checksConclusion", skip_serializing_if = "Option::is_none")]
-    pub checks_conclusion: Option<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueChecksConclusionEnum>,
+    pub checks_conclusion: Option<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueChecksConclusionEnum>,
     #[serde(rename = "checksState", skip_serializing_if = "Option::is_none")]
-    pub checks_state: Option<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueChecksStateEnum>,
+    pub checks_state: Option<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueChecksStateEnum>,
     #[serde(rename = "connectBuildsEnabled", skip_serializing_if = "Option::is_none")]
     pub connect_builds_enabled: Option<bool>,
     #[serde(rename = "connectConfigurationId", skip_serializing_if = "Option::is_none")]
@@ -206,7 +207,7 @@ pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     pub created_at: f64,
     #[serde(rename = "createdIn")]
     pub created_in: String,
-    pub creator: Option<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueCreator>,
+    pub creator: Option<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueCreator>,
     #[serde(rename = "deletedAt", skip_serializing_if = "Option::is_none")]
     pub deleted_at: Option<f64>,
     #[serde(rename = "deploymentHostname")]
@@ -220,8 +221,8 @@ pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     pub monorepo_manager: Option<String>,
     pub name: String,
     #[serde(rename = "oidcTokenClaims", skip_serializing_if = "Option::is_none")]
-    pub oidc_token_claims: Option<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueOidcTokenClaims>,
-    pub plan: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValuePlanEnum,
+    pub oidc_token_claims: Option<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueOidcTokenClaims>,
+    pub plan: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValuePlanEnum,
     /// Whether or not preview comments are enabled for the deployment
     #[serde(rename = "previewCommentsEnabled", skip_serializing_if = "Option::is_none")]
     pub preview_comments_enabled: Option<bool>,
@@ -229,9 +230,9 @@ pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     #[serde(rename = "readyAt", skip_serializing_if = "Option::is_none")]
     pub ready_at: Option<f64>,
     #[serde(rename = "readyState")]
-    pub ready_state: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadyStateEnum,
+    pub ready_state: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadyStateEnum,
     #[serde(rename = "readySubstate", skip_serializing_if = "Option::is_none")]
-    pub ready_substate: Option<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueReadySubstateEnum>,
+    pub ready_substate: Option<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueReadySubstateEnum>,
     #[serde(rename = "requestedAt", skip_serializing_if = "Option::is_none")]
     pub requested_at: Option<f64>,
     #[serde(skip_serializing_if = "Option::is_none", default)]
@@ -239,7 +240,7 @@ pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     #[serde(rename = "teamId", skip_serializing_if = "Option::is_none", default)]
     pub team_id: Option<String>,
     #[serde(rename = "type")]
-    pub type_: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemTargetsValueTypeEnum,
+    pub type_: ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemTargetsValueTypeEnum,
     pub url: String,
     /// Present for user creators; omitted for app/integration/system creators.
     #[serde(rename = "userId", skip_serializing_if = "Option::is_none")]

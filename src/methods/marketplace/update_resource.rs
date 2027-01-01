@@ -49,8 +49,6 @@ impl UpdateResourceParams {
 ///
 /// # Arguments
 ///
-/// * `notification` - Typed representation of the
-///   `UpdateResourceRequestNotification` API schema.
 /// * `custom_claims` - Custom claims embedded in the resource tokens Vercel
 ///   mints for this resource.
 pub fn update_resource(
@@ -335,37 +333,12 @@ pub enum UpdateResourceCustomClaimsClaimRulesItemClaimsValue {
 
 impl<'de> serde::Deserialize<'de> for UpdateResourceCustomClaimsClaimRulesItemClaimsValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<bool>(value.clone()) {
-            let candidate = Self::Bool(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Vec<String>>(value.clone()) {
-            let candidate = Self::StringArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no UpdateResourceCustomClaimsClaimRulesItemClaimsValue branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.offer::<bool>(Self::Bool);
+        choice.offer::<Vec<String>>(Self::StringArray);
+        choice.closest("UpdateResourceCustomClaimsClaimRulesItemClaimsValue")
     }
 }
 
@@ -384,5 +357,35 @@ impl ::std::convert::From<f64> for UpdateResourceCustomClaimsClaimRulesItemClaim
 impl ::std::convert::From<bool> for UpdateResourceCustomClaimsClaimRulesItemClaimsValue {
     fn from(value: bool) -> Self {
         Self::Bool(value)
+    }
+}
+
+impl ::std::convert::From<Vec<String>> for UpdateResourceCustomClaimsClaimRulesItemClaimsValue {
+    fn from(value: Vec<String>) -> Self {
+        Self::StringArray(value)
+    }
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct UpdateResourceCustomClaimsClaimRulesItem {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub when: Option<UpdateResourceCustomClaimsClaimRulesItemWhen>,
+    /// Claims to set (string, number, boolean, or array of strings), shallow-merged over earlier
+    /// rules and over the default claims. `null` removes a claim. Reserved claims cannot be set;
+    /// `aud` and `sub` can be overridden with a string but not removed.
+    pub claims: std::collections::HashMap<
+        String,
+        Option<UpdateResourceCustomClaimsClaimRulesItemClaimsValue>,
+    >,
+}
+
+impl UpdateResourceCustomClaimsClaimRulesItem {
+    pub fn new(
+        claims: std::collections::HashMap<
+            String,
+            Option<UpdateResourceCustomClaimsClaimRulesItemClaimsValue>,
+        >,
+    ) -> Self {
+        Self { when: None, claims }
     }
 }

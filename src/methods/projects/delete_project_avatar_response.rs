@@ -81,7 +81,6 @@ pub struct DeleteProjectAvatarResponse {
     pub connect_configurations: Option<Vec<DeleteProjectAvatarResponseConnectConfigurationsItem>>,
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<f64>,
-    /// Typed representation of the `DeleteProjectAvatarResponseCreator` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub creator: Option<DeleteProjectAvatarResponseCreator>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -146,7 +145,6 @@ pub struct DeleteProjectAvatarResponse {
     pub enable_production_feedback: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub env: Option<Vec<DeleteProjectAvatarResponseEnvItem>>,
-    /// Typed representation of the `DeleteProjectAvatarResponseExpiration` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expiration: Option<DeleteProjectAvatarResponseExpiration>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -192,12 +190,10 @@ pub struct DeleteProjectAvatarResponse {
     pub last_rollback_target: Option<serde_json::Value>,
     #[serde(rename = "latestDeployments", skip_serializing_if = "Option::is_none")]
     pub latest_deployments: Option<Vec<DeleteProjectAvatarResponseLatestDeploymentsItem>>,
-    /// Typed representation of the `DeleteProjectAvatarResponseLink` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub link: Option<DeleteProjectAvatarResponseLink>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub live: Option<bool>,
-    /// Typed representation of the `DeleteProjectAvatarResponseMicrofrontends` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub microfrontends: Option<DeleteProjectAvatarResponseMicrofrontends>,
     pub name: String,
@@ -343,7 +339,6 @@ pub struct DeleteProjectAvatarResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub transfer_to_account_id: Option<String>,
-    /// Typed representation of the `DeleteProjectAvatarResponseTrustedIps` API schema.
     #[serde(
         rename = "trustedIps",
         skip_serializing_if = "Option::is_none",

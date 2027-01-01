@@ -32,6 +32,16 @@ impl UploadFile {
 
 /// Builds a multipart/form-data body. Each part retains its field name,
 /// optional filename, optional media type, and bytes.
+/// A line that no part of a form is likely to hold.
+pub fn form_boundary() -> String {
+    format!(
+        "octri-{:08x}{:08x}{:08x}",
+        rand_u32(),
+        rand_u32(),
+        rand_u32()
+    )
+}
+
 pub fn build_multipart(parts: &[MultipartPart], boundary: &str) -> Vec<u8> {
     let mut out: Vec<u8> = Vec::new();
     for part in parts {

@@ -186,7 +186,6 @@ pub struct CreateLogDrainResponse {
     /// The sampling rate of log drain
     #[serde(rename = "samplingRate", skip_serializing_if = "Option::is_none")]
     pub sampling_rate: Option<f64>,
-    /// Typed representation of the `CreateLogDrainResponseSource` API schema.
     pub source: CreateLogDrainResponseSource,
     /// The sources from which logs are currently being delivered to this log drain.
     #[serde(skip_serializing_if = "Option::is_none")]

@@ -3,248 +3,6 @@
 
 use super::*;
 
-#[derive(Debug, Clone, serde::Serialize)]
-#[serde(untagged)]
-pub enum UpdateFirewallConfig {
-    FirewallEnabled(Box<UpdateFirewallConfigFirewallEnabled>),
-    RulesInsert(Box<UpdateFirewallConfigRulesInsert>),
-    RulesUpdate(Box<UpdateFirewallConfigRulesUpdate>),
-    RulesRemove(Box<UpdateFirewallConfigRulesRemove>),
-    RulesPriority(Box<UpdateFirewallConfigRulesPriority>),
-    CrsUpdate(Box<UpdateFirewallConfigCrsUpdate>),
-    CrsDisable(Box<UpdateFirewallConfigCrsDisable>),
-    IpInsert(Box<UpdateFirewallConfigIpInsert>),
-    IpUpdate(Box<UpdateFirewallConfigIpUpdate>),
-    IpRemove(Box<UpdateFirewallConfigIpRemove>),
-    ManagedRulesUpdate(Box<UpdateFirewallConfigManagedRulesUpdate>),
-    WithActionMitigateRateLimitAndId(Box<UpdateFirewallConfigWithActionMitigateRateLimitAndId>),
-    WithStringValueAndStringActionAndId(
-        Box<UpdateFirewallConfigWithStringValueAndStringActionAndId>,
-    ),
-    WithNumberValue(Box<UpdateFirewallConfigWithNumberValue>),
-    WithIdSd(Box<UpdateFirewallConfigWithIdSd>),
-    WithStringValueAndOptionalId(Box<UpdateFirewallConfigWithStringValueAndOptionalId>),
-    WithValueHostnameAndOptionalId(Box<UpdateFirewallConfigWithValueHostnameAndOptionalId>),
-    WithValueHostnameAndId(Box<UpdateFirewallConfigWithValueHostnameAndId>),
-    WithIdAiBotsAndObjectValue(Box<UpdateFirewallConfigWithIdAiBotsAndObjectValue>),
-    WithObjectMapValue(Box<UpdateFirewallConfigWithObjectMapValue>),
-    WithBooleanValue(Box<UpdateFirewallConfigWithBooleanValue>),
-    WithChoiceValue(Box<UpdateFirewallConfigWithChoiceValue>),
-}
-
-impl<'de> serde::Deserialize<'de> for UpdateFirewallConfig {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigFirewallEnabled>>(value.clone())
-        {
-            let candidate = Self::FirewallEnabled(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigRulesInsert>>(value.clone())
-        {
-            let candidate = Self::RulesInsert(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigRulesUpdate>>(value.clone())
-        {
-            let candidate = Self::RulesUpdate(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigRulesRemove>>(value.clone())
-        {
-            let candidate = Self::RulesRemove(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigRulesPriority>>(value.clone())
-        {
-            let candidate = Self::RulesPriority(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigCrsUpdate>>(value.clone())
-        {
-            let candidate = Self::CrsUpdate(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigCrsDisable>>(value.clone())
-        {
-            let candidate = Self::CrsDisable(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigIpInsert>>(value.clone())
-        {
-            let candidate = Self::IpInsert(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigIpUpdate>>(value.clone())
-        {
-            let candidate = Self::IpUpdate(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigIpRemove>>(value.clone())
-        {
-            let candidate = Self::IpRemove(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigManagedRulesUpdate>>(value.clone())
-        {
-            let candidate = Self::ManagedRulesUpdate(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<UpdateFirewallConfigWithActionMitigateRateLimitAndId>,
-        >(value.clone())
-        {
-            let candidate = Self::WithActionMitigateRateLimitAndId(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<UpdateFirewallConfigWithStringValueAndStringActionAndId>,
-        >(value.clone())
-        {
-            let candidate = Self::WithStringValueAndStringActionAndId(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigWithNumberValue>>(value.clone())
-        {
-            let candidate = Self::WithNumberValue(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigWithIdSd>>(value.clone())
-        {
-            let candidate = Self::WithIdSd(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<UpdateFirewallConfigWithStringValueAndOptionalId>,
-        >(value.clone())
-        {
-            let candidate = Self::WithStringValueAndOptionalId(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<UpdateFirewallConfigWithValueHostnameAndOptionalId>,
-        >(value.clone())
-        {
-            let candidate = Self::WithValueHostnameAndOptionalId(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigWithValueHostnameAndId>>(value.clone())
-        {
-            let candidate = Self::WithValueHostnameAndId(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<UpdateFirewallConfigWithIdAiBotsAndObjectValue>,
-        >(value.clone())
-        {
-            let candidate = Self::WithIdAiBotsAndObjectValue(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigWithObjectMapValue>>(value.clone())
-        {
-            let candidate = Self::WithObjectMapValue(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigWithBooleanValue>>(value.clone())
-        {
-            let candidate = Self::WithBooleanValue(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateFirewallConfigWithChoiceValue>>(value.clone())
-        {
-            let candidate = Self::WithChoiceValue(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom("no UpdateFirewallConfig branch accepts this payload")
-        })
-    }
-}
-
 impl ::std::convert::From<Box<UpdateFirewallConfigFirewallEnabled>> for UpdateFirewallConfig {
     fn from(value: Box<UpdateFirewallConfigFirewallEnabled>) -> Self {
         Self::FirewallEnabled(value)
@@ -344,5 +102,47 @@ impl ::std::convert::From<Box<UpdateFirewallConfigWithStringValueAndOptionalId>>
 {
     fn from(value: Box<UpdateFirewallConfigWithStringValueAndOptionalId>) -> Self {
         Self::WithStringValueAndOptionalId(value)
+    }
+}
+
+impl ::std::convert::From<Box<UpdateFirewallConfigWithValueHostnameAndOptionalId>>
+    for UpdateFirewallConfig
+{
+    fn from(value: Box<UpdateFirewallConfigWithValueHostnameAndOptionalId>) -> Self {
+        Self::WithValueHostnameAndOptionalId(value)
+    }
+}
+
+impl ::std::convert::From<Box<UpdateFirewallConfigWithValueHostnameAndId>>
+    for UpdateFirewallConfig
+{
+    fn from(value: Box<UpdateFirewallConfigWithValueHostnameAndId>) -> Self {
+        Self::WithValueHostnameAndId(value)
+    }
+}
+
+impl ::std::convert::From<Box<UpdateFirewallConfigWithIdAiBotsAndObjectValue>>
+    for UpdateFirewallConfig
+{
+    fn from(value: Box<UpdateFirewallConfigWithIdAiBotsAndObjectValue>) -> Self {
+        Self::WithIdAiBotsAndObjectValue(value)
+    }
+}
+
+impl ::std::convert::From<Box<UpdateFirewallConfigWithObjectMapValue>> for UpdateFirewallConfig {
+    fn from(value: Box<UpdateFirewallConfigWithObjectMapValue>) -> Self {
+        Self::WithObjectMapValue(value)
+    }
+}
+
+impl ::std::convert::From<Box<UpdateFirewallConfigWithBooleanValue>> for UpdateFirewallConfig {
+    fn from(value: Box<UpdateFirewallConfigWithBooleanValue>) -> Self {
+        Self::WithBooleanValue(value)
+    }
+}
+
+impl ::std::convert::From<Box<UpdateFirewallConfigWithChoiceValue>> for UpdateFirewallConfig {
+    fn from(value: Box<UpdateFirewallConfigWithChoiceValue>) -> Self {
+        Self::WithChoiceValue(value)
     }
 }

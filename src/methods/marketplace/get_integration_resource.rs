@@ -77,37 +77,12 @@ impl<'de> serde::Deserialize<'de>
     for GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Vec<String>>(value.clone()) {
-            let candidate = Self::StringArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<bool>(value.clone()) {
-            let candidate = Self::Bool(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.offer::<Vec<String>>(Self::StringArray);
+        choice.offer::<bool>(Self::Bool);
+        choice.closest("GetIntegrationResourceResponseCustomClaimsClaimRulesItemClaimsValue")
     }
 }
 
@@ -217,48 +192,13 @@ pub enum GetIntegrationResourceResponseMetadataValue {
 
 impl<'de> serde::Deserialize<'de> for GetIntegrationResourceResponseMetadataValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Vec<String>>(value.clone()) {
-            let candidate = Self::StringArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Vec<f64>>(value.clone()) {
-            let candidate = Self::NumberArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<bool>(value.clone()) {
-            let candidate = Self::Bool(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no GetIntegrationResourceResponseMetadataValue branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.offer::<Vec<String>>(Self::StringArray);
+        choice.offer::<Vec<f64>>(Self::NumberArray);
+        choice.offer::<bool>(Self::Bool);
+        choice.closest("GetIntegrationResourceResponseMetadataValue")
     }
 }
 
@@ -333,5 +273,53 @@ impl<'de> serde::Deserialize<'de> for GetIntegrationResourceResponseNotification
             "warn" => Self::Warn,
             _ => Self::Unknown(value),
         })
+    }
+}
+
+impl std::fmt::Display for GetIntegrationResourceResponseNotificationLevelEnum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// The notification, if set, displayed to the user when viewing the resource in Vercel
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct GetIntegrationResourceResponseNotification {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub href: Option<String>,
+    pub level: GetIntegrationResourceResponseNotificationLevelEnum,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
+    pub title: String,
+}
+
+impl GetIntegrationResourceResponseNotification {
+    pub fn new(level: GetIntegrationResourceResponseNotificationLevelEnum, title: String) -> Self {
+        Self {
+            href: None,
+            level,
+            message: None,
+            title,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum {
+    #[default]
+    Development,
+    Preview,
+    Production,
+    Unknown(String),
+}
+
+impl GetIntegrationResourceResponseProtocolSettingsAuthenticationAppUrlsItemTargetEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Development => "development",
+            Self::Preview => "preview",
+            Self::Production => "production",
+            Self::Unknown(value) => value.as_str(),
+        }
     }
 }

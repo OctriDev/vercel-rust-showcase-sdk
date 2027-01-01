@@ -83,6 +83,7 @@ pub fn list_billing_charges(
             media_type: "application/jsonl",
             chunk_domain: "bytes",
             declares_errors: false,
+            error_frames: true,
         },
     )?;
     Ok(upstream.filter_map(|res| match res {

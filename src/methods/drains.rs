@@ -10,7 +10,6 @@ mod get_drains_response_drains_object_list_with_item_uri_item_sampling_item_type
 mod get_drains_response_drains_object_list_without_configuration_uri_item_status_enum_serialize;
 mod test;
 mod update_drain;
-mod update_drain_status_enum_display;
 
 pub use create_drain::*;
 pub use get_drains::*;

@@ -55,6 +55,8 @@ impl UpdateResourceSecretsParams {
 /// # Deprecated
 ///
 /// This operation is deprecated and may be removed in a future release.
+#[deprecated = "this operation may be removed in a future release"]
+#[allow(deprecated)]
 pub fn update_resource_secrets(
     config: &ClientConfig,
     params: UpdateResourceSecretsParams,
@@ -65,6 +67,8 @@ pub fn update_resource_secrets(
 
 /// Calls [`update_resource_secrets`] and returns the whole response envelope: the data with
 /// its status code, headers, request ID, latency and attempt count.
+#[deprecated = "this operation may be removed in a future release"]
+#[allow(deprecated)]
 pub fn update_resource_secrets_with_response(
     config: &ClientConfig,
     params: UpdateResourceSecretsParams,
@@ -250,28 +254,10 @@ pub enum UpdateResourceSecretsValue {
 
 impl<'de> serde::Deserialize<'de> for UpdateResourceSecretsValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<Vec<UpdateResourceSecretsItem>>(value.clone())
-        {
-            let candidate = Self::UpdateResourceSecretsItemArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateResourceSecretsObject>>(value.clone())
-        {
-            let candidate = Self::UpdateResourceSecretsObject(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom("no UpdateResourceSecretsValue branch accepts this payload")
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<UpdateResourceSecretsItem>>(Self::UpdateResourceSecretsItemArray);
+        choice.offer::<Box<UpdateResourceSecretsObject>>(Self::UpdateResourceSecretsObject);
+        choice.closest("UpdateResourceSecretsValue")
     }
 }
 

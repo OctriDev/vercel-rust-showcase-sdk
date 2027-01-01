@@ -141,49 +141,12 @@ impl<'de> serde::Deserialize<'de>
     for ListFlagVersionsResponseVersionsItemDataEnvironmentsValueFallthrough
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Box<ListFlagVersionsResponseVersionsItemDataEnvironmentsValueFallthroughVariant>,
-        >(value.clone())
-        {
-            let candidate = Self::Variant(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<ListFlagVersionsResponseVersionsItemDataEnvironmentsValueFallthroughSplit>,
-        >(value.clone())
-        {
-            let candidate = Self::Split(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<ListFlagVersionsResponseVersionsItemDataEnvironmentsValueFallthroughRollout>,
-        >(value.clone())
-        {
-            let candidate = Self::Rollout(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<ListFlagVersionsResponseVersionsItemDataEnvironmentsValueFallthroughExperiment>,
-        >(value.clone())
-        {
-            let candidate = Self::Experiment(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no ListFlagVersionsResponseVersionsItemDataEnvironmentsValueFallthrough branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<ListFlagVersionsResponseVersionsItemDataEnvironmentsValueFallthroughVariant>>(Self::Variant);
+        choice.offer::<Box<ListFlagVersionsResponseVersionsItemDataEnvironmentsValueFallthroughSplit>>(Self::Split);
+        choice.offer::<Box<ListFlagVersionsResponseVersionsItemDataEnvironmentsValueFallthroughRollout>>(Self::Rollout);
+        choice.offer::<Box<ListFlagVersionsResponseVersionsItemDataEnvironmentsValueFallthroughExperiment>>(Self::Experiment);
+        choice.closest("ListFlagVersionsResponseVersionsItemDataEnvironmentsValueFallthrough")
     }
 }
 
@@ -315,4 +278,33 @@ impl ListFlagVersionsResponseVersionsItemDataEnvironmentsValueReuse {
             environment,
         }
     }
+}
+
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum ListFlagVersionsResponseVersionsItemDataEnvironmentsValueRulesItemConditionsItemCmpEnum {
+    #[default]
+    Contains,
+    Endswith,
+    Eq,
+    Ex,
+    Oneof,
+    Regex,
+    Startswith,
+    After,
+    Before,
+    Contains2,
+    Containsallof,
+    Containsanyof,
+    Containsnoneof,
+    Endswith2,
+    Eq2,
+    Ex2,
+    Gt,
+    Gte,
+    Lt,
+    Lte,
+    Oneof2,
+    Regex2,
+    Startswith2,
+    Unknown(String),
 }

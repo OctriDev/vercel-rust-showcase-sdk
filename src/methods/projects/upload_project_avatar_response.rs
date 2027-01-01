@@ -81,7 +81,6 @@ pub struct UploadProjectAvatarResponse {
     pub connect_configurations: Option<Vec<UploadProjectAvatarResponseConnectConfigurationsItem>>,
     #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
     pub created_at: Option<f64>,
-    /// Typed representation of the `UploadProjectAvatarResponseCreator` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub creator: Option<UploadProjectAvatarResponseCreator>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -146,7 +145,6 @@ pub struct UploadProjectAvatarResponse {
     pub enable_production_feedback: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub env: Option<Vec<UploadProjectAvatarResponseEnvItem>>,
-    /// Typed representation of the `UploadProjectAvatarResponseExpiration` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expiration: Option<UploadProjectAvatarResponseExpiration>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -192,12 +190,10 @@ pub struct UploadProjectAvatarResponse {
     pub last_rollback_target: Option<serde_json::Value>,
     #[serde(rename = "latestDeployments", skip_serializing_if = "Option::is_none")]
     pub latest_deployments: Option<Vec<UploadProjectAvatarResponseLatestDeploymentsItem>>,
-    /// Typed representation of the `UploadProjectAvatarResponseLink` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub link: Option<UploadProjectAvatarResponseLink>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub live: Option<bool>,
-    /// Typed representation of the `UploadProjectAvatarResponseMicrofrontends` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub microfrontends: Option<UploadProjectAvatarResponseMicrofrontends>,
     pub name: String,
@@ -343,7 +339,6 @@ pub struct UploadProjectAvatarResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub transfer_to_account_id: Option<String>,
-    /// Typed representation of the `UploadProjectAvatarResponseTrustedIps` API schema.
     #[serde(
         rename = "trustedIps",
         skip_serializing_if = "Option::is_none",

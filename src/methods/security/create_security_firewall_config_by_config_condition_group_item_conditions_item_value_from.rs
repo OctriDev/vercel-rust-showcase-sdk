@@ -3,18 +3,6 @@
 
 use super::*;
 
-impl ::std::convert::From<String> for CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItemConditionsItemValue {
-    fn from(value: String) -> Self {
-        Self::String(value)
-    }
-}
-
-impl ::std::convert::From<f64> for CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItemConditionsItemValue {
-    fn from(value: f64) -> Self {
-        Self::Number(value)
-    }
-}
-
 impl ::std::convert::From<Vec<String>> for CreateSecurityFirewallConfigByConfigVersionActivateResponseConditionsItemConditionGroupItemConditionsItemValue {
     fn from(value: Vec<String>) -> Self {
         Self::StringArray(value)
@@ -296,4 +284,14 @@ pub enum CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsMaActionE
     Deny,
     Log,
     Unknown(String),
+}
+
+impl CreateSecurityFirewallConfigByConfigVersionActivateResponseCrsMaActionEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Deny => "deny",
+            Self::Log => "log",
+            Self::Unknown(value) => value.as_str(),
+        }
+    }
 }

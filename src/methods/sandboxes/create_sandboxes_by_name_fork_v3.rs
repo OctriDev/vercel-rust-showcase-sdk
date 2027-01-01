@@ -85,8 +85,6 @@ impl CreateSandboxesByNameForkV3Params {
 ///   Required unless authenticating with an OIDC token.
 /// * `team_id` - The Team identifier to perform the request on behalf of.
 /// * `slug` - The Team slug to perform the request on behalf of.
-/// * `network_policy` - Typed representation of the
-///   `CreateSandboxesByNameForkV3RequestNetworkPolicy` API schema.
 /// * `resources` - Resources to define the VM
 /// * `ports` - List of ports to expose from the sandbox. Each port will be
 ///   accessible via a unique URL. Maximum of 15 ports can be exposed.

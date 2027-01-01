@@ -168,7 +168,6 @@ pub struct CreateIntegrationStoreDirectResponseStoreCapabilities {
     pub mcp_readonly: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub projects: Option<bool>,
-    /// Typed representation of the `CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation` API schema.
     #[serde(rename = "secretRotation", skip_serializing_if = "Option::is_none")]
     pub secret_rotation:
         Option<CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation>,
@@ -262,5 +261,40 @@ impl<'de> serde::Deserialize<'de>
 impl std::fmt::Display for CreateIntegrationStoreDirectResponseStoreExternalResourceStatusEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
+    }
+}
+
+#[derive(Debug, Clone, serde::Serialize)]
+#[serde(untagged)]
+pub enum CreateIntegrationStoreDirectResponseStoreMetadataValue {
+    String(String),
+    #[serde(serialize_with = "crate::client::plain_number")]
+    Number(f64),
+    StringArray(Vec<String>),
+    NumberArray(Vec<f64>),
+    Bool(bool),
+}
+
+impl<'de> serde::Deserialize<'de> for CreateIntegrationStoreDirectResponseStoreMetadataValue {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.offer::<Vec<String>>(Self::StringArray);
+        choice.offer::<Vec<f64>>(Self::NumberArray);
+        choice.offer::<bool>(Self::Bool);
+        choice.closest("CreateIntegrationStoreDirectResponseStoreMetadataValue")
+    }
+}
+
+impl ::std::convert::From<String> for CreateIntegrationStoreDirectResponseStoreMetadataValue {
+    fn from(value: String) -> Self {
+        Self::String(value)
+    }
+}
+
+impl ::std::convert::From<f64> for CreateIntegrationStoreDirectResponseStoreMetadataValue {
+    fn from(value: f64) -> Self {
+        Self::Number(value)
     }
 }

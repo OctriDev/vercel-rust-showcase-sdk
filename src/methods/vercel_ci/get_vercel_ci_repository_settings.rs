@@ -238,63 +238,23 @@ pub enum GetVercelCiRepositorySettingsResponseProvider {
 
 impl<'de> serde::Deserialize<'de> for GetVercelCiRepositorySettingsResponseProvider {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Box<GetVercelCiRepositorySettingsResponseProviderBitbucketEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::BitbucketEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<GetVercelCiRepositorySettingsResponseProviderCursorOriginEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::CursorOriginEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<GetVercelCiRepositorySettingsResponseProviderGithubEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::GithubEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<GetVercelCiRepositorySettingsResponseProviderGitlabEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::GitlabEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<GetVercelCiRepositorySettingsResponseProviderVercelEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::VercelEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no GetVercelCiRepositorySettingsResponseProvider branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<GetVercelCiRepositorySettingsResponseProviderBitbucketEnum>>(
+            Self::BitbucketEnum,
+        );
+        choice.offer::<Box<GetVercelCiRepositorySettingsResponseProviderCursorOriginEnum>>(
+            Self::CursorOriginEnum,
+        );
+        choice.offer::<Box<GetVercelCiRepositorySettingsResponseProviderGithubEnum>>(
+            Self::GithubEnum,
+        );
+        choice.offer::<Box<GetVercelCiRepositorySettingsResponseProviderGitlabEnum>>(
+            Self::GitlabEnum,
+        );
+        choice.offer::<Box<GetVercelCiRepositorySettingsResponseProviderVercelEnum>>(
+            Self::VercelEnum,
+        );
+        choice.closest("GetVercelCiRepositorySettingsResponseProvider")
     }
 }
 
@@ -350,4 +310,22 @@ pub struct GetVercelCiRepositorySettingsResponse {
     pub ci_enabled_at: Option<f64>,
     #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<f64>,
+}
+
+impl GetVercelCiRepositorySettingsResponse {
+    pub fn new(
+        provider: GetVercelCiRepositorySettingsResponseProvider,
+        organization_id: String,
+        repository: String,
+        ci_enabled: bool,
+    ) -> Self {
+        Self {
+            provider,
+            organization_id,
+            repository,
+            ci_enabled,
+            ci_enabled_at: None,
+            updated_at: None,
+        }
+    }
 }

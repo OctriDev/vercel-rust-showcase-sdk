@@ -280,3 +280,10 @@ fn log_now_millis() -> u64 {
         .map(|d| d.as_millis() as u64)
         .unwrap_or(0)
 }
+
+/// Whether a frame is an object that says what went wrong, instead of an event.
+fn is_error_frame(data: &str) -> bool {
+    data.contains("\"error\"")
+        && serde_json::from_str::<serde_json::Value>(data)
+            .is_ok_and(|frame| frame["error"].is_object())
+}

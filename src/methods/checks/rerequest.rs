@@ -44,6 +44,8 @@ impl RerequestCheckParams {
 /// # Deprecated
 ///
 /// This operation is deprecated and may be removed in a future release.
+#[deprecated = "this operation may be removed in a future release"]
+#[allow(deprecated)]
 pub fn rerequest_check(
     config: &ClientConfig,
     params: RerequestCheckParams,
@@ -54,6 +56,8 @@ pub fn rerequest_check(
 
 /// Calls [`rerequest_check`] and returns the whole response envelope: the data with
 /// its status code, headers, request ID, latency and attempt count.
+#[deprecated = "this operation may be removed in a future release"]
+#[allow(deprecated)]
 pub fn rerequest_check_with_response(
     config: &ClientConfig,
     params: RerequestCheckParams,

@@ -59,6 +59,8 @@ impl CreateCheckParams {
 /// # Deprecated
 ///
 /// This operation is deprecated and may be removed in a future release.
+#[deprecated = "this operation may be removed in a future release"]
+#[allow(deprecated)]
 pub fn create_check(
     config: &ClientConfig,
     params: CreateCheckParams,
@@ -69,6 +71,8 @@ pub fn create_check(
 
 /// Calls [`create_check`] and returns the whole response envelope: the data with
 /// its status code, headers, request ID, latency and attempt count.
+#[deprecated = "this operation may be removed in a future release"]
+#[allow(deprecated)]
 pub fn create_check_with_response(
     config: &ClientConfig,
     params: CreateCheckParams,

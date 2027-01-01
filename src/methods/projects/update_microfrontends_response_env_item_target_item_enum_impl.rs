@@ -2,6 +2,7 @@
 // This file is machine-generated from your OpenAPI spec.
 
 use super::*;
+use crate::types::UpdateMicrofrontendsResponseEnvItemContentHint;
 
 impl UpdateMicrofrontendsResponseEnvItemTargetItemEnum {
     pub fn as_str(&self) -> &str {
@@ -103,33 +104,10 @@ pub enum UpdateMicrofrontendsResponseEnvItemTarget {
 
 impl<'de> serde::Deserialize<'de> for UpdateMicrofrontendsResponseEnvItemTarget {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<UpdateMicrofrontendsResponseEnvItemTargetItemEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::ItemEnumArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            UpdateMicrofrontendsResponseEnvItemTargetPresetEnum,
-        >(value.clone())
-        {
-            let candidate = Self::PresetEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no UpdateMicrofrontendsResponseEnvItemTarget branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<UpdateMicrofrontendsResponseEnvItemTargetItemEnum>>(Self::ItemEnumArray);
+        choice.offer::<UpdateMicrofrontendsResponseEnvItemTargetPresetEnum>(Self::PresetEnum);
+        choice.closest("UpdateMicrofrontendsResponseEnvItemTarget")
     }
 }
 
@@ -251,4 +229,77 @@ impl std::fmt::Display for UpdateMicrofrontendsResponseEnvItemVisibilityEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct UpdateMicrofrontendsResponseEnvItem {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub comment: Option<String>,
+    #[serde(
+        rename = "configurationId",
+        skip_serializing_if = "Option::is_none",
+        default
+    )]
+    pub configuration_id: Option<String>,
+    #[serde(
+        rename = "contentHint",
+        skip_serializing_if = "Option::is_none",
+        default
+    )]
+    pub content_hint: Option<UpdateMicrofrontendsResponseEnvItemContentHint>,
+    #[serde(rename = "createdAt", skip_serializing_if = "Option::is_none")]
+    pub created_at: Option<f64>,
+    #[serde(rename = "createdBy", skip_serializing_if = "Option::is_none", default)]
+    pub created_by: Option<String>,
+    #[serde(
+        rename = "customEnvironmentIds",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub custom_environment_ids: Option<Vec<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decrypted: Option<bool>,
+    #[serde(
+        rename = "edgeConfigId",
+        skip_serializing_if = "Option::is_none",
+        default
+    )]
+    pub edge_config_id: Option<String>,
+    #[serde(
+        rename = "edgeConfigTokenId",
+        skip_serializing_if = "Option::is_none",
+        default
+    )]
+    pub edge_config_token_id: Option<String>,
+    #[serde(rename = "gitBranch", skip_serializing_if = "Option::is_none")]
+    pub git_branch: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+    /// Similar to `contentHints`, but should not be exposed to the user.
+    #[serde(
+        rename = "internalContentHint",
+        skip_serializing_if = "Option::is_none",
+        default
+    )]
+    pub internal_content_hint: Option<UpdateMicrofrontendsResponseEnvItemInternalContentHint>,
+    pub key: String,
+    /// Legacy now-encryption ciphertext, present after migration swaps value/vsmValue
+    #[serde(rename = "legacyValue", skip_serializing_if = "Option::is_none")]
+    pub legacy_value: Option<String>,
+    /// This is used to identify variables that have been migrated from type secret to sensitive.
+    #[serde(rename = "sunsetSecretId", skip_serializing_if = "Option::is_none")]
+    pub sunset_secret_id: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target: Option<UpdateMicrofrontendsResponseEnvItemTarget>,
+    #[serde(rename = "type")]
+    pub type_: UpdateMicrofrontendsResponseEnvItemTypeEnum,
+    #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
+    pub updated_at: Option<f64>,
+    #[serde(rename = "updatedBy", skip_serializing_if = "Option::is_none", default)]
+    pub updated_by: Option<String>,
+    pub value: String,
+    /// User-facing config/secret model. When set, authoritative for new code paths. Legacy rows omit this field and callers fall back to existing `type` behavior.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub visibility: Option<UpdateMicrofrontendsResponseEnvItemVisibilityEnum>,
+    #[serde(rename = "vsmValue", skip_serializing_if = "Option::is_none")]
+    pub vsm_value: Option<String>,
 }

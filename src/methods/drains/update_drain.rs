@@ -58,12 +58,6 @@ impl UpdateDrainParams {
 ///
 /// * `team_id` - The Team identifier to perform the request on behalf of.
 /// * `slug` - The Team slug to perform the request on behalf of.
-/// * `filter` - Typed representation of the `UpdateDrainRequestFilter` API
-///   schema.
-/// * `delivery` - Typed representation of the `UpdateDrainRequestDelivery` API
-///   schema.
-/// * `source` - Typed representation of the `UpdateDrainRequestSource` API
-///   schema.
 pub fn update_drain(
     config: &ClientConfig,
     params: UpdateDrainParams,
@@ -391,5 +385,11 @@ impl<'de> serde::Deserialize<'de> for UpdateDrainStatusEnum {
             "enabled" => Self::Enabled,
             _ => Self::Unknown(value),
         })
+    }
+}
+
+impl std::fmt::Display for UpdateDrainStatusEnum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
     }
 }

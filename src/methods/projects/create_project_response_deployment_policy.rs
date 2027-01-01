@@ -90,7 +90,6 @@ pub struct CreateProjectResponseDismissedToastsItem {
     #[serde(rename = "dismissedAt")]
     pub dismissed_at: f64,
     pub key: String,
-    /// Typed representation of the `CreateProjectResponseDismissedToastsItemValue` API schema.
     pub value: Option<CreateProjectResponseDismissedToastsItemValue>,
 }
 
@@ -273,5 +272,29 @@ impl<'de> serde::Deserialize<'de> for CreateProjectResponseEnvItemTargetPresetEn
 impl std::fmt::Display for CreateProjectResponseEnvItemTargetPresetEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
+    }
+}
+
+#[derive(Debug, Clone, serde::Serialize)]
+#[serde(untagged)]
+pub enum CreateProjectResponseEnvItemTarget {
+    ItemEnumArray(Vec<CreateProjectResponseEnvItemTargetItemEnum>),
+    PresetEnum(CreateProjectResponseEnvItemTargetPresetEnum),
+}
+
+impl<'de> serde::Deserialize<'de> for CreateProjectResponseEnvItemTarget {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<CreateProjectResponseEnvItemTargetItemEnum>>(Self::ItemEnumArray);
+        choice.offer::<CreateProjectResponseEnvItemTargetPresetEnum>(Self::PresetEnum);
+        choice.closest("CreateProjectResponseEnvItemTarget")
+    }
+}
+
+impl ::std::convert::From<Vec<CreateProjectResponseEnvItemTargetItemEnum>>
+    for CreateProjectResponseEnvItemTarget
+{
+    fn from(value: Vec<CreateProjectResponseEnvItemTargetItemEnum>) -> Self {
+        Self::ItemEnumArray(value)
     }
 }

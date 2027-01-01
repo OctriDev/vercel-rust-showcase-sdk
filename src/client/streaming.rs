@@ -112,6 +112,7 @@ pub fn sdk_stream(
             media_type: "text/event-stream",
             chunk_domain: "text",
             declares_errors: false,
+            error_frames: false,
         },
     )
 }
@@ -124,6 +125,9 @@ pub(crate) struct StreamShape<'a> {
     pub media_type: &'a str,
     pub chunk_domain: &'a str,
     pub declares_errors: bool,
+    /// No event has an `error` field, so a frame that is an object with an
+    /// `error` object in it is the API's error.
+    pub error_frames: bool,
 }
 
 pub(crate) fn sdk_stream_with_format(
@@ -138,6 +142,7 @@ pub(crate) fn sdk_stream_with_format(
         media_type: stream_media_type,
         chunk_domain,
         declares_errors,
+        error_frames,
     } = shape;
     let opts = with_null_fields(with_stream_selector(opts))?;
     let method = method.to_ascii_uppercase();
@@ -165,6 +170,7 @@ pub(crate) fn sdk_stream_with_format(
     if foreign {
         drop_credential_headers(&mut headers);
     }
+    name_client(&mut headers);
     check_headers(&headers)?;
     for (k, v) in &headers {
         req = req.set(k, v);
@@ -276,7 +282,9 @@ pub(crate) fn sdk_stream_with_format(
         queued: std::collections::VecDeque::new(),
         stream_format: stream_format.to_string(),
         chunk_domain: chunk_domain.to_string(),
-        errors: (!declares_errors).then_some((status_code, headers)),
+        named_errors: !declares_errors && stream_format == "sse",
+        error_frames,
+        answer: (status_code, headers),
         finished: false,
     })
 }
@@ -424,27 +432,32 @@ pub struct SdkStreamIter {
     queued: std::collections::VecDeque<SdkStreamEvent>,
     stream_format: String,
     chunk_domain: String,
-    /// The answer an undeclared `error` event is reported with.
-    errors: Option<(u16, HashMap<String, String>)>,
+    /// Whether an event called `error` is a failure, not data.
+    named_errors: bool,
+    error_frames: bool,
+    /// The answer a failure in the stream is reported with.
+    answer: (u16, HashMap<String, String>),
     finished: bool,
 }
 
 impl Iterator for SdkStreamIter {
     type Item = Result<SdkStreamEvent, SdkError>;
     fn next(&mut self) -> Option<Self::Item> {
-        match self.read_event()? {
-            Ok(event) if event.event == "error" && self.stream_format == "sse" => {
-                match &self.errors {
-                    Some((status_code, headers)) => {
-                        self.finished = true;
-                        self.queued.clear();
-                        Some(Err(stream_error(event, *status_code, headers)))
-                    }
-                    None => Some(Ok(event)),
-                }
+        let result = match self.read_event()? {
+            Ok(event)
+                if (self.named_errors && event.event == "error")
+                    || (self.error_frames && is_error_frame(&event.data)) =>
+            {
+                Err(stream_error(event, self.answer.0, &self.answer.1))
             }
-            result => Some(result),
+            result => result,
+        };
+        // Nothing follows a failure; reading on would only repeat it.
+        if result.is_err() {
+            self.finished = true;
+            self.queued.clear();
         }
+        Some(result)
     }
 }
 

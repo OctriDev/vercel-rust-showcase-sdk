@@ -344,3 +344,35 @@ impl AggregateEventsResponseDataObjectListWithItemBrowserNameItem {
         }
     }
 }
+
+#[derive(Debug, Clone, serde::Serialize)]
+#[serde(untagged)]
+pub enum AggregateEventsResponseData {
+    ObjectListWithItemTimestampItemArray(
+        Vec<AggregateEventsResponseDataObjectListWithItemTimestampItem>,
+    ),
+    ObjectListWithItemBrowserNameItemArray(
+        Vec<AggregateEventsResponseDataObjectListWithItemBrowserNameItem>,
+    ),
+}
+
+impl<'de> serde::Deserialize<'de> for AggregateEventsResponseData {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<AggregateEventsResponseDataObjectListWithItemTimestampItem>>(
+            Self::ObjectListWithItemTimestampItemArray,
+        );
+        choice.offer::<Vec<AggregateEventsResponseDataObjectListWithItemBrowserNameItem>>(
+            Self::ObjectListWithItemBrowserNameItemArray,
+        );
+        choice.closest("AggregateEventsResponseData")
+    }
+}
+
+impl ::std::convert::From<Vec<AggregateEventsResponseDataObjectListWithItemTimestampItem>>
+    for AggregateEventsResponseData
+{
+    fn from(value: Vec<AggregateEventsResponseDataObjectListWithItemTimestampItem>) -> Self {
+        Self::ObjectListWithItemTimestampItemArray(value)
+    }
+}

@@ -37,8 +37,6 @@ impl TestDrainParams {
 ///
 /// # Arguments
 ///
-/// * `delivery` - Typed representation of the `TestDrainRequestDelivery` API
-///   schema.
 /// * `team_id` - The Team identifier to perform the request on behalf of.
 /// * `slug` - The Team slug to perform the request on behalf of.
 pub fn test_drain(
@@ -134,25 +132,10 @@ pub enum TestDrainResponse {
 
 impl<'de> serde::Deserialize<'de> for TestDrainResponse {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<Box<TestDrainResponseObject>>(value.clone()) {
-            let candidate = Self::Object(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<serde_json::Value>(value.clone()) {
-            let candidate = Self::Value(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom("no TestDrainResponse branch accepts this payload")
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<TestDrainResponseObject>>(Self::Object);
+        choice.offer::<serde_json::Value>(Self::Value);
+        choice.closest("TestDrainResponse")
     }
 }
 
