@@ -55,29 +55,14 @@ pub enum UpdateSharedEnvVariableResponseFailedItemErrorTarget {
 
 impl<'de> serde::Deserialize<'de> for UpdateSharedEnvVariableResponseFailedItemErrorTarget {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<UpdateSharedEnvVariableResponseFailedItemErrorTargetItemEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::ItemEnumArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            UpdateSharedEnvVariableResponseFailedItemErrorTargetPresetEnum,
-        >(value.clone())
-        {
-            let candidate = Self::PresetEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no UpdateSharedEnvVariableResponseFailedItemErrorTarget branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<UpdateSharedEnvVariableResponseFailedItemErrorTargetItemEnum>>(
+            Self::ItemEnumArray,
+        );
+        choice.offer::<UpdateSharedEnvVariableResponseFailedItemErrorTargetPresetEnum>(
+            Self::PresetEnum,
+        );
+        choice.closest("UpdateSharedEnvVariableResponseFailedItemErrorTarget")
     }
 }
 
@@ -156,26 +141,12 @@ pub enum UpdateSharedEnvVariableResponseFailedItemErrorValue {
 
 impl<'de> serde::Deserialize<'de> for UpdateSharedEnvVariableResponseFailedItemErrorValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<UpdateSharedEnvVariableResponseFailedItemErrorValueItemEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::ItemEnumArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no UpdateSharedEnvVariableResponseFailedItemErrorValue branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<Vec<UpdateSharedEnvVariableResponseFailedItemErrorValueItemEnum>>(
+            Self::ItemEnumArray,
+        );
+        choice.closest("UpdateSharedEnvVariableResponseFailedItemErrorValue")
     }
 }
 
@@ -294,5 +265,28 @@ impl<'de> serde::Deserialize<'de> for UpdateSharedEnvVariableResponseUpdatedItem
 impl std::fmt::Display for UpdateSharedEnvVariableResponseUpdatedItemTargetItemEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
+    }
+}
+
+/// The type of this cosmos doc instance, if blank, assume secret.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum UpdateSharedEnvVariableResponseUpdatedItemTypeEnum {
+    #[default]
+    Encrypted,
+    Plain,
+    Sensitive,
+    System,
+    Unknown(String),
+}
+
+impl UpdateSharedEnvVariableResponseUpdatedItemTypeEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Encrypted => "encrypted",
+            Self::Plain => "plain",
+            Self::Sensitive => "sensitive",
+            Self::System => "system",
+            Self::Unknown(value) => value.as_str(),
+        }
     }
 }

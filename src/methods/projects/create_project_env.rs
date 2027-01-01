@@ -207,33 +207,11 @@ pub enum CreateProjectEnvironmentVariablesItemTarget {
 
 impl<'de> serde::Deserialize<'de> for CreateProjectEnvironmentVariablesItemTarget {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            CreateProjectEnvironmentVariablesItemTargetPresetEnum,
-        >(value.clone())
-        {
-            let candidate = Self::PresetEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<CreateProjectEnvironmentVariablesItemTargetItemEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::ItemEnumArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no CreateProjectEnvironmentVariablesItemTarget branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<CreateProjectEnvironmentVariablesItemTargetPresetEnum>(Self::PresetEnum);
+        choice
+            .offer::<Vec<CreateProjectEnvironmentVariablesItemTargetItemEnum>>(Self::ItemEnumArray);
+        choice.closest("CreateProjectEnvironmentVariablesItemTarget")
     }
 }
 
@@ -321,4 +299,36 @@ pub struct CreateProjectEnvironmentVariablesItem {
     pub type_: Option<CreateProjectEnvironmentVariablesItemTypeEnum>,
     /// Value for the ENV variable
     pub value: String,
+}
+
+impl CreateProjectEnvironmentVariablesItem {
+    pub(super) fn validate_constraints(&self) -> Result<(), crate::errors::SdkError> {
+        if let Some(value) = self.git_branch.as_ref() {
+            crate::validation::validate_length(
+                "gitBranch",
+                value,
+                crate::validation::LengthOpts {
+                    max: Some(250),
+                    ..Default::default()
+                },
+            )?;
+        }
+        Ok(())
+    }
+
+    pub fn new(
+        key: String,
+        target: CreateProjectEnvironmentVariablesItemTarget,
+        value: String,
+    ) -> Result<Self, crate::errors::SdkError> {
+        let value = Self {
+            key,
+            target,
+            git_branch: None,
+            type_: None,
+            value,
+        };
+        value.validate_constraints()?;
+        Ok(value)
+    }
 }

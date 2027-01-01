@@ -144,23 +144,10 @@ pub enum GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId {
 
 impl<'de> serde::Deserialize<'de> for GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.closest("GetDeploymentsResponseDeploymentsItemSeatBlockGitUserId")
     }
 }
 
@@ -277,4 +264,19 @@ impl std::fmt::Display for GetDeploymentsResponseDeploymentsItemSourceEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
+}
+
+/// In which state is the deployment.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum GetDeploymentsResponseDeploymentsItemStateEnum {
+    #[default]
+    Blocked,
+    Building,
+    Canceled,
+    Deleted,
+    Error,
+    Initializing,
+    Queued,
+    Ready,
+    Unknown(String),
 }

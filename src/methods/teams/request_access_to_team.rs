@@ -135,27 +135,10 @@ pub enum RequestAccessToTeamJoinedFromGitUserId {
 
 impl<'de> serde::Deserialize<'de> for RequestAccessToTeamJoinedFromGitUserId {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no RequestAccessToTeamJoinedFromGitUserId branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.closest("RequestAccessToTeamJoinedFromGitUserId")
     }
 }
 
@@ -254,27 +237,10 @@ pub enum RequestAccessToTeamResponseJoinedFromGitUserId {
 
 impl<'de> serde::Deserialize<'de> for RequestAccessToTeamResponseJoinedFromGitUserId {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no RequestAccessToTeamResponseJoinedFromGitUserId branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.closest("RequestAccessToTeamResponseJoinedFromGitUserId")
     }
 }
 
@@ -313,4 +279,31 @@ pub enum RequestAccessToTeamResponseJoinedFromOriginEnum {
     Saml,
     Teams,
     Unknown(String),
+}
+
+impl RequestAccessToTeamResponseJoinedFromOriginEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::AccountUpdate => "account-update",
+            Self::Bitbucket => "bitbucket",
+            Self::Dsync => "dsync",
+            Self::Feedback => "feedback",
+            Self::Github => "github",
+            Self::Gitlab => "gitlab",
+            Self::Import => "import",
+            Self::Link => "link",
+            Self::Mail => "mail",
+            Self::NsnbAutoApprove => "nsnb-auto-approve",
+            Self::NsnbHobbyUpgrade => "nsnb-hobby-upgrade",
+            Self::NsnbInvite => "nsnb-invite",
+            Self::NsnbRedeploy => "nsnb-redeploy",
+            Self::NsnbRedeployAttributionCard => "nsnb-redeploy-attribution-card",
+            Self::NsnbRequestAccess => "nsnb-request-access",
+            Self::NsnbViewerUpgrade => "nsnb-viewer-upgrade",
+            Self::OrganizationTeams => "organization-teams",
+            Self::Saml => "saml",
+            Self::Teams => "teams",
+            Self::Unknown(value) => value.as_str(),
+        }
+    }
 }

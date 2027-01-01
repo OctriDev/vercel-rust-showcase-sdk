@@ -119,7 +119,6 @@ pub struct ListVercelCiTaskDefinitionsResponseTaskDefinitionsItem {
     pub name: String,
     #[serde(rename = "packageDirectory", skip_serializing_if = "Option::is_none")]
     pub package_directory: Option<String>,
-    /// Typed representation of the `ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation` API schema.
     pub operation: ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation,
     #[serde(rename = "dependencyTaskDefinitionIds")]
     pub dependency_task_definition_ids: Vec<String>,

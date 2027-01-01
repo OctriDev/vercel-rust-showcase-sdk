@@ -137,6 +137,7 @@ pub mod async_api {
             if foreign {
                 super::drop_credential_headers(&mut headers);
             }
+            super::name_client(&mut headers);
             if let Some((header, key)) = &idempotency_key {
                 headers.insert(header.clone(), key.clone());
             }
@@ -407,6 +408,7 @@ pub mod async_api {
                 media_type: "text/event-stream",
                 chunk_domain: "text",
                 declares_errors: false,
+                error_frames: false,
             },
         )
         .await
@@ -424,6 +426,7 @@ pub mod async_api {
             media_type: stream_media_type,
             chunk_domain,
             declares_errors,
+            error_frames,
         } = shape;
         let opts = super::with_null_fields(super::with_stream_selector(opts))?;
         let method = method.to_ascii_uppercase();
@@ -455,6 +458,7 @@ pub mod async_api {
         if foreign {
             super::drop_credential_headers(&mut headers);
         }
+        super::name_client(&mut headers);
         super::check_headers(&headers)?;
         let request = SdkRequest {
             method,
@@ -484,16 +488,20 @@ pub mod async_api {
             other => other,
         })?;
         let events = decode_stream(bytes, stream_format, chunk_domain);
-        if declares_errors || stream_format != "sse" {
+        let named_errors = !declares_errors && stream_format == "sse";
+        if !named_errors && !error_frames {
             return Ok(events);
         }
         // An undeclared `error` event is the last thing a caller gets.
         Ok(Box::pin(futures::stream::unfold(
             Some(events),
-            |events| async move {
+            move |events| async move {
                 let mut events = events?;
                 match events.next().await? {
-                    Ok(event) if event.event == "error" => {
+                    Ok(event)
+                        if (named_errors && event.event == "error")
+                            || (error_frames && super::is_error_frame(&event.data)) =>
+                    {
                         Some((Err(super::stream_error(event, 200, &HashMap::new())), None))
                     }
                     result => Some((result, Some(events))),

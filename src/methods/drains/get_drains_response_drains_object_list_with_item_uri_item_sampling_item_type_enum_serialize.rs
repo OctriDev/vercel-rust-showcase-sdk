@@ -208,7 +208,6 @@ impl std::fmt::Display
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct GetDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriItemFilterV2 {
-    /// Typed representation of the `GetDrainsResponseDrainsItemFilterV2FilterValue` API schema.
     pub filter: GetDrainsResponseDrainsItemFilterV2FilterValue,
     pub version:
         GetDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriItemFilterV2VersionEnum,
@@ -227,7 +226,6 @@ impl GetDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriItemFil
 pub struct GetDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriItem {
     #[serde(rename = "createdAt")]
     pub created_at: f64,
-    /// Typed representation of the `GetDrainsResponseDrainsItemDeliveryValue` API schema.
     pub delivery: GetDrainsResponseDrainsItemDeliveryValue,
     #[serde(rename = "disabledAt", skip_serializing_if = "Option::is_none")]
     pub disabled_at: Option<f64>,
@@ -253,7 +251,6 @@ pub struct GetDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriI
         Vec<GetDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriItemSamplingItem>,
     >,
     pub schemas: GetDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriItemSchemas,
-    /// Typed representation of the `GetDrainsResponseDrainsItemSourceValue` API schema.
     pub source: GetDrainsResponseDrainsItemSourceValue,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub status:
@@ -274,7 +271,6 @@ pub struct GetDrainsResponseDrainsObjectListWithItemIntegrationConfigurationUriI
     pub integration_icon: Option<String>,
     #[serde(rename = "integrationWebsite", skip_serializing_if = "Option::is_none")]
     pub integration_website: Option<String>,
-    /// Typed representation of the `GetDrainsResponseDrainsItemProjectAccess` API schema.
     #[serde(rename = "projectAccess", skip_serializing_if = "Option::is_none")]
     pub project_access: Option<GetDrainsResponseDrainsItemProjectAccess>,
 }

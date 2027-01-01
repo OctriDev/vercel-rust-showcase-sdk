@@ -42,6 +42,8 @@ impl GetCheckParams {
 /// # Deprecated
 ///
 /// This operation is deprecated and may be removed in a future release.
+#[deprecated = "this operation may be removed in a future release"]
+#[allow(deprecated)]
 pub fn get_check(
     config: &ClientConfig,
     params: GetCheckParams,
@@ -52,6 +54,8 @@ pub fn get_check(
 
 /// Calls [`get_check`] and returns the whole response envelope: the data with
 /// its status code, headers, request ID, latency and attempt count.
+#[deprecated = "this operation may be removed in a future release"]
+#[allow(deprecated)]
 pub fn get_check_with_response(
     config: &ClientConfig,
     params: GetCheckParams,
@@ -315,12 +319,4 @@ impl std::fmt::Display for GetCheckResponseOutputMetricsLCPSourceEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
-}
-
-#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct GetCheckResponseOutputMetricsLCP {
-    #[serde(rename = "previousValue", skip_serializing_if = "Option::is_none")]
-    pub previous_value: Option<f64>,
-    pub source: GetCheckResponseOutputMetricsLCPSourceEnum,
-    pub value: Option<f64>,
 }

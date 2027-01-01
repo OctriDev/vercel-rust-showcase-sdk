@@ -62,23 +62,10 @@ impl<'de> serde::Deserialize<'de>
     for SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.closest("SearchRepoResponseWithGitAccountProviderBitbucketGitAccountNamespaceId")
     }
 }
 
@@ -194,23 +181,10 @@ pub enum SearchRepoResponseWithGitAccountProviderBitbucketReposItemId {
 
 impl<'de> serde::Deserialize<'de> for SearchRepoResponseWithGitAccountProviderBitbucketReposItemId {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no SearchRepoResponseWithGitAccountProviderBitbucketReposItemId branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.closest("SearchRepoResponseWithGitAccountProviderBitbucketReposItemId")
     }
 }
 
@@ -238,23 +212,10 @@ impl<'de> serde::Deserialize<'de>
     for SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.closest("SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerId")
     }
 }
 
@@ -295,4 +256,45 @@ pub enum SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum
     Team,
     User,
     Unknown(String),
+}
+
+impl SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Team => "team",
+            Self::User => "user",
+            Self::Unknown(value) => value.as_str(),
+        }
+    }
+}
+
+impl serde::Serialize for SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> serde::Deserialize<'de>
+    for SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum
+{
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = <String as serde::Deserialize>::deserialize(deserializer)?;
+        Ok(match value.as_str() {
+            "team" => Self::Team,
+            "user" => Self::User,
+            _ => Self::Unknown(value),
+        })
+    }
+}
+
+impl std::fmt::Display for SearchRepoResponseWithGitAccountProviderBitbucketReposItemOwnerTypeEnum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
 }

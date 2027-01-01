@@ -252,63 +252,23 @@ pub enum UpdateVercelCiRepositorySettingsResponseProvider {
 
 impl<'de> serde::Deserialize<'de> for UpdateVercelCiRepositorySettingsResponseProvider {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Box<UpdateVercelCiRepositorySettingsResponseProviderBitbucketEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::BitbucketEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<UpdateVercelCiRepositorySettingsResponseProviderCursorOriginEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::CursorOriginEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<UpdateVercelCiRepositorySettingsResponseProviderGithubEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::GithubEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<UpdateVercelCiRepositorySettingsResponseProviderGitlabEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::GitlabEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<UpdateVercelCiRepositorySettingsResponseProviderVercelEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::VercelEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no UpdateVercelCiRepositorySettingsResponseProvider branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<UpdateVercelCiRepositorySettingsResponseProviderBitbucketEnum>>(
+            Self::BitbucketEnum,
+        );
+        choice.offer::<Box<UpdateVercelCiRepositorySettingsResponseProviderCursorOriginEnum>>(
+            Self::CursorOriginEnum,
+        );
+        choice.offer::<Box<UpdateVercelCiRepositorySettingsResponseProviderGithubEnum>>(
+            Self::GithubEnum,
+        );
+        choice.offer::<Box<UpdateVercelCiRepositorySettingsResponseProviderGitlabEnum>>(
+            Self::GitlabEnum,
+        );
+        choice.offer::<Box<UpdateVercelCiRepositorySettingsResponseProviderVercelEnum>>(
+            Self::VercelEnum,
+        );
+        choice.closest("UpdateVercelCiRepositorySettingsResponseProvider")
     }
 }
 
@@ -364,4 +324,22 @@ pub struct UpdateVercelCiRepositorySettingsResponse {
     pub ci_enabled_at: Option<f64>,
     #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<f64>,
+}
+
+impl UpdateVercelCiRepositorySettingsResponse {
+    pub fn new(
+        provider: UpdateVercelCiRepositorySettingsResponseProvider,
+        organization_id: String,
+        repository: String,
+        ci_enabled: bool,
+    ) -> Self {
+        Self {
+            provider,
+            organization_id,
+            repository,
+            ci_enabled,
+            ci_enabled_at: None,
+            updated_at: None,
+        }
+    }
 }

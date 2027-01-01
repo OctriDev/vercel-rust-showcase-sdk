@@ -22,7 +22,6 @@ impl ListUserEventsResponse {
 /// Successful response.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct GetAuthUserResponse {
-    /// Typed representation of the `GetAuthUserResponseUser` API schema.
     pub user: GetAuthUserResponseUser,
 }
 

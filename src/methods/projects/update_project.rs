@@ -195,8 +195,6 @@ impl UpdateProjectParams {
 /// * `trusted_ips` - Restricts access to deployments based on the incoming
 ///   request IP address
 /// * `trusted_sources` - Deployment Protection Trusted Sources
-/// * `deployment_policy` - Typed representation of the
-///   `UpdateProjectRequestDeploymentPolicy` API schema.
 /// * `options_allowlist` - Specify a list of paths that should not be protected
 ///   by Deployment Protection to enable Cors preflight requests
 /// * `connect_configurations` - The list of connections from project

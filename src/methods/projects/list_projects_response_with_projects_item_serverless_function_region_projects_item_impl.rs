@@ -126,26 +126,12 @@ impl<'de> serde::Deserialize<'de>
     for ListProjectsResponseWithProjectsItemDefaultResourceConfigPagination
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Box<ListProjectsResponseWithProjectsItemDefaultResourceConfigPaginationWithStringNext>,
-        >(value.clone())
-        {
-            let candidate = Self::WithStringNext(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Box<Pagination>>(value.clone()) {
-            let candidate = Self::Pagination(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no ListProjectsResponseWithProjectsItemDefaultResourceConfigPagination branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<
+            ListProjectsResponseWithProjectsItemDefaultResourceConfigPaginationWithStringNext,
+        >>(Self::WithStringNext);
+        choice.offer::<Box<Pagination>>(Self::Pagination);
+        choice.closest("ListProjectsResponseWithProjectsItemDefaultResourceConfigPagination")
     }
 }
 
@@ -238,23 +224,10 @@ pub enum ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAl
 
 impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAliasItemDeploymentAliasAssigned {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<bool>(value.clone()) {
-            let candidate = Self::Bool(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAliasItemDeploymentAliasAssigned branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<f64>(Self::Number);
+        choice.offer::<bool>(Self::Bool);
+        choice.closest("ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAliasItemDeploymentAliasAssigned")
     }
 }
 
@@ -302,5 +275,35 @@ impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAliasI
             Self::Startswith => "startsWith",
             Self::Unknown(value) => value.as_str(),
         }
+    }
+}
+
+impl serde::Serialize for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAliasItemDeploymentBranchMatcherTypeEnum {
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAliasItemDeploymentBranchMatcherTypeEnum {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = <String as serde::Deserialize>::deserialize(deserializer)?;
+        Ok(match value.as_str() {
+            "endsWith" => Self::Endswith,
+            "equals" => Self::Equals,
+            "startsWith" => Self::Startswith,
+            _ => Self::Unknown(value),
+        })
+    }
+}
+
+impl std::fmt::Display for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemAliasItemDeploymentBranchMatcherTypeEnum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
     }
 }

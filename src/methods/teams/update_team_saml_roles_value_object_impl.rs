@@ -29,29 +29,10 @@ pub enum UpdateTeamSamlRolesValue {
 
 impl<'de> serde::Deserialize<'de> for UpdateTeamSamlRolesValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) =
-            serde_json::from_value::<UpdateTeamSamlRolesValuePresetEnum>(value.clone())
-        {
-            let candidate = Self::PresetEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<Box<UpdateTeamSamlRolesValueObject>>(value.clone())
-        {
-            let candidate = Self::Object(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom("no UpdateTeamSamlRolesValue branch accepts this payload")
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<UpdateTeamSamlRolesValuePresetEnum>(Self::PresetEnum);
+        choice.offer::<Box<UpdateTeamSamlRolesValueObject>>(Self::Object);
+        choice.closest("UpdateTeamSamlRolesValue")
     }
 }
 
@@ -315,4 +296,24 @@ pub struct UpdateTeamDefaultDeploymentProtection {
     /// The names of the fields to send as null, such as `password_protection`.
     #[serde(skip)]
     pub null_fields: Vec<String>,
+}
+
+impl serde::Serialize for UpdateTeamDefaultDeploymentProtection {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        if self.null_fields.is_empty() {
+            return Self::serialize(self, serializer);
+        }
+        let fields = Self::serialize(self, serde_json::value::Serializer);
+        let nullable = [
+            ("password_protection", "passwordProtection"),
+            ("sso_protection", "ssoProtection"),
+        ];
+        crate::client::serialize_with_nulls(fields, &self.null_fields, &nullable, serializer)
+    }
+}
+
+impl<'de> serde::Deserialize<'de> for UpdateTeamDefaultDeploymentProtection {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        Self::deserialize(deserializer)
+    }
 }

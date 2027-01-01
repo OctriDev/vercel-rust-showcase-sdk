@@ -67,44 +67,13 @@ pub enum GetIntegrationResourcesResponseResourcesItemMetadataValue {
 
 impl<'de> serde::Deserialize<'de> for GetIntegrationResourcesResponseResourcesItemMetadataValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Vec<String>>(value.clone()) {
-            let candidate = Self::StringArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Vec<f64>>(value.clone()) {
-            let candidate = Self::NumberArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<bool>(value.clone()) {
-            let candidate = Self::Bool(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no GetIntegrationResourcesResponseResourcesItemMetadataValue branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.offer::<Vec<String>>(Self::StringArray);
+        choice.offer::<Vec<f64>>(Self::NumberArray);
+        choice.offer::<bool>(Self::Bool);
+        choice.closest("GetIntegrationResourcesResponseResourcesItemMetadataValue")
     }
 }
 
@@ -318,4 +287,38 @@ pub struct GetIntegrationResourcesResponseResourcesItemProtocolSettingsExperimen
         skip_serializing_if = "Option::is_none"
     )]
     pub global_config_syncing_enabled: Option<bool>,
+}
+
+impl GetIntegrationResourcesResponseResourcesItemProtocolSettingsExperimentation {
+    #[allow(clippy::new_without_default)]
+    pub fn new() -> Self {
+        Self {
+            edge_config_id: None,
+            edge_config_syncing_enabled: None,
+            edge_config_token_id: None,
+            global_config_id: None,
+            global_config_syncing_enabled: None,
+        }
+    }
+}
+
+/// Any settings provided for the resource to support its product's protocols
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct GetIntegrationResourcesResponseResourcesItemProtocolSettings {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub authentication:
+        Option<GetIntegrationResourcesResponseResourcesItemProtocolSettingsAuthentication>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub experimentation:
+        Option<GetIntegrationResourcesResponseResourcesItemProtocolSettingsExperimentation>,
+}
+
+impl GetIntegrationResourcesResponseResourcesItemProtocolSettings {
+    #[allow(clippy::new_without_default)]
+    pub fn new() -> Self {
+        Self {
+            authentication: None,
+            experimentation: None,
+        }
+    }
 }

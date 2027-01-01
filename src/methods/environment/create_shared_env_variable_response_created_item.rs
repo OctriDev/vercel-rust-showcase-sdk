@@ -51,7 +51,6 @@ pub struct CreateSharedEnvVariableResponseCreatedItem {
         skip_serializing_if = "Option::is_none"
     )]
     pub last_edited_by_display_name: Option<String>,
-    /// Typed representation of the `CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipal` API schema.
     #[serde(
         rename = "lastEditedByPrincipal",
         skip_serializing_if = "Option::is_none"
@@ -229,29 +228,14 @@ pub enum CreateSharedEnvVariableResponseFailedItemErrorTarget {
 
 impl<'de> serde::Deserialize<'de> for CreateSharedEnvVariableResponseFailedItemErrorTarget {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<CreateSharedEnvVariableResponseFailedItemErrorTargetItemEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::ItemEnumArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            CreateSharedEnvVariableResponseFailedItemErrorTargetPresetEnum,
-        >(value.clone())
-        {
-            let candidate = Self::PresetEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no CreateSharedEnvVariableResponseFailedItemErrorTarget branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<CreateSharedEnvVariableResponseFailedItemErrorTargetItemEnum>>(
+            Self::ItemEnumArray,
+        );
+        choice.offer::<CreateSharedEnvVariableResponseFailedItemErrorTargetPresetEnum>(
+            Self::PresetEnum,
+        );
+        choice.closest("CreateSharedEnvVariableResponseFailedItemErrorTarget")
     }
 }
 
@@ -312,5 +296,11 @@ impl<'de> serde::Deserialize<'de> for CreateSharedEnvVariableResponseFailedItemE
             "production" => Self::Production,
             _ => Self::Unknown(value),
         })
+    }
+}
+
+impl std::fmt::Display for CreateSharedEnvVariableResponseFailedItemErrorValueItemEnum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
     }
 }

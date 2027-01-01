@@ -93,32 +93,10 @@ pub enum ListProjectsResponseItemEnvItemTarget {
 
 impl<'de> serde::Deserialize<'de> for ListProjectsResponseItemEnvItemTarget {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<ListProjectsResponseItemEnvItemTargetItemEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::ItemEnumArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) =
-            serde_json::from_value::<ListProjectsResponseItemEnvItemTargetPresetEnum>(value.clone())
-        {
-            let candidate = Self::PresetEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no ListProjectsResponseItemEnvItemTarget branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<ListProjectsResponseItemEnvItemTargetItemEnum>>(Self::ItemEnumArray);
+        choice.offer::<ListProjectsResponseItemEnvItemTargetPresetEnum>(Self::PresetEnum);
+        choice.closest("ListProjectsResponseItemEnvItemTarget")
     }
 }
 
@@ -252,7 +230,6 @@ pub struct ListProjectsResponseItemEnvItem {
         default
     )]
     pub configuration_id: Option<String>,
-    /// Typed representation of the `ListProjectsResponseItemEnvItemContentHint` API schema.
     #[serde(
         rename = "contentHint",
         skip_serializing_if = "Option::is_none",

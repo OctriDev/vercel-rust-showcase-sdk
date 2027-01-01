@@ -18,7 +18,6 @@ pub struct EditRouteResponseRouteRoute {
     pub continue_: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dest: Option<String>,
-    /// Typed representation of the `EditRouteResponseRouteRouteDestination` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub destination: Option<EditRouteResponseRouteRouteDestination>,
     #[serde(skip_serializing_if = "Option::is_none")]

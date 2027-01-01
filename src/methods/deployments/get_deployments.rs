@@ -178,27 +178,10 @@ pub enum GetDeploymentsResponseDeploymentsItemAliasAssigned {
 
 impl<'de> serde::Deserialize<'de> for GetDeploymentsResponseDeploymentsItemAliasAssigned {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<bool>(value.clone()) {
-            let candidate = Self::Bool(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no GetDeploymentsResponseDeploymentsItemAliasAssigned branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<f64>(Self::Number);
+        choice.offer::<bool>(Self::Bool);
+        choice.closest("GetDeploymentsResponseDeploymentsItemAliasAssigned")
     }
 }
 
@@ -262,23 +245,10 @@ pub enum GetDeploymentsResponseDeploymentsItemAttributionGitUserId {
 
 impl<'de> serde::Deserialize<'de> for GetDeploymentsResponseDeploymentsItemAttributionGitUserId {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no GetDeploymentsResponseDeploymentsItemAttributionGitUserId branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.closest("GetDeploymentsResponseDeploymentsItemAttributionGitUserId")
     }
 }
 
@@ -342,4 +312,38 @@ impl GetDeploymentsResponseDeploymentsItemAttributionVercelUser {
             username,
         }
     }
+}
+
+/// Commit attribution metadata
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct GetDeploymentsResponseDeploymentsItemAttribution {
+    /// Commit metadata from the git commit author
+    #[serde(rename = "commitMeta", skip_serializing_if = "Option::is_none")]
+    pub commit_meta: Option<GetDeploymentsResponseDeploymentsItemAttributionCommitMeta>,
+    /// Git provider user associated with the commit author email (only set if resolved)
+    #[serde(rename = "gitUser", skip_serializing_if = "Option::is_none")]
+    pub git_user: Option<GetDeploymentsResponseDeploymentsItemAttributionGitUser>,
+    /// Vercel user linked to the git provider account (only set if resolved)
+    #[serde(rename = "vercelUser", skip_serializing_if = "Option::is_none")]
+    pub vercel_user: Option<GetDeploymentsResponseDeploymentsItemAttributionVercelUser>,
+}
+
+impl GetDeploymentsResponseDeploymentsItemAttribution {
+    #[allow(clippy::new_without_default)]
+    pub fn new() -> Self {
+        Self {
+            commit_meta: None,
+            git_user: None,
+            vercel_user: None,
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum GetDeploymentsResponseDeploymentsItemChecksDeploymentaliasStateEnum {
+    #[default]
+    Failed,
+    Pending,
+    Succeeded,
+    Unknown(String),
 }

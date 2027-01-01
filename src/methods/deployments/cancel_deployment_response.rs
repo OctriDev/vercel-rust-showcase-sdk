@@ -48,7 +48,6 @@ pub struct CancelDeploymentResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub always_refuse_to_build: Option<bool>,
-    /// Typed representation of the `CancelDeploymentResponseAtproto` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub atproto: Option<CancelDeploymentResponseAtproto>,
     /// Attribution metadata for the deployment, linking commit author to git and Vercel users. Only populated when the `enable-deployment-attribution` flag is enabled.
@@ -114,7 +113,6 @@ pub struct CancelDeploymentResponse {
     pub creator: CancelDeploymentResponseCreator,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crons: Option<Vec<CancelDeploymentResponseCronsItem>>,
-    /// Typed representation of the `CancelDeploymentResponseCustomEnvironment` API schema.
     #[serde(rename = "customEnvironment", skip_serializing_if = "Option::is_none")]
     pub custom_environment: Option<CancelDeploymentResponseCustomEnvironment>,
     /// Computed field that is only available for deployments with a microfrontend configuration.
@@ -142,10 +140,8 @@ pub struct CancelDeploymentResponse {
     #[serde(skip_serializing_if = "Option::is_none", default)]
     pub functions:
         Option<std::collections::HashMap<String, CancelDeploymentResponseFunctionsValue>>,
-    /// Typed representation of the `CancelDeploymentResponseGitRepo` API schema.
     #[serde(rename = "gitRepo", skip_serializing_if = "Option::is_none", default)]
     pub git_repo: Option<CancelDeploymentResponseGitRepo>,
-    /// Typed representation of the `CancelDeploymentResponseGitSource` API schema.
     #[serde(rename = "gitSource", skip_serializing_if = "Option::is_none")]
     pub git_source: Option<CancelDeploymentResponseGitSource>,
     /// A string holding the unique ID of the deployment
@@ -178,7 +174,6 @@ pub struct CancelDeploymentResponse {
     #[serde(rename = "manualProvisioning", skip_serializing_if = "Option::is_none")]
     pub manual_provisioning: Option<CancelDeploymentResponseManualProvisioning>,
     pub meta: std::collections::HashMap<String, String>,
-    /// Typed representation of the `CancelDeploymentResponseMicrofrontends` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub microfrontends: Option<CancelDeploymentResponseMicrofrontends>,
     #[serde(

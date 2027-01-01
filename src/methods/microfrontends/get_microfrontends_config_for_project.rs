@@ -92,23 +92,10 @@ pub enum GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDev
 
 impl<'de> serde::Deserialize<'de> for GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.closest("GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopmentDevelopmentLocal")
     }
 }
 
@@ -194,23 +181,10 @@ impl<'de> serde::Deserialize<'de>
     for GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRoutingDevelopmentLocal
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRoutingDevelopmentLocal branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.closest("GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRoutingDevelopmentLocal")
     }
 }
 
@@ -334,4 +308,62 @@ impl GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting
             project_id,
         }
     }
+}
+
+#[derive(Debug, Clone, serde::Serialize)]
+#[serde(untagged)]
+pub enum GetMicrofrontendsConfigForProjectResponseConfigApplicationsValue {
+    WithDevelopment(
+        Box<GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment>,
+    ),
+    WithRouting(Box<GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting>),
+}
+
+impl<'de> serde::Deserialize<'de>
+    for GetMicrofrontendsConfigForProjectResponseConfigApplicationsValue
+{
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment>>(Self::WithDevelopment);
+        choice.offer::<Box<GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting>>(Self::WithRouting);
+        choice.closest("GetMicrofrontendsConfigForProjectResponseConfigApplicationsValue")
+    }
+}
+
+impl
+    ::std::convert::From<
+        Box<GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment>,
+    > for GetMicrofrontendsConfigForProjectResponseConfigApplicationsValue
+{
+    fn from(
+        value: Box<GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithDevelopment>,
+    ) -> Self {
+        Self::WithDevelopment(value)
+    }
+}
+
+impl
+    ::std::convert::From<
+        Box<GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting>,
+    > for GetMicrofrontendsConfigForProjectResponseConfigApplicationsValue
+{
+    fn from(
+        value: Box<GetMicrofrontendsConfigForProjectResponseConfigApplicationsValueWithRouting>,
+    ) -> Self {
+        Self::WithRouting(value)
+    }
+}
+
+/// Optional configuration options for the microfrontend.
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct GetMicrofrontendsConfigForProjectResponseConfigOptions {
+    /// If you want to disable the overrides for the site. For example, if you are managing rewrites
+    /// between applications externally, you may wish to disable the overrides on the toolbar as
+    /// they will have no effect. See
+    /// <https://vercel.com/docs/microfrontends/managing-microfrontends/vercel-toolbar#routing-overrides>.
+    #[serde(rename = "disableOverrides", skip_serializing_if = "Option::is_none")]
+    pub disable_overrides: Option<bool>,
+    /// The port number used by the local proxy server. The default value is 3024\. See <https://vercel.com/docs/microfrontends/local-development>.
+    #[serde(rename = "localProxyPort", skip_serializing_if = "Option::is_none")]
+    pub local_proxy_port: Option<f64>,
 }

@@ -227,7 +227,6 @@ pub struct UpdateMicrofrontendsResponseDismissedToastsItem {
     #[serde(rename = "dismissedAt")]
     pub dismissed_at: f64,
     pub key: String,
-    /// Typed representation of the `UpdateMicrofrontendsResponseDismissedToastsItemValue` API schema.
     pub value: Option<UpdateMicrofrontendsResponseDismissedToastsItemValue>,
 }
 

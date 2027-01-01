@@ -177,23 +177,10 @@ impl<'de> serde::Deserialize<'de>
     for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUserVia
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<Box<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUserViaApp>>(value.clone()) {
-            let candidate = Self::App(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Box<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUserViaIntegration>>(value.clone()) {
-            let candidate = Self::Integration(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUserVia branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUserViaApp>>(Self::App);
+        choice.offer::<Box<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUserViaIntegration>>(Self::Integration);
+        choice.closest("ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorUserVia")
     }
 }
 
@@ -298,4 +285,22 @@ pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     #[serde(rename = "type")]
     pub type_:
         ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorAppTypeEnum,
+}
+
+impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorApp {
+    pub fn new(
+        app: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorAppApp,
+        type_: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorAppTypeEnum,
+    ) -> Self {
+        Self { app, type_ }
+    }
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemCreatorIntegrationIntegration
+{
+    #[serde(rename = "configurationId")]
+    pub configuration_id: String,
+    #[serde(rename = "integrationId")]
+    pub integration_id: String,
 }

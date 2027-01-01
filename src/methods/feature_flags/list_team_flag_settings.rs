@@ -305,27 +305,10 @@ pub enum ListTeamFlagSettingsResponse {
 
 impl<'de> serde::Deserialize<'de> for ListTeamFlagSettingsResponse {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) =
-            serde_json::from_value::<Box<ListTeamFlagSettingsResponseObject>>(value.clone())
-        {
-            let candidate = Self::Object(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<serde_json::Value>(value.clone()) {
-            let candidate = Self::Value(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom("no ListTeamFlagSettingsResponse branch accepts this payload")
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<ListTeamFlagSettingsResponseObject>>(Self::Object);
+        choice.offer::<serde_json::Value>(Self::Value);
+        choice.closest("ListTeamFlagSettingsResponse")
     }
 }
 
@@ -334,5 +317,11 @@ impl ::std::convert::From<Box<ListTeamFlagSettingsResponseObject>>
 {
     fn from(value: Box<ListTeamFlagSettingsResponseObject>) -> Self {
         Self::Object(value)
+    }
+}
+
+impl ::std::convert::From<serde_json::Value> for ListTeamFlagSettingsResponse {
+    fn from(value: serde_json::Value) -> Self {
+        Self::Value(value)
     }
 }

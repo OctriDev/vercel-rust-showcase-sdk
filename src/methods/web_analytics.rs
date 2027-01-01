@@ -2,15 +2,15 @@
 // This file is machine-generated from your OpenAPI spec.
 
 mod aggregate_events;
-mod aggregate_events_response_data;
+mod aggregate_events_response_data_from;
 mod aggregate_pageviews;
-mod aggregate_pageviews_response_data_from;
+mod aggregate_pageviews_response_query_group_by_item;
 mod count_events;
 mod count_pageviews;
 
 pub use aggregate_events::*;
-pub use aggregate_events_response_data::*;
+pub use aggregate_events_response_data_from::*;
 pub use aggregate_pageviews::*;
-pub use aggregate_pageviews_response_data_from::*;
+pub use aggregate_pageviews_response_query_group_by_item::*;
 pub use count_events::*;
 pub use count_pageviews::*;

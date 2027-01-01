@@ -264,43 +264,13 @@ pub enum GetAliasResponseMicrofrontendsApplications {
 
 impl<'de> serde::Deserialize<'de> for GetAliasResponseMicrofrontendsApplications {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<GetAliasResponseMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItem>,
-        >(value.clone())
-        {
-            let candidate = Self::ObjectListWithoutItemBranchAliasItemArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<GetAliasResponseMicrofrontendsApplicationsObjectListWithItemBranchAliasItem>,
-        >(value.clone())
-        {
-            let candidate = Self::ObjectListWithItemBranchAliasItemArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<GetAliasResponseMicrofrontendsApplicationsObjectListWithItemBranchDeploymentIdItem>,
-        >(value.clone())
-        {
-            let candidate = Self::ObjectListWithItemBranchDeploymentIdItemArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no GetAliasResponseMicrofrontendsApplications branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<GetAliasResponseMicrofrontendsApplicationsObjectListWithoutItemBranchAliasItem>>(Self::ObjectListWithoutItemBranchAliasItemArray);
+        choice.offer::<Vec<GetAliasResponseMicrofrontendsApplicationsObjectListWithItemBranchAliasItem>>(Self::ObjectListWithItemBranchAliasItemArray);
+        choice.offer::<Vec<
+            GetAliasResponseMicrofrontendsApplicationsObjectListWithItemBranchDeploymentIdItem,
+        >>(Self::ObjectListWithItemBranchDeploymentIdItemArray);
+        choice.closest("GetAliasResponseMicrofrontendsApplications")
     }
 }
 
@@ -379,4 +349,22 @@ pub enum GetAliasResponseProtectionBypassValueShareableLinkScopeEnum {
     #[serde(rename = "shareable-link")]
     #[default]
     ShareableLink,
+}
+
+impl GetAliasResponseProtectionBypassValueShareableLinkScopeEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::ShareableLink => "shareable-link",
+        }
+    }
+}
+
+impl std::fmt::Display for GetAliasResponseProtectionBypassValueShareableLinkScopeEnum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            GetAliasResponseProtectionBypassValueShareableLinkScopeEnum::ShareableLink => {
+                f.write_str("shareable-link")
+            }
+        }
+    }
 }

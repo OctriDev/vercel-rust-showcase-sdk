@@ -65,29 +65,14 @@ pub enum GetMicrofrontendsInGroupResponseProjectsItemEnvItemTarget {
 
 impl<'de> serde::Deserialize<'de> for GetMicrofrontendsInGroupResponseProjectsItemEnvItemTarget {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<GetMicrofrontendsInGroupResponseProjectsItemEnvItemTargetItemEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::ItemEnumArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            GetMicrofrontendsInGroupResponseProjectsItemEnvItemTargetPresetEnum,
-        >(value.clone())
-        {
-            let candidate = Self::PresetEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no GetMicrofrontendsInGroupResponseProjectsItemEnvItemTarget branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<GetMicrofrontendsInGroupResponseProjectsItemEnvItemTargetItemEnum>>(
+            Self::ItemEnumArray,
+        );
+        choice.offer::<GetMicrofrontendsInGroupResponseProjectsItemEnvItemTargetPresetEnum>(
+            Self::PresetEnum,
+        );
+        choice.closest("GetMicrofrontendsInGroupResponseProjectsItemEnvItemTarget")
     }
 }
 
@@ -223,7 +208,6 @@ pub struct GetMicrofrontendsInGroupResponseProjectsItemEnvItem {
         default
     )]
     pub configuration_id: Option<String>,
-    /// Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint` API schema.
     #[serde(
         rename = "contentHint",
         skip_serializing_if = "Option::is_none",
@@ -317,6 +301,21 @@ impl GetMicrofrontendsInGroupResponseProjectsItemEnvItem {
             value,
             visibility: None,
             vsm_value: None,
+        }
+    }
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct GetMicrofrontendsInGroupResponseProjectsItemFeatures {
+    #[serde(rename = "webAnalytics", skip_serializing_if = "Option::is_none")]
+    pub web_analytics: Option<bool>,
+}
+
+impl GetMicrofrontendsInGroupResponseProjectsItemFeatures {
+    #[allow(clippy::new_without_default)]
+    pub fn new() -> Self {
+        Self {
+            web_analytics: None,
         }
     }
 }

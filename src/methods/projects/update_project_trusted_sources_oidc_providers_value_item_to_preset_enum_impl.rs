@@ -257,7 +257,6 @@ pub struct UpdateProjectDismissedToastsItem {
     pub dismissed_at: f64,
     /// Whether the toast was dismissed, the action was accepted, or the dismissal with this key should be removed
     pub action: UpdateProjectDismissedToastsItemActionEnum,
-    /// Typed representation of the `UpdateProjectRequestDismissedToastsItemValue` API schema.
     pub value: UpdateProjectRequestDismissedToastsItemValue,
 }
 

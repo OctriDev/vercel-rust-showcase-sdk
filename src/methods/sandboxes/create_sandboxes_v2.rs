@@ -46,8 +46,6 @@ pub struct CreateSandboxesV2Params {
 ///
 /// * `team_id` - The Team identifier to perform the request on behalf of.
 /// * `slug` - The Team slug to perform the request on behalf of.
-/// * `network_policy` - Typed representation of the
-///   `CreateSandboxesV2RequestNetworkPolicy` API schema.
 /// * `runtime` - The runtime environment for the sandbox. Determines the
 ///   pre-installed language runtimes and tools available.
 /// * `architecture` - CPU architecture. Inherits a snapshot or single image

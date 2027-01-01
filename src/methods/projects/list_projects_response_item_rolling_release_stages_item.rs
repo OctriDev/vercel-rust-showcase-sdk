@@ -205,7 +205,6 @@ pub struct ListProjectsResponseItemSecurityFirewallRoutesItemHasItem {
     pub key: Option<String>,
     #[serde(rename = "type")]
     pub type_: ListProjectsResponseItemSecurityFirewallRoutesItemHasItemTypeEnum,
-    /// Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemHasItemValue` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub value: Option<ListProjectsResponseItemSecurityFirewallRoutesItemHasItemValue>,
 }

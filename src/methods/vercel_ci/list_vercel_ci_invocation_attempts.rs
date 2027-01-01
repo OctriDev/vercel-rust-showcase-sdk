@@ -251,30 +251,13 @@ impl<'de> serde::Deserialize<'de>
     for ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSource
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<Box<ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceTurboJsonEnum>>(value.clone()) {
-            let candidate = Self::TurboJsonEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Box<ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceVercelCiConfigEnum>>(value.clone()) {
-            let candidate = Self::VercelCiConfigEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Box<ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceProjectSettingsEnum>>(value.clone()) {
-            let candidate = Self::ProjectSettingsEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSource branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceTurboJsonEnum>>(Self::TurboJsonEnum);
+        choice.offer::<Box<ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceVercelCiConfigEnum>>(Self::VercelCiConfigEnum);
+        choice.offer::<Box<ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSourceProjectSettingsEnum>>(Self::ProjectSettingsEnum);
+        choice.closest(
+            "ListVercelCiInvocationAttemptsResponseAttemptsItemJobDefinitionsCreatedSource",
+        )
     }
 }
 
@@ -343,6 +326,21 @@ impl std::fmt::Display
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionSucceededEnum::Succeeded => f.write_str("succeeded"),
+        }
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)]
+pub enum ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionFailedEnum {
+    #[serde(rename = "failed")]
+    #[default]
+    Failed,
+}
+
+impl ListVercelCiInvocationAttemptsResponseAttemptsItemCompletedConclusionFailedEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Failed => "failed",
         }
     }
 }

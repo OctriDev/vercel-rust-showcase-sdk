@@ -269,10 +269,8 @@ impl CreateFlagSegmentDataRulesItemConditionsItemCmpOptions {
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct CreateFlagSegmentDataRulesItemConditionsItem {
-    /// Typed representation of the `CreateFlagSegmentRequestDataRulesItemConditionsItemLhs` API schema.
     pub lhs: CreateFlagSegmentRequestDataRulesItemConditionsItemLhs,
     pub cmp: CreateFlagSegmentDataRulesItemConditionsItemCmpEnum,
-    /// Typed representation of the `CreateFlagSegmentRequestDataRulesItemConditionsItemRhs` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rhs: Option<CreateFlagSegmentRequestDataRulesItemConditionsItemRhs>,
     #[serde(rename = "cmpOptions", skip_serializing_if = "Option::is_none")]
@@ -297,7 +295,6 @@ impl CreateFlagSegmentDataRulesItemConditionsItem {
 pub struct CreateFlagSegmentDataRulesItem {
     pub id: String,
     pub conditions: Vec<CreateFlagSegmentDataRulesItemConditionsItem>,
-    /// Typed representation of the `CreateFlagSegmentRequestDataRulesItemOutcome` API schema.
     pub outcome: CreateFlagSegmentRequestDataRulesItemOutcome,
 }
 
@@ -360,4 +357,31 @@ pub struct CreateFlagSegmentData {
     pub include: Option<CreateFlagSegmentDataInclude>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<CreateFlagSegmentDataExclude>,
+}
+
+impl CreateFlagSegmentData {
+    pub(super) fn validate_constraints(&self) -> Result<(), crate::errors::SdkError> {
+        if let Some(value) = self.rules.as_ref() {
+            crate::validation::validate_items(
+                "rules",
+                value.as_slice(),
+                crate::validation::LengthOpts {
+                    max: Some(10000),
+                    ..Default::default()
+                },
+            )?;
+        }
+        Ok(())
+    }
+
+    #[allow(clippy::new_without_default)]
+    pub fn new() -> Result<Self, crate::errors::SdkError> {
+        let value = Self {
+            rules: None,
+            include: None,
+            exclude: None,
+        };
+        value.validate_constraints()?;
+        Ok(value)
+    }
 }

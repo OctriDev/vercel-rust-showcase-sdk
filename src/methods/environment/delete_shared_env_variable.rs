@@ -193,29 +193,14 @@ pub enum DeleteSharedEnvVariableResponseFailedItemErrorTarget {
 
 impl<'de> serde::Deserialize<'de> for DeleteSharedEnvVariableResponseFailedItemErrorTarget {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<DeleteSharedEnvVariableResponseFailedItemErrorTargetItemEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::ItemEnumArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            DeleteSharedEnvVariableResponseFailedItemErrorTargetPresetEnum,
-        >(value.clone())
-        {
-            let candidate = Self::PresetEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no DeleteSharedEnvVariableResponseFailedItemErrorTarget branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<DeleteSharedEnvVariableResponseFailedItemErrorTargetItemEnum>>(
+            Self::ItemEnumArray,
+        );
+        choice.offer::<DeleteSharedEnvVariableResponseFailedItemErrorTargetPresetEnum>(
+            Self::PresetEnum,
+        );
+        choice.closest("DeleteSharedEnvVariableResponseFailedItemErrorTarget")
     }
 }
 
@@ -294,26 +279,12 @@ pub enum DeleteSharedEnvVariableResponseFailedItemErrorValue {
 
 impl<'de> serde::Deserialize<'de> for DeleteSharedEnvVariableResponseFailedItemErrorValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<DeleteSharedEnvVariableResponseFailedItemErrorValueItemEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::ItemEnumArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no DeleteSharedEnvVariableResponseFailedItemErrorValue branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<Vec<DeleteSharedEnvVariableResponseFailedItemErrorValueItemEnum>>(
+            Self::ItemEnumArray,
+        );
+        choice.closest("DeleteSharedEnvVariableResponseFailedItemErrorValue")
     }
 }
 
@@ -329,4 +300,28 @@ impl ::std::convert::From<Vec<DeleteSharedEnvVariableResponseFailedItemErrorValu
     fn from(value: Vec<DeleteSharedEnvVariableResponseFailedItemErrorValueItemEnum>) -> Self {
         Self::ItemEnumArray(value)
     }
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct DeleteSharedEnvVariableResponseFailedItemError {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub action: Option<String>,
+    pub code: String,
+    #[serde(rename = "envVarId", skip_serializing_if = "Option::is_none")]
+    pub env_var_id: Option<String>,
+    #[serde(rename = "envVarKey", skip_serializing_if = "Option::is_none")]
+    pub env_var_key: Option<String>,
+    #[serde(rename = "gitBranch", skip_serializing_if = "Option::is_none")]
+    pub git_branch: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub key: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub link: Option<String>,
+    pub message: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub project: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub target: Option<DeleteSharedEnvVariableResponseFailedItemErrorTarget>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub value: Option<DeleteSharedEnvVariableResponseFailedItemErrorValue>,
 }

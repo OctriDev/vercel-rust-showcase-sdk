@@ -48,8 +48,6 @@ pub struct CreateSandboxesV3Params {
 ///
 /// * `team_id` - The Team identifier to perform the request on behalf of.
 /// * `slug` - The Team slug to perform the request on behalf of.
-/// * `network_policy` - Typed representation of the
-///   `CreateSandboxesV3RequestNetworkPolicy` API schema.
 /// * `architecture` - CPU architecture. Inherits a snapshot or single image
 ///   manifest when omitted. Image indexes default to amd64. Must match the
 ///   source. ARM64 creation requires API v3 or v4 without runtime and team

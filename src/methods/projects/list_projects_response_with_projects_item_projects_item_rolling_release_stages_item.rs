@@ -6,7 +6,7 @@ use super::*;
 /// An array of all the stages required during a deployment release. Each stage defines a target
 /// percentage and advancement rules. The final stage must always have targetPercentage: 100.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemRollingReleaseStagesItem
+pub struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemRollingReleaseStagesItem
 {
     /// Duration in minutes for automatic advancement to the next stage
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -22,9 +22,7 @@ pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsI
     pub target_percentage: f64,
 }
 
-impl
-    ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemRollingReleaseStagesItem
-{
+impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemRollingReleaseStagesItem {
     pub fn new(target_percentage: f64) -> Self {
         Self {
             duration: None,
@@ -37,25 +35,22 @@ impl
 
 /// Project-level rolling release configuration that defines how deployments should be gradually rolled out
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemRollingRelease {
+pub struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemRollingRelease {
     /// Whether the request served by a canary deployment should return a header indicating a canary was served. Defaults to `false` when omitted.
-    #[serde(
-        rename = "canaryResponseHeader",
-        skip_serializing_if = "Option::is_none"
-    )]
+    #[serde(rename = "canaryResponseHeader", skip_serializing_if = "Option::is_none")]
     pub canary_response_header: Option<bool>,
     /// Automated gating configuration. Omitted (the default) means no gating is configured, which is equivalent to `enabled: false`.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub gate: Option<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemRollingReleaseGate>,
+    pub gate: Option<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemRollingReleaseGate>,
     /// An array of all the stages required during a deployment release. Each stage defines a target
     /// percentage and advancement rules. The final stage must always have targetPercentage: 100.
     #[serde(skip_serializing_if = "Option::is_none", default)]
-    pub stages: Option<Vec<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemRollingReleaseStagesItem>>,
+    pub stages: Option<Vec<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemRollingReleaseStagesItem>>,
     /// The environment that the release targets, currently only supports production. Adding in case we want to configure with alias groups or custom environments.
     pub target: String,
 }
 
-impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemRollingRelease {
+impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemRollingRelease {
     pub fn new(target: String) -> Self {
         Self {
             canary_response_header: None,
@@ -67,25 +62,59 @@ impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemRol
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
-pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHandleEnum
+pub enum ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxFailoverRegionsItemEnum
 {
     #[default]
-    Finalize,
-    Init,
+    Arn1,
+    Bom1,
+    Cdg1,
+    Cle1,
+    Cpt1,
+    Dub1,
+    Fra1,
+    Gru1,
+    Hkg1,
+    Hnd1,
+    Iad1,
+    Icn1,
+    Kix1,
+    Lhr1,
+    Pdx1,
+    Sfo1,
+    Sin1,
+    Syd1,
+    Yul1,
     Unknown(String),
 }
 
-impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHandleEnum {
+impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxFailoverRegionsItemEnum {
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Finalize => "finalize",
-            Self::Init => "init",
+            Self::Arn1 => "arn1",
+            Self::Bom1 => "bom1",
+            Self::Cdg1 => "cdg1",
+            Self::Cle1 => "cle1",
+            Self::Cpt1 => "cpt1",
+            Self::Dub1 => "dub1",
+            Self::Fra1 => "fra1",
+            Self::Gru1 => "gru1",
+            Self::Hkg1 => "hkg1",
+            Self::Hnd1 => "hnd1",
+            Self::Iad1 => "iad1",
+            Self::Icn1 => "icn1",
+            Self::Kix1 => "kix1",
+            Self::Lhr1 => "lhr1",
+            Self::Pdx1 => "pdx1",
+            Self::Sfo1 => "sfo1",
+            Self::Sin1 => "sin1",
+            Self::Syd1 => "syd1",
+            Self::Yul1 => "yul1",
             Self::Unknown(value) => value.as_str(),
         }
     }
 }
 
-impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHandleEnum {
+impl serde::Serialize for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxFailoverRegionsItemEnum {
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -94,72 +123,98 @@ impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunction
     }
 }
 
-impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHandleEnum {
+impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxFailoverRegionsItemEnum {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
     {
         let value = <String as serde::Deserialize>::deserialize(deserializer)?;
         Ok(match value.as_str() {
-            "finalize" => Self::Finalize,
-            "init" => Self::Init,
+            "arn1" => Self::Arn1,
+            "bom1" => Self::Bom1,
+            "cdg1" => Self::Cdg1,
+            "cle1" => Self::Cle1,
+            "cpt1" => Self::Cpt1,
+            "dub1" => Self::Dub1,
+            "fra1" => Self::Fra1,
+            "gru1" => Self::Gru1,
+            "hkg1" => Self::Hkg1,
+            "hnd1" => Self::Hnd1,
+            "iad1" => Self::Iad1,
+            "icn1" => Self::Icn1,
+            "kix1" => Self::Kix1,
+            "lhr1" => Self::Lhr1,
+            "pdx1" => Self::Pdx1,
+            "sfo1" => Self::Sfo1,
+            "sin1" => Self::Sin1,
+            "syd1" => Self::Syd1,
+            "yul1" => Self::Yul1,
             _ => Self::Unknown(value),
         })
     }
 }
 
-impl std::fmt::Display for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHandleEnum {
+impl std::fmt::Display for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxFailoverRegionsItemEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
 
 #[derive(Debug, Clone, PartialEq, Default)]
-pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemTypeEnum
-{
+pub enum ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxRegionEnum {
     #[default]
-    Cookie,
-    DomainEnvironment,
-    Environment,
-    Header,
-    Headers,
-    Host,
-    InitialRequestPath,
-    IpAddress,
-    Method,
-    Path,
-    Protocol,
-    Query,
-    Region,
-    Scheme,
-    TrustedSource,
+    Arn1,
+    Bom1,
+    Cdg1,
+    Cle1,
+    Cpt1,
+    Dub1,
+    Fra1,
+    Gru1,
+    Hkg1,
+    Hnd1,
+    Iad1,
+    Icn1,
+    Kix1,
+    Lhr1,
+    Pdx1,
+    Sfo1,
+    Sin1,
+    Syd1,
+    Yul1,
     Unknown(String),
 }
 
-impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemTypeEnum {
+impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxRegionEnum {
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Cookie => "cookie",
-            Self::DomainEnvironment => "domain_environment",
-            Self::Environment => "environment",
-            Self::Header => "header",
-            Self::Headers => "headers",
-            Self::Host => "host",
-            Self::InitialRequestPath => "initial_request_path",
-            Self::IpAddress => "ip_address",
-            Self::Method => "method",
-            Self::Path => "path",
-            Self::Protocol => "protocol",
-            Self::Query => "query",
-            Self::Region => "region",
-            Self::Scheme => "scheme",
-            Self::TrustedSource => "trusted_source",
+            Self::Arn1 => "arn1",
+            Self::Bom1 => "bom1",
+            Self::Cdg1 => "cdg1",
+            Self::Cle1 => "cle1",
+            Self::Cpt1 => "cpt1",
+            Self::Dub1 => "dub1",
+            Self::Fra1 => "fra1",
+            Self::Gru1 => "gru1",
+            Self::Hkg1 => "hkg1",
+            Self::Hnd1 => "hnd1",
+            Self::Iad1 => "iad1",
+            Self::Icn1 => "icn1",
+            Self::Kix1 => "kix1",
+            Self::Lhr1 => "lhr1",
+            Self::Pdx1 => "pdx1",
+            Self::Sfo1 => "sfo1",
+            Self::Sin1 => "sin1",
+            Self::Syd1 => "syd1",
+            Self::Yul1 => "yul1",
             Self::Unknown(value) => value.as_str(),
         }
     }
 }
 
-impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemTypeEnum {
+impl serde::Serialize
+    for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxRegionEnum
+{
     fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
     where
         S: serde::Serializer,
@@ -168,138 +223,78 @@ impl serde::Serialize for ListProjectsResponseWithProjectsItemServerlessFunction
     }
 }
 
-impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemTypeEnum {
+impl<'de> serde::Deserialize<'de>
+    for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxRegionEnum
+{
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
     {
         let value = <String as serde::Deserialize>::deserialize(deserializer)?;
         Ok(match value.as_str() {
-            "cookie" => Self::Cookie,
-            "domain_environment" => Self::DomainEnvironment,
-            "environment" => Self::Environment,
-            "header" => Self::Header,
-            "headers" => Self::Headers,
-            "host" => Self::Host,
-            "initial_request_path" => Self::InitialRequestPath,
-            "ip_address" => Self::IpAddress,
-            "method" => Self::Method,
-            "path" => Self::Path,
-            "protocol" => Self::Protocol,
-            "query" => Self::Query,
-            "region" => Self::Region,
-            "scheme" => Self::Scheme,
-            "trusted_source" => Self::TrustedSource,
+            "arn1" => Self::Arn1,
+            "bom1" => Self::Bom1,
+            "cdg1" => Self::Cdg1,
+            "cle1" => Self::Cle1,
+            "cpt1" => Self::Cpt1,
+            "dub1" => Self::Dub1,
+            "fra1" => Self::Fra1,
+            "gru1" => Self::Gru1,
+            "hkg1" => Self::Hkg1,
+            "hnd1" => Self::Hnd1,
+            "iad1" => Self::Iad1,
+            "icn1" => Self::Icn1,
+            "kix1" => Self::Kix1,
+            "lhr1" => Self::Lhr1,
+            "pdx1" => Self::Pdx1,
+            "sfo1" => Self::Sfo1,
+            "sin1" => Self::Sin1,
+            "syd1" => Self::Syd1,
+            "yul1" => Self::Yul1,
             _ => Self::Unknown(value),
         })
     }
 }
 
-impl std::fmt::Display for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemTypeEnum {
+impl std::fmt::Display
+    for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxRegionEnum
+{
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
 
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValueObject
-{
+pub struct ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandbox {
+    #[serde(rename = "failoverRegions", skip_serializing_if = "Option::is_none")]
+    pub failover_regions: Option<Vec<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxFailoverRegionsItemEnum>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub eq: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub gt: Option<f64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub gte: Option<f64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub inc: Option<Vec<String>>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub list: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub lt: Option<f64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub lte: Option<f64>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub neq: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub ninc: Option<Vec<String>>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub pre: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub re: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub suf: Option<String>,
+    pub region: Option<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandboxRegionEnum>,
 }
 
-impl ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValueObject {
+impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSandbox {
     #[allow(clippy::new_without_default)]
     pub fn new() -> Self {
         Self {
-            eq: None,
-            gt: None,
-            gte: None,
-            inc: None,
-            list: None,
-            lt: None,
-            lte: None,
-            neq: None,
-            ninc: None,
-            pre: None,
-            re: None,
-            suf: None,
+            failover_regions: None,
+            region: None,
         }
     }
 }
 
-#[derive(Debug, Clone, serde::Serialize)]
-#[serde(untagged)]
-pub enum ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeadersPresetEnum
 {
-    String(String),
-    Object(Box<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValueObject>),
+    #[default]
+    Unknown2,
+    Unknown(String),
 }
 
-impl<'de> serde::Deserialize<'de> for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue {
-    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
+impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeadersPresetEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Unknown2 => "*",
+            Self::Unknown(value) => value.as_str(),
         }
-        if let Ok(branch) = serde_json::from_value::<Box<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValueObject>>(value.clone()) {
-            let candidate = Self::Object(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue branch accepts this payload"))
     }
-}
-
-impl ::std::convert::From<String> for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue {
-    fn from(value: String) -> Self {
-        Self::String(value)
-    }
-}
-
-impl ::std::convert::From<Box<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValueObject>>
-    for ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue
-{
-    fn from(value: Box<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValueObject>) -> Self {
-        Self::Object(value)
-    }
-}
-
-#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
-pub struct ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItem {
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub key: Option<String>,
-    #[serde(rename = "type")]
-    pub type_: ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemTypeEnum,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub value: Option<ListProjectsResponseWithProjectsItemServerlessFunctionRegionProjectsItemSecurityFirewallRoutesItemHasItemValue>,
 }

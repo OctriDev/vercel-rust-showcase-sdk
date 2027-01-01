@@ -10,7 +10,6 @@ pub struct ListProjectsResponseItemSecurityFirewallRoutesItemMissingItem {
     pub key: Option<String>,
     #[serde(rename = "type")]
     pub type_: ListProjectsResponseItemSecurityFirewallRoutesItemMissingItemTypeEnum,
-    /// Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemMissingItemValue` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub value: Option<ListProjectsResponseItemSecurityFirewallRoutesItemMissingItemValue>,
 }
@@ -222,26 +221,10 @@ impl<'de> serde::Deserialize<'de>
     for ListProjectsResponseItemSecurityFirewallRoutesItemMitigateLogHeaders
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<Vec<String>>(value.clone()) {
-            let candidate = Self::StringArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            ListProjectsResponseItemSecurityFirewallRoutesItemMitigateLogHeadersPresetEnum,
-        >(value.clone())
-        {
-            let candidate = Self::PresetEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no ListProjectsResponseItemSecurityFirewallRoutesItemMitigateLogHeaders branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<String>>(Self::StringArray);
+        choice.offer::<ListProjectsResponseItemSecurityFirewallRoutesItemMitigateLogHeadersPresetEnum>(Self::PresetEnum);
+        choice.closest("ListProjectsResponseItemSecurityFirewallRoutesItemMitigateLogHeaders")
     }
 }
 
@@ -305,5 +288,31 @@ impl ListProjectsResponseItemSecurityFirewallRoutesItemResponseHasItemTypeEnum {
             Self::ResponseStatus => "response_status",
             Self::Unknown(value) => value.as_str(),
         }
+    }
+}
+
+impl serde::Serialize
+    for ListProjectsResponseItemSecurityFirewallRoutesItemResponseHasItemTypeEnum
+{
+    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
+    where
+        S: serde::Serializer,
+    {
+        serializer.serialize_str(self.as_str())
+    }
+}
+
+impl<'de> serde::Deserialize<'de>
+    for ListProjectsResponseItemSecurityFirewallRoutesItemResponseHasItemTypeEnum
+{
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        let value = <String as serde::Deserialize>::deserialize(deserializer)?;
+        Ok(match value.as_str() {
+            "response_status" => Self::ResponseStatus,
+            _ => Self::Unknown(value),
+        })
     }
 }

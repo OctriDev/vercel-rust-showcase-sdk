@@ -53,6 +53,7 @@ pub fn list_contract_commitments(
             media_type: "application/jsonl",
             chunk_domain: "bytes",
             declares_errors: false,
+            error_frames: true,
         },
     )?;
     Ok(upstream.filter_map(|res| match res {

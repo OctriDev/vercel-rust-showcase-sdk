@@ -64,30 +64,13 @@ impl<'de> serde::Deserialize<'de>
     for UpdateFirewallConfigFirewallEnabledValueConditionGroupItemConditionsItemValue
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Vec<String>>(value.clone()) {
-            let candidate = Self::StringArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no UpdateFirewallConfigFirewallEnabledValueConditionGroupItemConditionsItemValue branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<Vec<String>>(Self::StringArray);
+        choice.offer::<f64>(Self::Number);
+        choice.closest(
+            "UpdateFirewallConfigFirewallEnabledValueConditionGroupItemConditionsItemValue",
+        )
     }
 }
 
@@ -256,23 +239,10 @@ pub enum UpdateFirewallConfigFirewallEnabledValueValidationErrors {
 
 impl<'de> serde::Deserialize<'de> for UpdateFirewallConfigFirewallEnabledValueValidationErrors {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<Vec<String>>(value.clone()) {
-            let candidate = Self::StringArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no UpdateFirewallConfigFirewallEnabledValueValidationErrors branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<String>>(Self::StringArray);
+        choice.offer::<String>(Self::String);
+        choice.closest("UpdateFirewallConfigFirewallEnabledValueValidationErrors")
     }
 }
 
@@ -304,4 +274,54 @@ pub struct UpdateFirewallConfigFirewallEnabledValue {
     pub valid: Option<bool>,
     #[serde(rename = "validationErrors", skip_serializing_if = "Option::is_none")]
     pub validation_errors: Option<UpdateFirewallConfigFirewallEnabledValueValidationErrors>,
+}
+
+impl UpdateFirewallConfigFirewallEnabledValue {
+    pub(super) fn validate_constraints(&self) -> Result<(), crate::errors::SdkError> {
+        crate::validation::validate_length(
+            "name",
+            &self.name,
+            crate::validation::LengthOpts {
+                max: Some(160),
+                ..Default::default()
+            },
+        )?;
+        if let Some(value) = self.description.as_ref() {
+            crate::validation::validate_length(
+                "description",
+                value,
+                crate::validation::LengthOpts {
+                    max: Some(256),
+                    ..Default::default()
+                },
+            )?;
+        }
+        crate::validation::validate_items(
+            "conditionGroup",
+            self.condition_group.as_slice(),
+            crate::validation::LengthOpts {
+                max: Some(25),
+                ..Default::default()
+            },
+        )?;
+        Ok(())
+    }
+
+    pub fn new(
+        name: String,
+        active: bool,
+        condition_group: Vec<UpdateFirewallConfigFirewallEnabledValueConditionGroupItem>,
+    ) -> Result<Self, crate::errors::SdkError> {
+        let value = Self {
+            name,
+            description: None,
+            active,
+            condition_group,
+            action: None,
+            valid: None,
+            validation_errors: None,
+        };
+        value.validate_constraints()?;
+        Ok(value)
+    }
 }

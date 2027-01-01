@@ -1958,6 +1958,8 @@ impl ChecksNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn create(
         &self,
         params: crate::methods::checks::CreateCheckParams,
@@ -1975,6 +1977,8 @@ impl ChecksNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn create_with_response(
         &self,
         params: crate::methods::checks::CreateCheckParams,
@@ -1994,6 +1998,8 @@ impl ChecksNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn list(
         &self,
         params: crate::methods::checks::ListChecksParams,
@@ -2011,6 +2017,8 @@ impl ChecksNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn list_with_response(
         &self,
         params: crate::methods::checks::ListChecksParams,
@@ -2030,6 +2038,8 @@ impl ChecksNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn get(
         &self,
         params: crate::methods::checks::GetCheckParams,
@@ -2047,6 +2057,8 @@ impl ChecksNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn get_with_response(
         &self,
         params: crate::methods::checks::GetCheckParams,
@@ -2066,6 +2078,8 @@ impl ChecksNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn update(
         &self,
         params: crate::methods::checks::UpdateCheckParams,
@@ -2083,6 +2097,8 @@ impl ChecksNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn update_with_response(
         &self,
         params: crate::methods::checks::UpdateCheckParams,
@@ -2103,6 +2119,8 @@ impl ChecksNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn rerequest(
         &self,
         params: crate::methods::checks::RerequestCheckParams,
@@ -2121,6 +2139,8 @@ impl ChecksNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn rerequest_with_response(
         &self,
         params: crate::methods::checks::RerequestCheckParams,
@@ -7603,6 +7623,8 @@ impl MarketplaceNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn update_resource_secrets(
         &self,
         params: crate::methods::marketplace::UpdateResourceSecretsParams,
@@ -7630,6 +7652,8 @@ impl MarketplaceNamespace {
     /// # Deprecated
     ///
     /// This operation is deprecated and may be removed in a future release.
+    #[deprecated = "this operation may be removed in a future release"]
+    #[allow(deprecated)]
     pub fn update_resource_secrets_with_response(
         &self,
         params: crate::methods::marketplace::UpdateResourceSecretsParams,

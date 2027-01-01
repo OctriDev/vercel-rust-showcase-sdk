@@ -231,27 +231,10 @@ pub enum CancelDeploymentResponseSeatBlockGitUserId {
 
 impl<'de> serde::Deserialize<'de> for CancelDeploymentResponseSeatBlockGitUserId {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no CancelDeploymentResponseSeatBlockGitUserId branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.closest("CancelDeploymentResponseSeatBlockGitUserId")
     }
 }
 
@@ -296,4 +279,21 @@ impl CancelDeploymentResponseSeatBlock {
             user_id: None,
         }
     }
+}
+
+/// Where was the deployment created from. Best-effort guess for metrics only — not authoritative; do not gate behavior on it.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub enum CancelDeploymentResponseSourceEnum {
+    #[default]
+    ApiTriggerGitDeploy,
+    Cli,
+    CloneRepo,
+    Drop,
+    Git,
+    GitDeployHook,
+    Import,
+    ImportRepo,
+    Redeploy,
+    V0Web,
+    Unknown(String),
 }

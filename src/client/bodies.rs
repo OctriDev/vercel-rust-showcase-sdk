@@ -24,13 +24,7 @@ pub fn structured_body(
     {
         return Ok((Some(value), None, media_type));
     }
-    let boundary = format!(
-        "----InterfacerFormBoundary{:x}",
-        std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map(|d| d.as_nanos())
-            .unwrap_or(0)
-    );
+    let boundary = form_boundary();
     let mut parts = Vec::new();
     for (name, field) in value.as_object().into_iter().flatten() {
         let items: Vec<&serde_json::Value> = match field {

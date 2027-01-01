@@ -58,7 +58,6 @@ pub struct AddRouteResponseRouteRoute {
     pub continue_: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dest: Option<String>,
-    /// Typed representation of the `AddRouteResponseRouteRouteDestination` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub destination: Option<AddRouteResponseRouteRouteDestination>,
     #[serde(skip_serializing_if = "Option::is_none")]

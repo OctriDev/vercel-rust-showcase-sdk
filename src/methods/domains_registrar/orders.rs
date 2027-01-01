@@ -134,7 +134,6 @@ pub struct GetOrderResponse {
     pub order_id: OrderId,
     pub domains: Vec<GetOrderResponseDomainsItem>,
     pub status: GetOrderResponseStatusEnum,
-    /// Typed representation of the `GetOrderResponseError` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub error: Option<GetOrderResponseError>,
 }

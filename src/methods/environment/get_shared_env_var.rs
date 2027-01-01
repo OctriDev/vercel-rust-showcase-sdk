@@ -227,7 +227,6 @@ pub struct GetSharedEnvVarResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub last_edited_by_display_name: Option<String>,
-    /// Typed representation of the `GetSharedEnvVarResponseLastEditedByPrincipal` API schema.
     #[serde(
         rename = "lastEditedByPrincipal",
         skip_serializing_if = "Option::is_none"

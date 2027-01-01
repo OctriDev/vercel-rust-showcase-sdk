@@ -212,7 +212,6 @@ pub struct GetVercelCiTaskLogsResponseTasksItem {
     pub task_name: String,
     #[serde(rename = "taskRunAttempt", skip_serializing_if = "Option::is_none")]
     pub task_run_attempt: Option<f64>,
-    /// Typed representation of the `GetVercelCiTaskLogsResponseTasksItemConclusion` API schema.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub conclusion: Option<GetVercelCiTaskLogsResponseTasksItemConclusion>,
     pub lines: Vec<GetVercelCiTaskLogsResponseTasksItemLinesItem>,

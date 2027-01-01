@@ -3,6 +3,77 @@
 
 use super::*;
 
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithoutSystemContentHintBlobReadWriteToken>>
+    for RemoveProjectEnvResponseWithoutSystemContentHint
+{
+    fn from(
+        value: Box<RemoveProjectEnvResponseWithoutSystemContentHintBlobReadWriteToken>,
+    ) -> Self {
+        Self::BlobReadWriteToken(value)
+    }
+}
+
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithoutSystemContentHintBlobStoreId>>
+    for RemoveProjectEnvResponseWithoutSystemContentHint
+{
+    fn from(value: Box<RemoveProjectEnvResponseWithoutSystemContentHintBlobStoreId>) -> Self {
+        Self::BlobStoreId(value)
+    }
+}
+
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithoutSystemContentHintBlobWebhookPublicKey>>
+    for RemoveProjectEnvResponseWithoutSystemContentHint
+{
+    fn from(
+        value: Box<RemoveProjectEnvResponseWithoutSystemContentHintBlobWebhookPublicKey>,
+    ) -> Self {
+        Self::BlobWebhookPublicKey(value)
+    }
+}
+
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithoutSystemContentHintPostgresUrl>>
+    for RemoveProjectEnvResponseWithoutSystemContentHint
+{
+    fn from(value: Box<RemoveProjectEnvResponseWithoutSystemContentHintPostgresUrl>) -> Self {
+        Self::PostgresUrl(value)
+    }
+}
+
+impl
+    ::std::convert::From<Box<RemoveProjectEnvResponseWithoutSystemContentHintPostgresUrlNonPooling>>
+    for RemoveProjectEnvResponseWithoutSystemContentHint
+{
+    fn from(
+        value: Box<RemoveProjectEnvResponseWithoutSystemContentHintPostgresUrlNonPooling>,
+    ) -> Self {
+        Self::PostgresUrlNonPooling(value)
+    }
+}
+
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithoutSystemContentHintPostgresPrismaUrl>>
+    for RemoveProjectEnvResponseWithoutSystemContentHint
+{
+    fn from(value: Box<RemoveProjectEnvResponseWithoutSystemContentHintPostgresPrismaUrl>) -> Self {
+        Self::PostgresPrismaUrl(value)
+    }
+}
+
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithoutSystemContentHintPostgresUser>>
+    for RemoveProjectEnvResponseWithoutSystemContentHint
+{
+    fn from(value: Box<RemoveProjectEnvResponseWithoutSystemContentHintPostgresUser>) -> Self {
+        Self::PostgresUser(value)
+    }
+}
+
+impl ::std::convert::From<Box<RemoveProjectEnvResponseWithoutSystemContentHintPostgresHost>>
+    for RemoveProjectEnvResponseWithoutSystemContentHint
+{
+    fn from(value: Box<RemoveProjectEnvResponseWithoutSystemContentHintPostgresHost>) -> Self {
+        Self::PostgresHost(value)
+    }
+}
+
 impl ::std::convert::From<Box<RemoveProjectEnvResponseWithoutSystemContentHintPostgresPassword>>
     for RemoveProjectEnvResponseWithoutSystemContentHint
 {
@@ -227,33 +298,11 @@ pub enum RemoveProjectEnvResponseWithoutSystemTarget {
 
 impl<'de> serde::Deserialize<'de> for RemoveProjectEnvResponseWithoutSystemTarget {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Vec<RemoveProjectEnvResponseWithoutSystemTargetItemEnum>,
-        >(value.clone())
-        {
-            let candidate = Self::ItemEnumArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            RemoveProjectEnvResponseWithoutSystemTargetPresetEnum,
-        >(value.clone())
-        {
-            let candidate = Self::PresetEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no RemoveProjectEnvResponseWithoutSystemTarget branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice
+            .offer::<Vec<RemoveProjectEnvResponseWithoutSystemTargetItemEnum>>(Self::ItemEnumArray);
+        choice.offer::<RemoveProjectEnvResponseWithoutSystemTargetPresetEnum>(Self::PresetEnum);
+        choice.closest("RemoveProjectEnvResponseWithoutSystemTarget")
     }
 }
 
@@ -270,29 +319,5 @@ impl ::std::convert::From<RemoveProjectEnvResponseWithoutSystemTargetPresetEnum>
 {
     fn from(value: RemoveProjectEnvResponseWithoutSystemTargetPresetEnum) -> Self {
         Self::PresetEnum(value)
-    }
-}
-
-#[derive(Debug, Clone, PartialEq, Default)]
-pub enum RemoveProjectEnvResponseWithoutSystemTypeEnum {
-    #[default]
-    Encrypted,
-    Plain,
-    Secret,
-    Sensitive,
-    System,
-    Unknown(String),
-}
-
-impl RemoveProjectEnvResponseWithoutSystemTypeEnum {
-    pub fn as_str(&self) -> &str {
-        match self {
-            Self::Encrypted => "encrypted",
-            Self::Plain => "plain",
-            Self::Secret => "secret",
-            Self::Sensitive => "sensitive",
-            Self::System => "system",
-            Self::Unknown(value) => value.as_str(),
-        }
     }
 }

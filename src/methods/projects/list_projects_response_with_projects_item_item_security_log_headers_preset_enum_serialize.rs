@@ -42,23 +42,10 @@ impl<'de> serde::Deserialize<'de>
     for ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders
 {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<Vec<String>>(value.clone()) {
-            let candidate = Self::StringArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeadersPresetEnum>(value.clone()) {
-            let candidate = Self::PresetEnum(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| serde::de::Error::custom("no ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders branch accepts this payload"))
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Vec<String>>(Self::StringArray);
+        choice.offer::<ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeadersPresetEnum>(Self::PresetEnum);
+        choice.closest("ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityLogHeaders")
     }
 }
 
@@ -291,4 +278,15 @@ pub enum ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSe
     Deny,
     Log,
     Unknown(String),
+}
+
+impl ListProjectsResponseWithProjectsItemDefaultResourceConfigProjectsItemSecurityManagedRulesTrafficSourcesActionEnum {
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Challenge => "challenge",
+            Self::Deny => "deny",
+            Self::Log => "log",
+            Self::Unknown(value) => value.as_str(),
+        }
+    }
 }

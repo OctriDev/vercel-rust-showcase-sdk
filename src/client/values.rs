@@ -173,29 +173,87 @@ pub fn plain_number<S: serde::Serializer>(value: &f64, serializer: S) -> Result<
     serializer.serialize_f64(*value)
 }
 
-/// Whether `candidate` re-encodes every key of the object it was decoded from:
-/// an untagged union prefers the branch that drops nothing.
-pub fn keeps_every_key<T: serde::Serialize>(source: &serde_json::Value, candidate: &T) -> bool {
-    let Some(source) = source.as_object() else {
-        return true;
-    };
-    match serde_json::to_value(candidate) {
-        // A key sent as null is one serde skips again on the way out.
-        Ok(serde_json::Value::Object(kept)) => source
-            .iter()
-            .all(|(key, item)| item.is_null() || kept.contains_key(key)),
-        _ => true,
-    }
+/// Finds the member of an untagged union that a payload is meant for. Serde takes
+/// the first that decodes, and a struct ignores keys it does not declare.
+pub struct MemberChoice<T> {
+    value: serde_json::Value,
+    closest: Option<T>,
+    known: usize,
+    exact: bool,
+    whole: bool,
 }
 
-/// The same without what an open model holds beside the fields it names: any
-/// object fits there.
-pub fn names_every_key<T: serde::Serialize>(
-    source: &serde_json::Value,
-    candidate: &T,
-    additional: &std::collections::HashMap<String, serde_json::Value>,
-) -> bool {
-    additional.values().all(serde_json::Value::is_null) && keeps_every_key(source, candidate)
+impl<T> MemberChoice<T> {
+    pub fn read<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
+        Ok(Self {
+            value,
+            closest: None,
+            known: 0,
+            exact: false,
+            whole: false,
+        })
+    }
+
+    /// Reads the payload as a `P` and keeps it if none before fits better. One
+    /// that has every key ends the search. Of the others, the one that knows the
+    /// most keys is meant: a key nobody declares must not decide.
+    pub fn offer<P: serde::Serialize + DeserializeOwned>(&mut self, member: fn(P) -> T) {
+        self.offer_beside(member, |_| 0);
+    }
+
+    /// The same for a model that also holds what it does not name, which any
+    /// payload fits into. It loses nothing, so it goes before a model that knows
+    /// as many keys and would.
+    pub fn offer_open<P: serde::Serialize + DeserializeOwned>(
+        &mut self,
+        member: fn(P) -> T,
+        unnamed: fn(&P) -> &HashMap<String, serde_json::Value>,
+    ) {
+        self.offer_beside(member, |payload| {
+            unnamed(payload)
+                .values()
+                .filter(|value| !value.is_null())
+                .count()
+        });
+    }
+
+    fn offer_beside<P: serde::Serialize + DeserializeOwned>(
+        &mut self,
+        member: fn(P) -> T,
+        unnamed: impl Fn(&P) -> usize,
+    ) {
+        if self.exact {
+            return;
+        }
+        let Ok(payload) = serde_json::from_value::<P>(self.value.clone()) else {
+            return;
+        };
+        let (known, exact, whole) = match (self.value.as_object(), serde_json::to_value(&payload)) {
+            (Some(source), Ok(serde_json::Value::Object(kept))) => {
+                // A key sent as null is one serde skips again on the way out.
+                let sent = source.iter().filter(|(_, item)| !item.is_null());
+                let held = sent
+                    .clone()
+                    .filter(|(key, _)| kept.contains_key(*key))
+                    .count();
+                let known = held.saturating_sub(unnamed(&payload));
+                let sent = sent.count();
+                (known, known == sent, held == sent)
+            }
+            _ => (0, true, true),
+        };
+        let saves = known == self.known && whole && !self.whole;
+        if exact || self.closest.is_none() || known > self.known || saves {
+            (self.closest, self.known, self.exact, self.whole) =
+                (Some(member(payload)), known, exact, whole);
+        }
+    }
+
+    pub fn closest<E: serde::de::Error>(self, union: &str) -> Result<T, E> {
+        self.closest
+            .ok_or_else(|| E::custom(format!("no {union} branch accepts this payload")))
+    }
 }
 
 fn object_member_pairs(
@@ -222,6 +280,19 @@ fn object_member_pairs(
         pairs.push((name.to_string(), joined.join(delimiter)));
     }
     pairs
+}
+
+/// Names the package to the API, unless the caller names something else.
+fn name_client(headers: &mut HashMap<String, String>) {
+    if !headers
+        .keys()
+        .any(|name| name.eq_ignore_ascii_case("user-agent"))
+    {
+        headers.insert(
+            "User-Agent".to_string(),
+            concat!(env!("CARGO_PKG_NAME"), "/", env!("CARGO_PKG_VERSION")).to_string(),
+        );
+    }
 }
 
 // serde carries an error as text, so this marks one about a field to clear.

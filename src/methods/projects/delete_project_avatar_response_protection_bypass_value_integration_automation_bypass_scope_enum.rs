@@ -127,33 +127,12 @@ pub enum DeleteProjectAvatarResponseProtectionBypassValue {
 
 impl<'de> serde::Deserialize<'de> for DeleteProjectAvatarResponseProtectionBypassValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<
-            Box<DeleteProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass>,
-        >(value.clone())
-        {
-            let candidate = Self::IntegrationAutomationBypass(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<
-            Box<DeleteProjectAvatarResponseProtectionBypassValueAutomationBypass>,
-        >(value.clone())
-        {
-            let candidate = Self::AutomationBypass(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom(
-                "no DeleteProjectAvatarResponseProtectionBypassValue branch accepts this payload",
-            )
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<DeleteProjectAvatarResponseProtectionBypassValueIntegrationAutomationBypass>>(Self::IntegrationAutomationBypass);
+        choice.offer::<Box<DeleteProjectAvatarResponseProtectionBypassValueAutomationBypass>>(
+            Self::AutomationBypass,
+        );
+        choice.closest("DeleteProjectAvatarResponseProtectionBypassValue")
     }
 }
 
@@ -323,5 +302,13 @@ impl<'de> serde::Deserialize<'de>
             "upgrade" => Self::Upgrade,
             _ => Self::Unknown(value),
         })
+    }
+}
+
+impl std::fmt::Display
+    for DeleteProjectAvatarResponseResourceConfigBuildMachineElasticTransitionDirectionEnum
+{
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
     }
 }

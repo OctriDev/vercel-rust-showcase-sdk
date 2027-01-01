@@ -128,8 +128,6 @@ impl UpdateTeamParams {
 /// * `default_deployment_protection` - Default deployment protection settings
 ///   for new projects.
 /// * `default_passport` - Default Passport configuration for new projects.
-/// * `deployment_policy` - Typed representation of the
-///   `UpdateTeamRequestDeploymentPolicy` API schema.
 /// * `strict_deployment_protection_settings` - When enabled, deployment
 ///   protection settings require stricter permissions (owner-only).
 /// * `strict_shareable_links` - When enabled, creating shareable links requires
@@ -138,10 +136,6 @@ impl UpdateTeamParams {
 ///   removing project password protection requires Owner role.
 /// * `strict_connectors` - When enabled, creating and managing connectors
 ///   requires Owner role.
-/// * `nsnb_config` - Typed representation of the `UpdateTeamRequestNsnbConfig`
-///   API schema.
-/// * `default_project_jobs` - Typed representation of the
-///   `UpdateTeamRequestDefaultProjectJobs` API schema.
 /// * `resource_config` - Resource configuration for the team.
 pub fn update_team(
     config: &ClientConfig,

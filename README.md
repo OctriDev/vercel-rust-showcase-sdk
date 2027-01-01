@@ -55,7 +55,7 @@ High-level operation methods return the typed response body directly. The low-le
 
 ## Examples
 
-They use the `client` of the quickstart. A bare name such as `messages` stands for a value of your own.
+They use the `client` of the quickstart.
 
 ### Read a list
 
@@ -73,7 +73,7 @@ client.ai_gateway.list_virtual_model_configs_paginated(Default::default(), None,
 Each event arrives as it is sent. Dropping the iterator closes the connection.
 
 ```rust
-for event in client.billing.list_charges(octridev_vercel::methods::billing::ListBillingChargesParams::new("2025-01-01T00:00:00.000Z".to_string(), "2025-01-31T00:00:00.000Z".to_string()), None)? {
+for event in client.sandboxes.run_session_command_stream(octridev_vercel::methods::sandboxes::RunSessionCommandStreamParams::new("sbx_abc123".to_string(), "cmd_abc123".to_string(), "npm".to_string()), None)? {
     println!("{:?}", event?);
 }
 ```
@@ -123,8 +123,8 @@ An argument that is `None` is not sent, so the API keeps what it has. `null_fiel
 ```rust
 use octridev_vercel::client::RequestOptions;
 
-let options = RequestOptions { null_fields: vec!["name".to_string()], ..Default::default() };
-client.dns.update_record(octridev_vercel::methods::dns::UpdateRecordParams::new("rec_2qn7pzrx89yxy34vezpd31y9".to_string()), Some(&options))?;
+let options = RequestOptions { null_fields: vec!["projectIds".to_string()], ..Default::default() };
+client.drains.update(octridev_vercel::methods::drains::UpdateDrainParams::new("id-1".to_string()), Some(&options))?;
 ```
 
 ### Use a field the package does not know

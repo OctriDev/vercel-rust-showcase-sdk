@@ -255,46 +255,13 @@ pub enum UpdateFlagVariantsItemValue {
 
 impl<'de> serde::Deserialize<'de> for UpdateFlagVariantsItemValue {
     fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
-        let value = <serde_json::Value as serde::Deserialize>::deserialize(deserializer)?;
-        let mut lossy = None;
-        if let Ok(branch) = serde_json::from_value::<String>(value.clone()) {
-            let candidate = Self::String(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<f64>(value.clone()) {
-            let candidate = Self::Number(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<bool>(value.clone()) {
-            let candidate = Self::Bool(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<Vec<serde_json::Value>>(value.clone()) {
-            let candidate = Self::ValueArray(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        if let Ok(branch) = serde_json::from_value::<serde_json::Value>(value.clone()) {
-            let candidate = Self::Value(branch);
-            if crate::client::keeps_every_key(&value, &candidate) {
-                return Ok(candidate);
-            }
-            lossy.get_or_insert(candidate);
-        }
-        lossy.ok_or_else(|| {
-            serde::de::Error::custom("no UpdateFlagVariantsItemValue branch accepts this payload")
-        })
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<String>(Self::String);
+        choice.offer::<f64>(Self::Number);
+        choice.offer::<bool>(Self::Bool);
+        choice.offer::<Vec<serde_json::Value>>(Self::ValueArray);
+        choice.offer::<serde_json::Value>(Self::Value);
+        choice.closest("UpdateFlagVariantsItemValue")
     }
 }
 
@@ -406,5 +373,43 @@ pub struct UpdateFlagEnvironmentsValueRulesItemConditionsItemLhsWithOnlyType {
 impl UpdateFlagEnvironmentsValueRulesItemConditionsItemLhsWithOnlyType {
     pub fn new(type_: serde_json::Value) -> Self {
         Self { type_ }
+    }
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+pub struct UpdateFlagEnvironmentsValueRulesItemConditionsItemLhsWithKind {
+    #[serde(rename = "type")]
+    pub type_: serde_json::Value,
+    pub kind: String,
+    pub attribute: String,
+}
+
+impl UpdateFlagEnvironmentsValueRulesItemConditionsItemLhsWithKind {
+    pub fn new(type_: serde_json::Value, kind: String, attribute: String) -> Self {
+        Self {
+            type_,
+            kind,
+            attribute,
+        }
+    }
+}
+
+#[derive(Debug, Clone, serde::Serialize)]
+#[serde(untagged)]
+pub enum UpdateFlagEnvironmentsValueRulesItemConditionsItemLhs {
+    WithOnlyType(Box<UpdateFlagEnvironmentsValueRulesItemConditionsItemLhsWithOnlyType>),
+    WithKind(Box<UpdateFlagEnvironmentsValueRulesItemConditionsItemLhsWithKind>),
+}
+
+impl<'de> serde::Deserialize<'de> for UpdateFlagEnvironmentsValueRulesItemConditionsItemLhs {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let mut choice = crate::client::MemberChoice::read(deserializer)?;
+        choice.offer::<Box<UpdateFlagEnvironmentsValueRulesItemConditionsItemLhsWithOnlyType>>(
+            Self::WithOnlyType,
+        );
+        choice.offer::<Box<UpdateFlagEnvironmentsValueRulesItemConditionsItemLhsWithKind>>(
+            Self::WithKind,
+        );
+        choice.closest("UpdateFlagEnvironmentsValueRulesItemConditionsItemLhs")
     }
 }

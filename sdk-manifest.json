@@ -188973,7 +188973,7 @@
       {
         "name": "AddBypassIpResponse",
         "kind": "model",
-        "description": "Typed representation of the `AddBypassIpResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -188985,43 +188985,43 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "AddRouteResponseRouteRouteDestination",
         "kind": "model",
-        "description": "Typed representation of the `AddRouteResponseRouteRouteDestination` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "AddRouteResponseRouteRouteHasItem",
         "kind": "model",
-        "description": "Typed representation of the `AddRouteResponseRouteRouteHasItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "AddRouteResponseRouteRouteMissingItem",
         "kind": "model",
-        "description": "Typed representation of the `AddRouteResponseRouteRouteMissingItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "AddRouteResponseRouteRouteTransformsItem",
         "kind": "model",
-        "description": "Typed representation of the `AddRouteResponseRouteRouteTransformsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -189070,52 +189070,52 @@
       {
         "name": "AiGatewayBudget",
         "kind": "model",
-        "description": "Typed representation of the `AiGatewayBudget` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "active",
-            "description": "Required enumerated value serialized in the `active` wire field."
+            "description": null
           },
           {
             "name": "alertThresholds",
-            "description": "Optional array value serialized in the `alertThresholds` wire field."
+            "description": null
           },
           {
             "name": "archived",
-            "description": "Required enumerated value serialized in the `archived` wire field."
+            "description": null
           },
           {
             "name": "createdAt",
-            "description": "Required `number` value serialized in the `createdAt` wire field."
+            "description": null
           },
           {
             "name": "currentByokSpend",
-            "description": "Required `number` value serialized in the `currentByokSpend` wire field."
+            "description": null
           },
           {
             "name": "currentSpend",
-            "description": "Required `number` value serialized in the `currentSpend` wire field."
+            "description": null
           },
           {
             "name": "includeByokInQuota",
-            "description": "Required enumerated value serialized in the `includeByokInQuota` wire field."
+            "description": null
           },
           {
             "name": "limitAmount",
-            "description": "Required `number` value serialized in the `limitAmount` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Optional `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "quotaEntityId",
-            "description": "Required `string` value serialized in the `quotaEntityId` wire field."
+            "description": null
           },
           {
             "name": "refreshPeriod",
-            "description": "Required enumerated value serialized in the `refreshPeriod` wire field."
+            "description": null
           },
           {
             "name": "scopeId",
@@ -189123,7 +189123,7 @@
           },
           {
             "name": "scopeType",
-            "description": "Required enumerated value serialized in the `scopeType` wire field."
+            "description": null
           },
           {
             "name": "source",
@@ -189131,67 +189131,67 @@
           },
           {
             "name": "updatedAt",
-            "description": "Required `number` value serialized in the `updatedAt` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "AiGatewayBudgetDefault",
         "kind": "model",
-        "description": "Typed representation of the `AiGatewayBudgetDefault` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "active",
-            "description": "Required enumerated value serialized in the `active` wire field."
+            "description": null
           },
           {
             "name": "alertThresholds",
-            "description": "Optional array value serialized in the `alertThresholds` wire field."
+            "description": null
           },
           {
             "name": "createdAt",
-            "description": "Required `number` value serialized in the `createdAt` wire field."
+            "description": null
           },
           {
             "name": "limitAmount",
-            "description": "Required `number` value serialized in the `limitAmount` wire field."
+            "description": null
           },
           {
             "name": "refreshPeriod",
-            "description": "Required enumerated value serialized in the `refreshPeriod` wire field."
+            "description": null
           },
           {
             "name": "scopeType",
-            "description": "Required enumerated value serialized in the `scopeType` wire field."
+            "description": null
           },
           {
             "name": "updatedAt",
-            "description": "Required `number` value serialized in the `updatedAt` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "AiGatewayBudgetDefaultList",
         "kind": "model",
-        "description": "Typed representation of the `AiGatewayBudgetDefaultList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "defaults",
-            "description": "Required array value serialized in the `defaults` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "AiGatewayBudgetList",
         "kind": "model",
-        "description": "Typed representation of the `AiGatewayBudgetList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "budgets",
-            "description": "Required array value serialized in the `budgets` wire field."
+            "description": null
           },
           {
             "name": "defaultCoveredCounts",
@@ -189206,7 +189206,7 @@
       {
         "name": "AiGatewayEvaluationFallbackCondition",
         "kind": "model",
-        "description": "Typed representation of the `AiGatewayEvaluationFallbackCondition` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -189220,7 +189220,7 @@
       {
         "name": "AiGatewayRouterList",
         "kind": "model",
-        "description": "Typed representation of the `AiGatewayRouterList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -189244,67 +189244,67 @@
         "properties": [
           {
             "name": "action",
-            "description": "Optional object value serialized in the `action` wire field."
+            "description": null
           },
           {
             "name": "createdAt",
-            "description": "Required `number` value serialized in the `createdAt` wire field."
+            "description": null
           },
           {
             "name": "createdBy",
-            "description": "Optional `string` value serialized in the `createdBy` wire field."
+            "description": null
           },
           {
             "name": "deleted",
-            "description": "Optional enumerated value serialized in the `deleted` wire field."
+            "description": null
           },
           {
             "name": "description",
-            "description": "Optional `string` value serialized in the `description` wire field."
+            "description": null
           },
           {
             "name": "enabled",
-            "description": "Required enumerated value serialized in the `enabled` wire field."
+            "description": null
           },
           {
             "name": "match",
-            "description": "Optional object value serialized in the `match` wire field."
+            "description": null
           },
           {
             "name": "ownerId",
-            "description": "Required `string` value serialized in the `ownerId` wire field."
+            "description": null
           },
           {
             "name": "ruleId",
-            "description": "Required `string` value serialized in the `ruleId` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "updatedAt",
-            "description": "Required `number` value serialized in the `updatedAt` wire field."
+            "description": null
           },
           {
             "name": "updatedBy",
-            "description": "Optional `string` value serialized in the `updatedBy` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "AiGatewayRuleList",
         "kind": "model",
-        "description": "Typed representation of the `AiGatewayRuleList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "nextCursor",
-            "description": "Required `string` value serialized in the `nextCursor` wire field."
+            "description": null
           },
           {
             "name": "rules",
-            "description": "Required array value serialized in the `rules` wire field."
+            "description": null
           }
         ]
       },
@@ -189455,7 +189455,7 @@
       {
         "name": "AiGatewayVirtualModelConfigList",
         "kind": "model",
-        "description": "Typed representation of the `AiGatewayVirtualModelConfigList` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -189471,7 +189471,7 @@
       {
         "name": "AiGatewayVirtualModelConfigModelsItem",
         "kind": "model",
-        "description": "Required API value serialized in the `models[]` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -189681,7 +189681,7 @@
       {
         "name": "AuthTokenScopesItem",
         "kind": "model",
-        "description": "Required API value serialized in the `scopes[]` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -189745,15 +189745,15 @@
           },
           {
             "name": "importFlowGitNamespace",
-            "description": "Optional API value serialized in the `importFlowGitNamespace` wire field."
+            "description": null
           },
           {
             "name": "importFlowGitNamespaceId",
-            "description": "Optional API value serialized in the `importFlowGitNamespaceId` wire field."
+            "description": null
           },
           {
             "name": "importFlowGitProvider",
-            "description": "Optional enumerated value serialized in the `importFlowGitProvider` wire field."
+            "description": null
           },
           {
             "name": "isAccountUpdateRequired",
@@ -189769,7 +189769,7 @@
           },
           {
             "name": "preferredScopesAndGitNamespaces",
-            "description": "Optional array value serialized in the `preferredScopesAndGitNamespaces` wire field."
+            "description": null
           },
           {
             "name": "remoteCaching",
@@ -189844,20 +189844,20 @@
       {
         "name": "BadRequest",
         "kind": "model",
-        "description": "Typed representation of the `BadRequest` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -189869,99 +189869,99 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "BuyCreditsResponse",
         "kind": "model",
-        "description": "Typed representation of the `BuyCreditsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "BuyDomainsBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `BuyDomainsBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "BuyDomainsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `BuyDomainsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "BuySingleDomainBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `BuySingleDomainBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "BuySingleDomainPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `BuySingleDomainPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CancelDeploymentResponseAtproto",
         "kind": "model",
-        "description": "Typed representation of the `CancelDeploymentResponseAtproto` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CancelDeploymentResponseCustomEnvironment",
         "kind": "model",
-        "description": "Typed representation of the `CancelDeploymentResponseCustomEnvironment` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CancelDeploymentResponseGitRepo",
         "kind": "model",
-        "description": "Typed representation of the `CancelDeploymentResponseGitRepo` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CancelDeploymentResponseGitSource",
         "kind": "model",
-        "description": "Typed representation of the `CancelDeploymentResponseGitSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CancelDeploymentResponseMicrofrontends",
         "kind": "model",
-        "description": "Typed representation of the `CancelDeploymentResponseMicrofrontends` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CancelDeploymentResponseRoutesItem",
         "kind": "model",
-        "description": "Typed representation of the `CancelDeploymentResponseRoutesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CancelDeploymentResponseServicesItem",
         "kind": "model",
-        "description": "Typed representation of the `CancelDeploymentResponseServicesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -190790,11 +190790,11 @@
           },
           {
             "name": "backgroundColor",
-            "description": "Optional `string` value serialized in the `backgroundColor` wire field."
+            "description": null
           },
           {
             "name": "accentColor",
-            "description": "Optional `string` value serialized in the `accentColor` wire field."
+            "description": null
           },
           {
             "name": "uid",
@@ -190838,11 +190838,11 @@
           },
           {
             "name": "backgroundColor",
-            "description": "Optional `string` value serialized in the `backgroundColor` wire field."
+            "description": null
           },
           {
             "name": "accentColor",
-            "description": "Optional `string` value serialized in the `accentColor` wire field."
+            "description": null
           },
           {
             "name": "uid",
@@ -190874,7 +190874,7 @@
         "properties": [
           {
             "name": "verified",
-            "description": "Required enumerated value serialized in the `verified` wire field."
+            "description": null
           },
           {
             "name": "verifyBy",
@@ -190882,7 +190882,7 @@
           },
           {
             "name": "email",
-            "description": "Required `string` value serialized in the `email` wire field."
+            "description": null
           }
         ]
       },
@@ -190894,14 +190894,14 @@
         "properties": [
           {
             "name": "verified",
-            "description": "Required enumerated value serialized in the `verified` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CountEventsResponseData",
         "kind": "model",
-        "description": "Typed representation of the `CountEventsResponseData` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -190922,7 +190922,7 @@
       {
         "name": "CountPageviewsResponseData",
         "kind": "model",
-        "description": "Typed representation of the `CountPageviewsResponseData` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -190950,69 +190950,69 @@
       {
         "name": "CreateApiKeysInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `CreateApiKeysInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateApiKeysPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `CreateApiKeysPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateApiKeysRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `CreateApiKeysRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateApiKeysUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `CreateApiKeysUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateConditionalBypassRequestConditionGroupItemConditionsItem",
         "kind": "model",
-        "description": "Typed representation of the `CreateConditionalBypassRequestConditionGroupItemConditionsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateConnectorAuthorizationRequestRequestSubject",
         "kind": "model",
-        "description": "Typed representation of the `CreateConnectorAuthorizationRequestRequestSubject` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateDeploymentCheckRunResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateDeploymentCheckRunResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -191029,7 +191029,7 @@
       {
         "name": "CreateDeploymentRequestFilesItem",
         "kind": "model",
-        "description": "Typed representation of the `CreateDeploymentRequestFilesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -191043,7 +191043,7 @@
       {
         "name": "CreateDeploymentResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateDeploymentResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -191060,238 +191060,238 @@
       {
         "name": "CreateDrainRequestDelivery",
         "kind": "model",
-        "description": "Typed representation of the `CreateDrainRequestDelivery` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateDrainRequestFilterFilter",
         "kind": "model",
-        "description": "Typed representation of the `CreateDrainRequestFilterFilter` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateDrainRequestSource",
         "kind": "model",
-        "description": "Typed representation of the `CreateDrainRequestSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateDrainResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateDrainResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateEventRequestEvent",
         "kind": "model",
-        "description": "Typed representation of the `CreateEventRequestEvent` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateFlagSegmentRequestDataRulesItemConditionsItemLhs",
         "kind": "model",
-        "description": "Typed representation of the `CreateFlagSegmentRequestDataRulesItemConditionsItemLhs` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateFlagSegmentRequestDataRulesItemConditionsItemRhs",
         "kind": "model",
-        "description": "Typed representation of the `CreateFlagSegmentRequestDataRulesItemConditionsItemRhs` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateFlagSegmentRequestDataRulesItemOutcome",
         "kind": "model",
-        "description": "Typed representation of the `CreateFlagSegmentRequestDataRulesItemOutcome` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateFlagSegmentResponseDataRulesItemConditionsItemLhs",
         "kind": "model",
-        "description": "Typed representation of the `CreateFlagSegmentResponseDataRulesItemConditionsItemLhs` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateFlagSegmentResponseDataRulesItemConditionsItemRhs",
         "kind": "model",
-        "description": "Typed representation of the `CreateFlagSegmentResponseDataRulesItemConditionsItemRhs` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateFlagSegmentResponseDataRulesItemOutcome",
         "kind": "model",
-        "description": "Typed representation of the `CreateFlagSegmentResponseDataRulesItemOutcome` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation",
         "kind": "model",
-        "description": "Typed representation of the `CreateIntegrationStoreDirectResponseStoreCapabilitiesSecretRotation` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation",
         "kind": "model",
-        "description": "Typed representation of the `CreateIntegrationStoreDirectResponseStoreProductCapabilitiesSecretRotation` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation",
         "kind": "model",
-        "description": "Typed representation of the `CreateIntegrationStoreDirectResponseStoreProductIntegrationCapabilitiesSecretRotation` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateKmsIssuerPolicyResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateKmsIssuerPolicyResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateKmsIssuerRequestPolicy",
         "kind": "model",
-        "description": "Typed representation of the `CreateKmsIssuerRequestPolicy` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateKmsIssuerResponsePoliciesItem",
         "kind": "model",
-        "description": "Typed representation of the `CreateKmsIssuerResponsePoliciesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateLogDrainResponseSource",
         "kind": "model",
-        "description": "Typed representation of the `CreateLogDrainResponseSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectCheckRequestSource",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectCheckRequestSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectCheckResponseSource",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectCheckResponseSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectEnvResponseCreatedItemContentHint",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectEnvResponseCreatedItemContentHint` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectResponseCreator",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponseCreator` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectResponseDeploymentPolicyGitSourcesItemSourcesItem",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponseDeploymentPolicyGitSourcesItemSourcesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectResponseDismissedToastsItemValue",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponseDismissedToastsItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectResponseEnvItemContentHint",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponseEnvItemContentHint` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectResponseExpiration",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponseExpiration` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectResponseInternalRoutesItem",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponseInternalRoutesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectResponseLink",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponseLink` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectResponseMicrofrontends",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponseMicrofrontends` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateProjectResponseTrustedIps",
         "kind": "model",
-        "description": "Typed representation of the `CreateProjectResponseTrustedIps` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateRecordResponse",
         "kind": "model",
-        "description": "Typed representation of the `CreateRecordResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateSandboxesByNameForkV2RequestNetworkPolicy",
         "kind": "model",
-        "description": "Typed representation of the `CreateSandboxesByNameForkV2RequestNetworkPolicy` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -191305,14 +191305,14 @@
       {
         "name": "CreateSandboxesByNameForkV3RequestNetworkPolicy",
         "kind": "model",
-        "description": "Typed representation of the `CreateSandboxesByNameForkV3RequestNetworkPolicy` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateSandboxesV2RequestNetworkPolicy",
         "kind": "model",
-        "description": "Typed representation of the `CreateSandboxesV2RequestNetworkPolicy` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -191326,7 +191326,7 @@
       {
         "name": "CreateSandboxesV3RequestNetworkPolicy",
         "kind": "model",
-        "description": "Typed representation of the `CreateSandboxesV3RequestNetworkPolicy` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -191347,7 +191347,7 @@
       {
         "name": "CreateSandboxesV4RequestNetworkPolicy",
         "kind": "model",
-        "description": "Typed representation of the `CreateSandboxesV4RequestNetworkPolicy` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -191361,110 +191361,110 @@
       {
         "name": "CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItem",
         "kind": "model",
-        "description": "Typed representation of the `CreateSecurityFirewallConfigByConfigVersionActivateResponseRulesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipal",
         "kind": "model",
-        "description": "Typed representation of the `CreateSharedEnvVariableResponseCreatedItemLastEditedByPrincipal` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "CreateVercelCiTaskAnalysisInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `CreateVercelCiTaskAnalysisInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateVercelCiTaskAnalysisPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `CreateVercelCiTaskAnalysisPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateVercelCiTaskAnalysisRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `CreateVercelCiTaskAnalysisRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateVercelCiTaskAnalysisUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `CreateVercelCiTaskAnalysisUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateVercelCiTaskConfigurationPullRequestInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `CreateVercelCiTaskConfigurationPullRequestInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateVercelCiTaskConfigurationPullRequestPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `CreateVercelCiTaskConfigurationPullRequestPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateVercelCiTaskConfigurationPullRequestRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `CreateVercelCiTaskConfigurationPullRequestRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "CreateVercelCiTaskConfigurationPullRequestUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `CreateVercelCiTaskConfigurationPullRequestUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -191507,84 +191507,84 @@
       {
         "name": "DeleteProjectAvatarResponseCreator",
         "kind": "model",
-        "description": "Typed representation of the `DeleteProjectAvatarResponseCreator` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `DeleteProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem",
         "kind": "model",
-        "description": "Typed representation of the `DeleteProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DeleteProjectAvatarResponseDismissedToastsItemValue",
         "kind": "model",
-        "description": "Typed representation of the `DeleteProjectAvatarResponseDismissedToastsItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DeleteProjectAvatarResponseEnvItemContentHint",
         "kind": "model",
-        "description": "Typed representation of the `DeleteProjectAvatarResponseEnvItemContentHint` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DeleteProjectAvatarResponseExpiration",
         "kind": "model",
-        "description": "Typed representation of the `DeleteProjectAvatarResponseExpiration` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DeleteProjectAvatarResponseInternalRoutesItem",
         "kind": "model",
-        "description": "Typed representation of the `DeleteProjectAvatarResponseInternalRoutesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DeleteProjectAvatarResponseLink",
         "kind": "model",
-        "description": "Typed representation of the `DeleteProjectAvatarResponseLink` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DeleteProjectAvatarResponseMicrofrontends",
         "kind": "model",
-        "description": "Typed representation of the `DeleteProjectAvatarResponseMicrofrontends` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DeleteProjectAvatarResponseTrustedIps",
         "kind": "model",
-        "description": "Typed representation of the `DeleteProjectAvatarResponseTrustedIps` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "DeleteRedirectsResponse",
         "kind": "model",
-        "description": "Typed representation of the `DeleteRedirectsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -191596,27 +191596,27 @@
         "properties": [
           {
             "name": "checkId",
-            "description": "Required `string` value serialized in the `checkId` wire field."
+            "description": null
           },
           {
             "name": "checkName",
-            "description": "Required `string` value serialized in the `checkName` wire field."
+            "description": null
           },
           {
             "name": "next",
-            "description": "Optional object value serialized in the `next` wire field."
+            "description": null
           },
           {
             "name": "previous",
-            "description": "Optional object value serialized in the `previous` wire field."
+            "description": null
           },
           {
             "name": "projectId",
-            "description": "Required `string` value serialized in the `projectId` wire field."
+            "description": null
           },
           {
             "name": "projectName",
-            "description": "Required `string` value serialized in the `projectName` wire field."
+            "description": null
           }
         ]
       },
@@ -191628,15 +191628,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -191648,15 +191648,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -191668,15 +191668,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -191688,15 +191688,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -191715,15 +191715,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -191735,15 +191735,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -191755,15 +191755,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -191775,15 +191775,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -191795,15 +191795,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -191871,15 +191871,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -191893,35 +191893,35 @@
       {
         "name": "EditProjectEnvResponseContentHint",
         "kind": "model",
-        "description": "Typed representation of the `EditProjectEnvResponseContentHint` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "EditRouteResponseRouteRouteDestination",
         "kind": "model",
-        "description": "Typed representation of the `EditRouteResponseRouteRouteDestination` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "EditRouteResponseRouteRouteHasItem",
         "kind": "model",
-        "description": "Typed representation of the `EditRouteResponseRouteRouteHasItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "EditRouteResponseRouteRouteMissingItem",
         "kind": "model",
-        "description": "Typed representation of the `EditRouteResponseRouteRouteMissingItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "EditRouteResponseRouteRouteTransformsItem",
         "kind": "model",
-        "description": "Typed representation of the `EditRouteResponseRouteRouteTransformsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -191940,22 +191940,22 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ExchangeSsoTokenResponse",
         "kind": "model",
-        "description": "Typed representation of the `ExchangeSsoTokenResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -191967,15 +191967,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -192024,106 +192024,106 @@
       {
         "name": "FilterProjectEnvsResponse",
         "kind": "model",
-        "description": "Typed representation of the `FilterProjectEnvsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "Flag",
         "kind": "model",
-        "description": "Typed representation of the `Flag` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "createdAt",
-            "description": "Required `number` value serialized in the `createdAt` wire field."
+            "description": null
           },
           {
             "name": "createdBy",
-            "description": "Required `string` value serialized in the `createdBy` wire field."
+            "description": null
           },
           {
             "name": "description",
-            "description": "Optional `string` value serialized in the `description` wire field."
+            "description": null
           },
           {
             "name": "environments",
-            "description": "Required object value serialized in the `environments` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "kind",
-            "description": "Required enumerated value serialized in the `kind` wire field."
+            "description": null
           },
           {
             "name": "maintainerIds",
-            "description": "Optional array value serialized in the `maintainerIds` wire field."
+            "description": null
           },
           {
             "name": "ownerId",
-            "description": "Required `string` value serialized in the `ownerId` wire field."
+            "description": null
           },
           {
             "name": "permanent",
-            "description": "Optional enumerated value serialized in the `permanent` wire field."
+            "description": null
           },
           {
             "name": "projectId",
-            "description": "Required `string` value serialized in the `projectId` wire field."
+            "description": null
           },
           {
             "name": "revision",
-            "description": "Required `number` value serialized in the `revision` wire field."
+            "description": null
           },
           {
             "name": "seed",
-            "description": "Required `number` value serialized in the `seed` wire field."
+            "description": null
           },
           {
             "name": "seenInProduction",
-            "description": "Optional enumerated value serialized in the `seenInProduction` wire field."
+            "description": null
           },
           {
             "name": "slug",
-            "description": "Required `string` value serialized in the `slug` wire field."
+            "description": null
           },
           {
             "name": "state",
-            "description": "Required enumerated value serialized in the `state` wire field."
+            "description": null
           },
           {
             "name": "tags",
-            "description": "Optional array value serialized in the `tags` wire field."
+            "description": null
           },
           {
             "name": "typeName",
-            "description": "Required enumerated value serialized in the `typeName` wire field."
+            "description": null
           },
           {
             "name": "updatedAt",
-            "description": "Required `number` value serialized in the `updatedAt` wire field."
+            "description": null
           },
           {
             "name": "updatedBy",
-            "description": "Optional `string` value serialized in the `updatedBy` wire field."
+            "description": null
           },
           {
             "name": "variants",
-            "description": "Required array value serialized in the `variants` wire field."
+            "description": null
           },
           {
             "name": "metadata",
-            "description": "Optional object value serialized in the `metadata` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "FlagJSONValue",
         "kind": "model",
-        "description": "Typed representation of the `FlagJSONValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -192135,27 +192135,27 @@
         "properties": [
           {
             "name": "createdAt",
-            "description": "Required `number` value serialized in the `createdAt` wire field."
+            "description": null
           },
           {
             "name": "createdBy",
-            "description": "Required `string` value serialized in the `createdBy` wire field."
+            "description": null
           },
           {
             "name": "deletedAt",
-            "description": "Optional `number` value serialized in the `deletedAt` wire field."
+            "description": null
           },
           {
             "name": "environment",
-            "description": "Required `string` value serialized in the `environment` wire field."
+            "description": null
           },
           {
             "name": "hashKey",
-            "description": "Required `string` value serialized in the `hashKey` wire field."
+            "description": null
           },
           {
             "name": "label",
-            "description": "Optional `string` value serialized in the `label` wire field."
+            "description": null
           },
           {
             "name": "partialKeyValue",
@@ -192163,15 +192163,15 @@
           },
           {
             "name": "projectId",
-            "description": "Required `string` value serialized in the `projectId` wire field."
+            "description": null
           },
           {
             "name": "type",
-            "description": "Required enumerated value serialized in the `type` wire field."
+            "description": null
           },
           {
             "name": "updatedAt",
-            "description": "Required `number` value serialized in the `updatedAt` wire field."
+            "description": null
           },
           {
             "name": "keyValue",
@@ -192186,34 +192186,34 @@
       {
         "name": "Forbidden",
         "kind": "model",
-        "description": "Typed representation of the `Forbidden` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetAiGatewayVirtualModelConfigResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetAiGatewayVirtualModelConfigResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetAuthUserResponseUser",
         "kind": "model",
-        "description": "Typed representation of the `GetAuthUserResponseUser` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -192238,21 +192238,21 @@
       {
         "name": "GetBulkPriceBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `GetBulkPriceBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetConditionalBypassResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetConditionalBypassResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetConfigurationResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetConfigurationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -192280,21 +192280,21 @@
       {
         "name": "GetConnectorTokenRequestSubject",
         "kind": "model",
-        "description": "Typed representation of the `GetConnectorTokenRequestSubject` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetContactInfoSchemaBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `GetContactInfoSchemaBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDeploymentCheckRunResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetDeploymentCheckRunResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -192311,14 +192311,14 @@
       {
         "name": "GetDeploymentEventsResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetDeploymentEventsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDeploymentEventsResponseItem",
         "kind": "model",
-        "description": "Typed representation of the `GetDeploymentEventsResponseItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -192332,21 +192332,21 @@
       {
         "name": "GetDeploymentResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetDeploymentResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDomainAuthCodeBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `GetDomainAuthCodeBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDomainAuthCodePermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetDomainAuthCodePermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -192363,308 +192363,308 @@
       {
         "name": "GetDomainContactVerificationBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `GetDomainContactVerificationBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDomainContactVerificationPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetDomainContactVerificationPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDomainContactVerificationResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetDomainContactVerificationResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDomainPriceBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `GetDomainPriceBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDomainTransferInPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetDomainTransferInPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDrainResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetDrainResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDrainsResponseDrainsItemDelivery",
         "kind": "model",
-        "description": "Typed representation of the `GetDrainsResponseDrainsItemDelivery` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDrainsResponseDrainsItemDeliveryValue",
         "kind": "model",
-        "description": "Typed representation of the `GetDrainsResponseDrainsItemDeliveryValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDrainsResponseDrainsItemFilterV2Filter",
         "kind": "model",
-        "description": "Typed representation of the `GetDrainsResponseDrainsItemFilterV2Filter` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDrainsResponseDrainsItemFilterV2FilterValue",
         "kind": "model",
-        "description": "Typed representation of the `GetDrainsResponseDrainsItemFilterV2FilterValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDrainsResponseDrainsItemProjectAccess",
         "kind": "model",
-        "description": "Typed representation of the `GetDrainsResponseDrainsItemProjectAccess` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDrainsResponseDrainsItemSource",
         "kind": "model",
-        "description": "Typed representation of the `GetDrainsResponseDrainsItemSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetDrainsResponseDrainsItemSourceValue",
         "kind": "model",
-        "description": "Typed representation of the `GetDrainsResponseDrainsItemSourceValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetEdgeConfigBackupResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetEdgeConfigBackupResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetFirewallConfigResponseRulesItem",
         "kind": "model",
-        "description": "Typed representation of the `GetFirewallConfigResponseRulesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetIntegrationLogDrainsResponseItemSource",
         "kind": "model",
-        "description": "Typed representation of the `GetIntegrationLogDrainsResponseItemSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetKmsIssuerResponsePoliciesItem",
         "kind": "model",
-        "description": "Typed representation of the `GetKmsIssuerResponsePoliciesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetMicrofrontendsInGroupResponseProjectsItemCreator",
         "kind": "model",
-        "description": "Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemCreator` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyDeploymentSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemSourcesItem",
         "kind": "model",
-        "description": "Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemDeploymentPolicyGitSourcesItemSourcesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue",
         "kind": "model",
-        "description": "Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemDismissedToastsItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint",
         "kind": "model",
-        "description": "Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemEnvItemContentHint` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetMicrofrontendsInGroupResponseProjectsItemExpiration",
         "kind": "model",
-        "description": "Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemExpiration` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItem",
         "kind": "model",
-        "description": "Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemInternalRoutesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetMicrofrontendsInGroupResponseProjectsItemLink",
         "kind": "model",
-        "description": "Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemLink` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends",
         "kind": "model",
-        "description": "Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemMicrofrontends` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetMicrofrontendsInGroupResponseProjectsItemTrustedIps",
         "kind": "model",
-        "description": "Typed representation of the `GetMicrofrontendsInGroupResponseProjectsItemTrustedIps` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetOrderPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetOrderPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetOrderResponseDomainsItem",
         "kind": "model",
-        "description": "Typed representation of the `GetOrderResponseDomainsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetOrderResponseError",
         "kind": "model",
-        "description": "Typed representation of the `GetOrderResponseError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectCheckResponseSource",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectCheckResponseSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectEnvResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectEnvResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectsResponseCreator",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectsResponseCreator` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectsResponseDeploymentPolicyGitSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectsResponseDeploymentPolicyGitSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectsResponseDeploymentPolicyGitSourcesItemSourcesItem",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectsResponseDeploymentPolicyGitSourcesItemSourcesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectsResponseDismissedToastsItemValue",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectsResponseDismissedToastsItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectsResponseEnvItemContentHint",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectsResponseEnvItemContentHint` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectsResponseExpiration",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectsResponseExpiration` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectsResponseInternalRoutesItem",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectsResponseInternalRoutesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectsResponseLink",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectsResponseLink` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectsResponseMicrofrontends",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectsResponseMicrofrontends` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetProjectsResponseTrustedIps",
         "kind": "model",
-        "description": "Typed representation of the `GetProjectsResponseTrustedIps` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -192699,7 +192699,7 @@
       {
         "name": "GetRollingReleaseBillingStatusResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetRollingReleaseBillingStatusResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -192736,21 +192736,21 @@
       {
         "name": "GetSecurityFirewallConfigResponseActiveRulesItem",
         "kind": "model",
-        "description": "Typed representation of the `GetSecurityFirewallConfigResponseActiveRulesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetSecurityFirewallConfigResponseDraftRulesItem",
         "kind": "model",
-        "description": "Typed representation of the `GetSecurityFirewallConfigResponseDraftRulesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetSecurityFirewallConfigResponseVersionsItemRulesItem",
         "kind": "model",
-        "description": "Typed representation of the `GetSecurityFirewallConfigResponseVersionsItemRulesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -192833,7 +192833,7 @@
       {
         "name": "GetSessionCommandLogsResponse",
         "kind": "model",
-        "description": "Typed representation of the `GetSessionCommandLogsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -192850,7 +192850,7 @@
       {
         "name": "GetSharedEnvVarResponseLastEditedByPrincipal",
         "kind": "model",
-        "description": "Typed representation of the `GetSharedEnvVarResponseLastEditedByPrincipal` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -192873,38 +192873,38 @@
       {
         "name": "GetTldBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `GetTldBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetTldPriceBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `GetTldPriceBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetVercelCiInvocationInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiInvocationLogsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationLogsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -192927,227 +192927,227 @@
       {
         "name": "GetVercelCiInvocationLogsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationLogsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiInvocationLogsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationLogsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiInvocationLogsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationLogsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiInvocationPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiInvocationRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiInvocationResponseInvocationSource",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationResponseInvocationSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetVercelCiInvocationTreeInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationTreeInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiInvocationTreePermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationTreePermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiInvocationTreeRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationTreeRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiInvocationTreeResponseInvocationSource",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationTreeResponseInvocationSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationTreeResponseJobsItemRunCompletedConclusion` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationTreeResponseJobsItemTasksItemDefinitionOperation` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusion",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationTreeResponseJobsItemTasksItemRunCompletedConclusion` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetVercelCiInvocationTreeUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationTreeUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiInvocationUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiInvocationUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiJobDefinitionInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobDefinitionInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiJobDefinitionPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobDefinitionPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiJobDefinitionRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobDefinitionRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiJobDefinitionUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobDefinitionUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiJobRunInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobRunInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiJobRunLogsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobRunLogsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -193170,103 +193170,103 @@
       {
         "name": "GetVercelCiJobRunLogsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobRunLogsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiJobRunLogsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobRunLogsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiJobRunLogsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobRunLogsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiJobRunPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobRunPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiJobRunRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobRunRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiJobRunResponseJobRunCompletedConclusion",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobRunResponseJobRunCompletedConclusion` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetVercelCiJobRunUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiJobRunUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiRepositorySettingsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiRepositorySettingsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiRepositorySettingsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiRepositorySettingsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -193286,72 +193286,72 @@
       {
         "name": "GetVercelCiRepositorySettingsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiRepositorySettingsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiRepositorySettingsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiRepositorySettingsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiTaskAnalysisInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskAnalysisInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiTaskAnalysisPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskAnalysisPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiTaskAnalysisRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskAnalysisRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiTaskAnalysisUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskAnalysisUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -193370,12 +193370,12 @@
       {
         "name": "GetVercelCiTaskLogsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskLogsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -193398,55 +193398,55 @@
       {
         "name": "GetVercelCiTaskLogsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskLogsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiTaskLogsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskLogsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiTaskLogsResponseTasksItemConclusion",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskLogsResponseTasksItemConclusion` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "GetVercelCiTaskLogsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskLogsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiTaskRunLogsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskRunLogsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -193469,36 +193469,36 @@
       {
         "name": "GetVercelCiTaskRunLogsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskRunLogsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiTaskRunLogsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskRunLogsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GetVercelCiTaskRunLogsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `GetVercelCiTaskRunLogsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -193523,34 +193523,34 @@
         "properties": [
           {
             "name": "createdAt",
-            "description": "Required `number` value serialized in the `createdAt` wire field."
+            "description": null
           },
           {
             "name": "description",
-            "description": "Optional `string` value serialized in the `description` wire field."
+            "description": null
           },
           {
             "name": "edgeConfigId",
-            "description": "Required `string` value serialized in the `edgeConfigId` wire field."
+            "description": null
           },
           {
             "name": "key",
-            "description": "Required `string` value serialized in the `key` wire field."
+            "description": null
           },
           {
             "name": "updatedAt",
-            "description": "Required `number` value serialized in the `updatedAt` wire field."
+            "description": null
           },
           {
             "name": "value",
-            "description": "Required API value serialized in the `value` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "GlobalConfigItemValue",
         "kind": "model",
-        "description": "Typed representation of the `GlobalConfigItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -193562,11 +193562,11 @@
         "properties": [
           {
             "name": "createdAt",
-            "description": "Required `number` value serialized in the `createdAt` wire field."
+            "description": null
           },
           {
             "name": "edgeConfigId",
-            "description": "Required `string` value serialized in the `edgeConfigId` wire field."
+            "description": null
           },
           {
             "name": "id",
@@ -193574,7 +193574,7 @@
           },
           {
             "name": "label",
-            "description": "Required `string` value serialized in the `label` wire field."
+            "description": null
           },
           {
             "name": "partialToken",
@@ -193594,31 +193594,31 @@
         "properties": [
           {
             "name": "issues",
-            "description": "Required array value serialized in the `issues` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "InternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `InternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -193630,15 +193630,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -193698,15 +193698,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -193762,14 +193762,14 @@
       {
         "name": "ListAuthTokensResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListAuthTokensResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListCheckRunsResponseRunsItem",
         "kind": "model",
-        "description": "Typed representation of the `ListCheckRunsResponseRunsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -193787,7 +193787,7 @@
       {
         "name": "ListDeploymentCheckRunsResponseRunsItem",
         "kind": "model",
-        "description": "Typed representation of the `ListDeploymentCheckRunsResponseRunsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -193848,11 +193848,11 @@
         "properties": [
           {
             "name": "categories",
-            "description": "Required array value serialized in the `categories` wire field."
+            "description": null
           },
           {
             "name": "types",
-            "description": "Required array value serialized in the `types` wire field."
+            "description": null
           }
         ]
       },
@@ -193869,7 +193869,7 @@
       {
         "name": "ListFlagsV2ResponseDataItem",
         "kind": "model",
-        "description": "Typed representation of the `ListFlagsV2ResponseDataItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -193886,7 +193886,7 @@
       {
         "name": "ListKmsIssuersResponseIssuersItemPoliciesItem",
         "kind": "model",
-        "description": "Typed representation of the `ListKmsIssuersResponseIssuersItemPoliciesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -193946,7 +193946,7 @@
       {
         "name": "ListProjectChecksResponseChecksItemSource",
         "kind": "model",
-        "description": "Typed representation of the `ListProjectChecksResponseChecksItemSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -193993,7 +193993,7 @@
       {
         "name": "ListProjectsDomainsResponse",
         "kind": "model",
-        "description": "Typed representation of the `ListProjectsDomainsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -194040,56 +194040,56 @@
       {
         "name": "ListProjectsResponseItemCreator",
         "kind": "model",
-        "description": "Typed representation of the `ListProjectsResponseItemCreator` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListProjectsResponseItemEnvItemContentHint",
         "kind": "model",
-        "description": "Typed representation of the `ListProjectsResponseItemEnvItemContentHint` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListProjectsResponseItemInternalRoutesItem",
         "kind": "model",
-        "description": "Typed representation of the `ListProjectsResponseItemInternalRoutesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListProjectsResponseItemLink",
         "kind": "model",
-        "description": "Typed representation of the `ListProjectsResponseItemLink` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListProjectsResponseItemSecurityFirewallRoutesItemHasItemValue",
         "kind": "model",
-        "description": "Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemHasItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListProjectsResponseItemSecurityFirewallRoutesItemMissingItemValue",
         "kind": "model",
-        "description": "Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemMissingItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListProjectsResponseItemSecurityFirewallRoutesItemResponseHasItemValue",
         "kind": "model",
-        "description": "Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemResponseHasItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListProjectsResponseItemSecurityFirewallRoutesItemSrc",
         "kind": "model",
-        "description": "Typed representation of the `ListProjectsResponseItemSecurityFirewallRoutesItemSrc` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -194146,7 +194146,7 @@
       {
         "name": "ListSharedEnvVariableResponseDataItemLastEditedByPrincipal",
         "kind": "model",
-        "description": "Typed representation of the `ListSharedEnvVariableResponseDataItemLastEditedByPrincipal` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -194187,7 +194187,7 @@
       {
         "name": "ListTeamFlagsV2ResponseDataItem",
         "kind": "model",
-        "description": "Typed representation of the `ListTeamFlagsV2ResponseDataItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -194204,110 +194204,110 @@
       {
         "name": "ListTeamsResponseTeamsItem",
         "kind": "model",
-        "description": "Typed representation of the `ListTeamsResponseTeamsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListVercelCiBranchesInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiBranchesInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiBranchesPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiBranchesPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiBranchesRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiBranchesRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiBranchesUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiBranchesUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiInvocationAttemptsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiInvocationAttemptsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiInvocationAttemptsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiInvocationAttemptsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiInvocationAttemptsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiInvocationAttemptsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiInvocationAttemptsResponseAttemptsItemSource",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiInvocationAttemptsResponseAttemptsItemSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListVercelCiInvocationAttemptsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiInvocationAttemptsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -194325,24 +194325,24 @@
       {
         "name": "ListVercelCiInvocationsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiInvocationsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiInvocationsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiInvocationsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -194361,19 +194361,19 @@
       {
         "name": "ListVercelCiInvocationsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiInvocationsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiInvocationsResponseInvocationsItemSource",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiInvocationsResponseInvocationsItemSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -194410,341 +194410,341 @@
       {
         "name": "ListVercelCiInvocationsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiInvocationsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiJobDefinitionsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiJobDefinitionsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiJobDefinitionsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiJobDefinitionsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiJobDefinitionsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiJobDefinitionsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiJobDefinitionsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiJobDefinitionsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiJobRunsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiJobRunsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiJobRunsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiJobRunsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiJobRunsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiJobRunsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiJobRunsResponseJobRunsItemCompletedConclusion` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListVercelCiJobRunsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiJobRunsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskAnalysisTasksInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskAnalysisTasksInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskAnalysisTasksPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskAnalysisTasksPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskAnalysisTasksRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskAnalysisTasksRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskAnalysisTasksUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskAnalysisTasksUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskDefinitionsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskDefinitionsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskDefinitionsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskDefinitionsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskDefinitionsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskDefinitionsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskDefinitionsResponseTaskDefinitionsItemOperation` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListVercelCiTaskDefinitionsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskDefinitionsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskRunsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskRunsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskRunsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskRunsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskRunsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskRunsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusion",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskRunsResponseTaskRunsItemCompletedConclusion` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "ListVercelCiTaskRunsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `ListVercelCiTaskRunsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "MarketplaceFlag",
         "kind": "model",
-        "description": "Typed representation of the `MarketplaceFlag` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "category",
-            "description": "Optional enumerated value serialized in the `category` wire field."
+            "description": null
           },
           {
             "name": "createdAt",
-            "description": "Optional `number` value serialized in the `createdAt` wire field."
+            "description": null
           },
           {
             "name": "description",
-            "description": "Optional `string` value serialized in the `description` wire field."
+            "description": null
           },
           {
             "name": "externalId",
-            "description": "Required `string` value serialized in the `externalId` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "integrationConfigurationId",
-            "description": "Required `string` value serialized in the `integrationConfigurationId` wire field."
+            "description": null
           },
           {
             "name": "name",
-            "description": "Optional `string` value serialized in the `name` wire field."
+            "description": null
           },
           {
             "name": "origin",
-            "description": "Required `string` value serialized in the `origin` wire field."
+            "description": null
           },
           {
             "name": "ownerId",
-            "description": "Required `string` value serialized in the `ownerId` wire field."
+            "description": null
           },
           {
             "name": "projectId",
-            "description": "Required `string` value serialized in the `projectId` wire field."
+            "description": null
           },
           {
             "name": "resourceId",
-            "description": "Required `string` value serialized in the `resourceId` wire field."
+            "description": null
           },
           {
             "name": "slug",
-            "description": "Required `string` value serialized in the `slug` wire field."
+            "description": null
           },
           {
             "name": "state",
-            "description": "Required enumerated value serialized in the `state` wire field."
+            "description": null
           },
           {
             "name": "typeName",
-            "description": "Required enumerated value serialized in the `typeName` wire field."
+            "description": null
           },
           {
             "name": "updatedAt",
-            "description": "Optional `number` value serialized in the `updatedAt` wire field."
+            "description": null
           }
         ]
       },
@@ -194882,7 +194882,7 @@
       {
         "name": "Network",
         "kind": "model",
-        "description": "Typed representation of the `Network` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
@@ -194907,7 +194907,7 @@
           },
           {
             "name": "egressIpAddresses",
-            "description": "Optional array value serialized in the `egressIpAddresses` wire field."
+            "description": null
           },
           {
             "name": "hostedZones",
@@ -194957,40 +194957,40 @@
       {
         "name": "NotAuthorizedForScope",
         "kind": "model",
-        "description": "Typed representation of the `NotAuthorizedForScope` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "NotFound",
         "kind": "model",
-        "description": "Typed representation of the `NotFound` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -195009,15 +195009,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -195044,7 +195044,7 @@
       {
         "name": "PatchEdgeConfigItemsRequestItemsItem",
         "kind": "model",
-        "description": "Typed representation of the `PatchEdgeConfigItemsRequestItemsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -195111,38 +195111,38 @@
       {
         "name": "PropertyKey",
         "kind": "model",
-        "description": "Typed representation of the `PropertyKey` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "PutFirewallConfigResponseActiveRulesItem",
         "kind": "model",
-        "description": "Typed representation of the `PutFirewallConfigResponseActiveRulesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "RateLimitNotice",
         "kind": "model",
-        "description": "Typed representation of the `RateLimitNotice` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "remaining",
-            "description": "Required `integer` value serialized in the `remaining` wire field."
+            "description": null
           },
           {
             "name": "reset",
-            "description": "Required `integer` value serialized in the `reset` wire field."
+            "description": null
           },
           {
             "name": "resetMs",
-            "description": "Required `integer` value serialized in the `resetMs` wire field."
+            "description": null
           },
           {
             "name": "total",
-            "description": "Required `integer` value serialized in the `total` wire field."
+            "description": null
           }
         ]
       },
@@ -195156,83 +195156,83 @@
       {
         "name": "RemoveProjectEnvResponseItemContentHint",
         "kind": "model",
-        "description": "Typed representation of the `RemoveProjectEnvResponseItemContentHint` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "RenewDomainBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `RenewDomainBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "RenewDomainPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `RenewDomainPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "RetryVercelCiInvocationInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `RetryVercelCiInvocationInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RetryVercelCiInvocationPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `RetryVercelCiInvocationPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RetryVercelCiInvocationRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `RetryVercelCiInvocationRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RetryVercelCiInvocationUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `RetryVercelCiInvocationUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "RevokeKmsSigningKeyResponsePoliciesItem",
         "kind": "model",
-        "description": "Typed representation of the `RevokeKmsSigningKeyResponsePoliciesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "RunSessionCommandResponse",
         "kind": "model",
-        "description": "Typed representation of the `RunSessionCommandResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -195307,7 +195307,7 @@
       {
         "name": "SearchDomainsResponseResultsItem",
         "kind": "model",
-        "description": "Typed representation of the `SearchDomainsResponseResultsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -195335,12 +195335,12 @@
       {
         "name": "SearchVercelCiLogsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `SearchVercelCiLogsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -195363,128 +195363,128 @@
       {
         "name": "SearchVercelCiLogsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `SearchVercelCiLogsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "SearchVercelCiLogsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `SearchVercelCiLogsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "SearchVercelCiLogsResponseInvocationsItemTasksItemConclusion",
         "kind": "model",
-        "description": "Typed representation of the `SearchVercelCiLogsResponseInvocationsItemTasksItemConclusion` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "SearchVercelCiLogsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `SearchVercelCiLogsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "Segment",
         "kind": "model",
-        "description": "Typed representation of the `Segment` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "createdAt",
-            "description": "Required `number` value serialized in the `createdAt` wire field."
+            "description": null
           },
           {
             "name": "createdBy",
-            "description": "Optional `string` value serialized in the `createdBy` wire field."
+            "description": null
           },
           {
             "name": "data",
-            "description": "Required object value serialized in the `data` wire field."
+            "description": null
           },
           {
             "name": "description",
-            "description": "Optional `string` value serialized in the `description` wire field."
+            "description": null
           },
           {
             "name": "hint",
-            "description": "Required `string` value serialized in the `hint` wire field."
+            "description": null
           },
           {
             "name": "id",
-            "description": "Required `string` value serialized in the `id` wire field."
+            "description": null
           },
           {
             "name": "label",
-            "description": "Required `string` value serialized in the `label` wire field."
+            "description": null
           },
           {
             "name": "projectId",
-            "description": "Required `string` value serialized in the `projectId` wire field."
+            "description": null
           },
           {
             "name": "slug",
-            "description": "Required `string` value serialized in the `slug` wire field."
+            "description": null
           },
           {
             "name": "typeName",
-            "description": "Required enumerated value serialized in the `typeName` wire field."
+            "description": null
           },
           {
             "name": "updatedAt",
-            "description": "Required `number` value serialized in the `updatedAt` wire field."
+            "description": null
           },
           {
             "name": "usedByFlags",
-            "description": "Optional array value serialized in the `usedByFlags` wire field."
+            "description": null
           },
           {
             "name": "usedBySegments",
-            "description": "Optional array value serialized in the `usedBySegments` wire field."
+            "description": null
           },
           {
             "name": "metadata",
-            "description": "Optional object value serialized in the `metadata` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "SegmentDataRulesItemConditionsItemLhs",
         "kind": "model",
-        "description": "Required API value serialized in the `lhs` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "SegmentDataRulesItemConditionsItemRhs",
         "kind": "model",
-        "description": "Optional API value serialized in the `rhs` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "SegmentDataRulesItemOutcome",
         "kind": "model",
-        "description": "Required API value serialized in the `outcome` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -195703,14 +195703,14 @@
       {
         "name": "StatusResponse",
         "kind": "model",
-        "description": "Typed representation of the `StatusResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "StopSessionResponse",
         "kind": "model",
-        "description": "Typed representation of the `StopSessionResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -195738,7 +195738,7 @@
           },
           {
             "name": "connect",
-            "description": "Optional object value serialized in the `connect` wire field."
+            "description": null
           },
           {
             "name": "createdAt",
@@ -195786,7 +195786,7 @@
           },
           {
             "name": "disableHardAutoBlocks",
-            "description": "Optional API value serialized in the `disableHardAutoBlocks` wire field."
+            "description": null
           },
           {
             "name": "disableRepositoryDispatchEvents",
@@ -195834,7 +195834,7 @@
           },
           {
             "name": "ipBuckets",
-            "description": "Optional array value serialized in the `ipBuckets` wire field."
+            "description": null
           },
           {
             "name": "limited",
@@ -195882,7 +195882,7 @@
           },
           {
             "name": "resourceConfig",
-            "description": "Optional object value serialized in the `resourceConfig` wire field."
+            "description": null
           },
           {
             "name": "saml",
@@ -195925,21 +195925,21 @@
       {
         "name": "TeamDeploymentPolicyDeploymentSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Required API value serialized in the `environments[]` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "TeamDeploymentPolicyGitSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Required API value serialized in the `environments[]` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "TeamDeploymentPolicyGitSourcesItemSourcesItem",
         "kind": "model",
-        "description": "Required API value serialized in the `sources[]` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -195967,7 +195967,7 @@
           },
           {
             "name": "limitedBy",
-            "description": "Required array value serialized in the `limitedBy` wire field."
+            "description": null
           },
           {
             "name": "membership",
@@ -195998,7 +195998,7 @@
       {
         "name": "TestDrainRequestDelivery",
         "kind": "model",
-        "description": "Typed representation of the `TestDrainRequestDelivery` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -196017,15 +196017,15 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
@@ -196037,179 +196037,179 @@
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "TooManyRequests",
         "kind": "model",
-        "description": "Typed representation of the `TooManyRequests` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           },
           {
             "name": "retryAfter",
-            "description": "Required object value serialized in the `retryAfter` wire field."
+            "description": null
           },
           {
             "name": "limit",
-            "description": "Required object value serialized in the `limit` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "TransferInDomainBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `TransferInDomainBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "TransferInDomainPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `TransferInDomainPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "Unauthorized",
         "kind": "model",
-        "description": "Typed representation of the `Unauthorized` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "status",
-            "description": "Required enumerated value serialized in the `status` wire field."
+            "description": null
           },
           {
             "name": "code",
-            "description": "Required enumerated value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           },
           {
             "name": "reason",
-            "description": "Optional `string` value serialized in the `reason` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "UpdateDeploymentCheckRunResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDeploymentCheckRunResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateDomainAutoRenewBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDomainAutoRenewBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateDomainAutoRenewPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDomainAutoRenewPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateDomainNameserversBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDomainNameserversBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateDomainNameserversPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDomainNameserversPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateDomainsResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDomainsResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateDrainRequestDelivery",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDrainRequestDelivery` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateDrainRequestFilter",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDrainRequestFilter` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateDrainRequestSource",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDrainRequestSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateDrainResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateDrainResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateFlagSegmentRequestDataRulesItemConditionsItemLhs",
         "kind": "model",
-        "description": "Typed representation of the `UpdateFlagSegmentRequestDataRulesItemConditionsItemLhs` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateFlagSegmentRequestDataRulesItemConditionsItemRhs",
         "kind": "model",
-        "description": "Typed representation of the `UpdateFlagSegmentRequestDataRulesItemConditionsItemRhs` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateFlagSegmentRequestDataRulesItemOutcome",
         "kind": "model",
-        "description": "Typed representation of the `UpdateFlagSegmentRequestDataRulesItemOutcome` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateFlagSegmentResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateFlagSegmentResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -196223,7 +196223,7 @@
       {
         "name": "UpdateIntegrationDeploymentActionRequestOutcomesItem",
         "kind": "model",
-        "description": "Typed representation of the `UpdateIntegrationDeploymentActionRequestOutcomesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -196239,203 +196239,203 @@
       {
         "name": "UpdateKmsIssuerPolicyResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateKmsIssuerPolicyResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateKmsIssuerResponsePoliciesItem",
         "kind": "model",
-        "description": "Typed representation of the `UpdateKmsIssuerResponsePoliciesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateMicrofrontendsResponseCreator",
         "kind": "model",
-        "description": "Typed representation of the `UpdateMicrofrontendsResponseCreator` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `UpdateMicrofrontendsResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItem",
         "kind": "model",
-        "description": "Typed representation of the `UpdateMicrofrontendsResponseDeploymentPolicyGitSourcesItemSourcesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateMicrofrontendsResponseDismissedToastsItemValue",
         "kind": "model",
-        "description": "Typed representation of the `UpdateMicrofrontendsResponseDismissedToastsItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateMicrofrontendsResponseEnvItemContentHint",
         "kind": "model",
-        "description": "Typed representation of the `UpdateMicrofrontendsResponseEnvItemContentHint` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateMicrofrontendsResponseExpiration",
         "kind": "model",
-        "description": "Typed representation of the `UpdateMicrofrontendsResponseExpiration` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateMicrofrontendsResponseInternalRoutesItem",
         "kind": "model",
-        "description": "Typed representation of the `UpdateMicrofrontendsResponseInternalRoutesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateMicrofrontendsResponseLink",
         "kind": "model",
-        "description": "Typed representation of the `UpdateMicrofrontendsResponseLink` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateMicrofrontendsResponseMicrofrontends",
         "kind": "model",
-        "description": "Typed representation of the `UpdateMicrofrontendsResponseMicrofrontends` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateMicrofrontendsResponseTrustedIps",
         "kind": "model",
-        "description": "Typed representation of the `UpdateMicrofrontendsResponseTrustedIps` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectCheckResponseSource",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectCheckResponseSource` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectRequestDeploymentPolicy",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectRequestDeploymentPolicy` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectRequestDismissedToastsItemValue",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectRequestDismissedToastsItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectResponseCreator",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponseCreator` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponseDeploymentPolicyGitSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectResponseDeploymentPolicyGitSourcesItemSourcesItem",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponseDeploymentPolicyGitSourcesItemSourcesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectResponseDismissedToastsItemValue",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponseDismissedToastsItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectResponseEnvItemContentHint",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponseEnvItemContentHint` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectResponseExpiration",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponseExpiration` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectResponseInternalRoutesItem",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponseInternalRoutesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectResponseLink",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponseLink` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectResponseMicrofrontends",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponseMicrofrontends` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateProjectResponseTrustedIps",
         "kind": "model",
-        "description": "Typed representation of the `UpdateProjectResponseTrustedIps` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateResourceRequestNotification",
         "kind": "model",
-        "description": "Typed representation of the `UpdateResourceRequestNotification` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateRollingReleaseConfigResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateRollingReleaseConfigResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -196449,66 +196449,66 @@
       {
         "name": "UpdateSandboxRequestNetworkPolicy",
         "kind": "model",
-        "description": "Typed representation of the `UpdateSandboxRequestNetworkPolicy` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateSandboxResponse",
         "kind": "model",
-        "description": "Typed representation of the `UpdateSandboxResponse` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal",
         "kind": "model",
-        "description": "Typed representation of the `UpdateSharedEnvVariableResponseUpdatedItemLastEditedByPrincipal` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateTeamRequestDefaultProjectJobs",
         "kind": "model",
-        "description": "Typed representation of the `UpdateTeamRequestDefaultProjectJobs` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateTeamRequestDeploymentPolicy",
         "kind": "model",
-        "description": "Typed representation of the `UpdateTeamRequestDeploymentPolicy` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateTeamRequestNsnbConfig",
         "kind": "model",
-        "description": "Typed representation of the `UpdateTeamRequestNsnbConfig` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UpdateVercelCiRepositorySettingsInternalServerError",
         "kind": "model",
-        "description": "Typed representation of the `UpdateVercelCiRepositorySettingsInternalServerError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "UpdateVercelCiRepositorySettingsPermissionDeniedError",
         "kind": "model",
-        "description": "Typed representation of the `UpdateVercelCiRepositorySettingsPermissionDeniedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
@@ -196528,101 +196528,101 @@
       {
         "name": "UpdateVercelCiRepositorySettingsRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `UpdateVercelCiRepositorySettingsRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "UpdateVercelCiRepositorySettingsUnauthorizedError",
         "kind": "model",
-        "description": "Typed representation of the `UpdateVercelCiRepositorySettingsUnauthorizedError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "UploadProjectAvatarResponseCreator",
         "kind": "model",
-        "description": "Typed representation of the `UploadProjectAvatarResponseCreator` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `UploadProjectAvatarResponseDeploymentPolicyDeploymentSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItem",
         "kind": "model",
-        "description": "Typed representation of the `UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemEnvironmentsItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem",
         "kind": "model",
-        "description": "Typed representation of the `UploadProjectAvatarResponseDeploymentPolicyGitSourcesItemSourcesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UploadProjectAvatarResponseDismissedToastsItemValue",
         "kind": "model",
-        "description": "Typed representation of the `UploadProjectAvatarResponseDismissedToastsItemValue` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UploadProjectAvatarResponseEnvItemContentHint",
         "kind": "model",
-        "description": "Typed representation of the `UploadProjectAvatarResponseEnvItemContentHint` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UploadProjectAvatarResponseExpiration",
         "kind": "model",
-        "description": "Typed representation of the `UploadProjectAvatarResponseExpiration` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UploadProjectAvatarResponseInternalRoutesItem",
         "kind": "model",
-        "description": "Typed representation of the `UploadProjectAvatarResponseInternalRoutesItem` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UploadProjectAvatarResponseLink",
         "kind": "model",
-        "description": "Typed representation of the `UploadProjectAvatarResponseLink` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UploadProjectAvatarResponseMicrofrontends",
         "kind": "model",
-        "description": "Typed representation of the `UploadProjectAvatarResponseMicrofrontends` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UploadProjectAvatarResponseTrustedIps",
         "kind": "model",
-        "description": "Typed representation of the `UploadProjectAvatarResponseTrustedIps` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -196650,11 +196650,11 @@
           },
           {
             "name": "payload",
-            "description": "Optional API value serialized in the `payload` wire field."
+            "description": null
           },
           {
             "name": "principal",
-            "description": "Optional API value serialized in the `principal` wire field."
+            "description": null
           },
           {
             "name": "principalId",
@@ -196662,7 +196662,7 @@
           },
           {
             "name": "requestId",
-            "description": "Optional `string` value serialized in the `requestId` wire field."
+            "description": null
           },
           {
             "name": "sessionId",
@@ -196701,21 +196701,21 @@
       {
         "name": "UserEventPayload",
         "kind": "model",
-        "description": "Optional API value serialized in the `payload` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UserEventPrincipal",
         "kind": "model",
-        "description": "Optional API value serialized in the `principal` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
       {
         "name": "UserEventViaItem",
         "kind": "model",
-        "description": "Required API value serialized in the `via[]` wire field.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -196743,7 +196743,7 @@
           },
           {
             "name": "layers",
-            "description": "Required array value serialized in the `layers` wire field."
+            "description": null
           },
           {
             "name": "manifestDigest",
@@ -196778,7 +196778,7 @@
       {
         "name": "VcrImageLayer",
         "kind": "model",
-        "description": "Typed representation of the `VcrImageLayer` API schema.",
+        "description": null,
         "values": [],
         "properties": []
       },
@@ -196790,7 +196790,7 @@
         "properties": [
           {
             "name": "images",
-            "description": "Required array value serialized in the `images` wire field."
+            "description": null
           },
           {
             "name": "nextCursor",
@@ -196894,7 +196894,7 @@
           },
           {
             "name": "repositories",
-            "description": "Required array value serialized in the `repositories` wire field."
+            "description": null
           }
         ]
       },
@@ -196934,7 +196934,7 @@
           },
           {
             "name": "permissions",
-            "description": "Required array value serialized in the `permissions` wire field."
+            "description": null
           }
         ]
       },
@@ -196993,64 +196993,64 @@
       {
         "name": "VercelBadRequestError",
         "kind": "model",
-        "description": "Typed representation of the `VercelBadRequestError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VercelBaseError",
         "kind": "model",
-        "description": "Typed representation of the `VercelBaseError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "code",
-            "description": "Required `string` value serialized in the `code` wire field."
+            "description": null
           },
           {
             "name": "message",
-            "description": "Required `string` value serialized in the `message` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VercelForbiddenError",
         "kind": "model",
-        "description": "Typed representation of the `VercelForbiddenError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VercelNotFoundError",
         "kind": "model",
-        "description": "Typed representation of the `VercelNotFoundError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       },
       {
         "name": "VercelRateLimitError",
         "kind": "model",
-        "description": "Typed representation of the `VercelRateLimitError` API schema.",
+        "description": null,
         "values": [],
         "properties": [
           {
             "name": "error",
-            "description": "Required object value serialized in the `error` wire field."
+            "description": null
           }
         ]
       }

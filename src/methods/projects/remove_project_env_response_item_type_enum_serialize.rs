@@ -94,7 +94,6 @@ pub struct RemoveProjectEnvResponseItem {
         default
     )]
     pub configuration_id: Option<String>,
-    /// Typed representation of the `RemoveProjectEnvResponseItemContentHint` API schema.
     #[serde(
         rename = "contentHint",
         skip_serializing_if = "Option::is_none",

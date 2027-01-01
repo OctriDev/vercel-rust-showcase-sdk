@@ -92,8 +92,6 @@ impl UpdateSandboxParams {
 ///   expiration for all snapshots created for this sandbox.
 /// * `keep_last_snapshots` - Protect the N most recent snapshots with different
 ///   expiration/deletion behavior. Set to null to clear.
-/// * `network_policy` - Typed representation of the
-///   `UpdateSandboxRequestNetworkPolicy` API schema.
 /// * `region` - The Vercel region in which to create the sandbox.
 /// * `failover_regions` - The regions the sandbox falls back to when it cannot
 ///   be created in `region`.
@@ -470,5 +468,11 @@ impl<'de> serde::Deserialize<'de> for UpdateSandboxFailoverRegionsItemEnum {
             "kix1" => Self::Kix1,
             _ => Self::Unknown(value),
         })
+    }
+}
+
+impl std::fmt::Display for UpdateSandboxFailoverRegionsItemEnum {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
     }
 }

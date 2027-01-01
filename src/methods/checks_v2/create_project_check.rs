@@ -53,8 +53,6 @@ impl CreateProjectCheckParams {
 ///
 /// * `team_id` - The Team identifier to perform the request on behalf of.
 /// * `slug` - The Team slug to perform the request on behalf of.
-/// * `source` - Typed representation of the `CreateProjectCheckRequestSource`
-///   API schema.
 pub fn create_project_check(
     config: &ClientConfig,
     params: CreateProjectCheckParams,
@@ -325,7 +323,6 @@ pub struct CreateProjectCheckResponse {
     #[serde(rename = "projectId")]
     pub project_id: String,
     pub requires: CreateProjectCheckResponseRequiresEnum,
-    /// Typed representation of the `CreateProjectCheckResponseSource` API schema.
     pub source: CreateProjectCheckResponseSource,
     #[serde(
         rename = "sourceIntegrationConfigurationId",
